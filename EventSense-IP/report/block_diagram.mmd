@@ -1,0 +1,7 @@
+flowchart LR
+    A["Synthetic Sensor Data / FSR Sensor"] --> B["Moving Average Filter"]
+    B --> C["EMA Baseline Tracker"]
+    C --> D["Event Detector / Compressor"]
+    D --> E["Corrected Value"]
+    D --> F["Event Flag / Event Packet"]
+
