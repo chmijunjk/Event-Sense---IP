@@ -21,6 +21,8 @@ open_system(modelName);
 set_param(modelName, "Solver", "FixedStepDiscrete");
 set_param(modelName, "FixedStep", "1");
 set_param(modelName, "StopTime", "1999");
+initCommand = "addpath(fileparts(get_param(bdroot,'FileName'))); sample_in_signal = load_sample_signal();";
+set_param(modelName, "InitFcn", initCommand);
 
 % Top-level source.
 add_block("simulink/Sources/From Workspace", modelName + "/Sample Source", ...
@@ -122,7 +124,7 @@ chart.Script = strjoin([
     "end"
 ], newline);
 
-% Dummy input for diagram update. Real data is loaded by run_eventsense_simulink.m.
+% Dummy input for diagram update. Real data is loaded by the model InitFcn.
 sample_in_signal = timeseries(uint16(zeros(16, 1)), (0:15)');
 assignin("base", "sample_in_signal", sample_in_signal);
 

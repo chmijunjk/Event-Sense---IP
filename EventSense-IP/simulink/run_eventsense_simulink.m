@@ -15,10 +15,10 @@ end
 
 data = readtable(inputPath);
 sampleTime = double(data.sample);
-sampleValue = uint16(data.raw);
-sample_in_signal = timeseries(sampleValue, sampleTime);
 
 load_system(modelPath);
+addpath(simulinkDir);
+sample_in_signal = load_sample_signal();
 simOut = sim(modelName, "StopTime", string(sampleTime(end)));
 
 fid = fopen(outputPath, "w");
