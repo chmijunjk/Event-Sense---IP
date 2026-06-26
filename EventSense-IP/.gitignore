@@ -1,4 +1,11 @@
 *.slxc
 *.autosave
 slprj/
-
+hdl_codegen/slprj/
+hdl_codegen/**/*.slxc
+hdl_codegen/hdlsrc/**/_htmllib/
+hdl_codegen/hdlsrc/**/html/
+hdl_codegen/hdlsrc/**/*.mat
+hdl_codegen/hdlsrc/**/gm_*.slx
+hdl_codegen/hdlsrc/**/hcv
+hdl_codegen/hdlsrc/**/hdlcodegenstatus.json

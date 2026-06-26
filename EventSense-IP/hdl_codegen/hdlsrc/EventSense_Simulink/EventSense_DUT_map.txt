@@ -1,0 +1,2 @@
+EventSense_Simulink/EventSense_DUT/EventSenseCore --> EventSenseCore
+EventSense_Simulink/EventSense_DUT --> EventSense_DUT
