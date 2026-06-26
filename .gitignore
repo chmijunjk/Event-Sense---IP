@@ -1,0 +1,4 @@
+.Xil/
+vivado*.jou
+vivado*.log
+xlicdiag.rpt
