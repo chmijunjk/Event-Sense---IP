@@ -1,5 +1,6 @@
 *.slxc
 *.autosave
+__pycache__/
 slprj/
 hdl_codegen/slprj/
 hdl_codegen/**/*.slxc

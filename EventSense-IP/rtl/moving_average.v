@@ -14,6 +14,7 @@ module moving_average #(
     reg [WIDTH-1:0] d0;
     reg [WIDTH-1:0] d1;
     reg [WIDTH-1:0] d2;
+    reg initialized;
 
     wire [WIDTH+1:0] sample_ext;
     wire [WIDTH+1:0] d0_ext;
@@ -32,15 +33,24 @@ module moving_average #(
             d0 <= {WIDTH{1'b0}};
             d1 <= {WIDTH{1'b0}};
             d2 <= {WIDTH{1'b0}};
+            initialized <= 1'b0;
             smooth_out <= {WIDTH{1'b0}};
             out_valid <= 1'b0;
         end else begin
             out_valid <= in_valid;
             if (in_valid) begin
-                d2 <= d1;
-                d1 <= d0;
-                d0 <= sample_in;
-                smooth_out <= sum4[WIDTH+1:2];
+                if (!initialized) begin
+                    initialized <= 1'b1;
+                    d0 <= sample_in;
+                    d1 <= sample_in;
+                    d2 <= sample_in;
+                    smooth_out <= sample_in;
+                end else begin
+                    d2 <= d1;
+                    d1 <= d0;
+                    d0 <= sample_in;
+                    smooth_out <= sum4[WIDTH+1:2];
+                end
             end
         end
     end

@@ -8,6 +8,8 @@ HDL Coder successfully generated Verilog from:
 EventSense_Simulink/EventSense_DUT
 ```
 
+The current HDL generation was rerun after fixing the moving-average warm-up initialization issue. HDL Coder completed with 0 errors and 0 warnings.
+
 ## Generated Files
 
 ```text
@@ -34,4 +36,3 @@ Then run:
 2. Synthesis
 3. Implementation
 4. Bitstream generation for Basys 3
-
