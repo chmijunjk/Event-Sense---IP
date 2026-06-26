@@ -2,3 +2,4 @@
 vivado*.jou
 vivado*.log
 xlicdiag.rpt
+EventSense-IP/vivado/build*/
