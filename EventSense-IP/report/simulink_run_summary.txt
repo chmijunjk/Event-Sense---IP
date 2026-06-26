@@ -1,0 +1,4 @@
+EventSense-IP Simulink run complete
+samples: 2000
+model: simulink/EventSense_Simulink.slx
+outputs available in simulation output object
