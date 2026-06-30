@@ -3,3 +3,10 @@ vivado*.jou
 vivado*.log
 xlicdiag.rpt
 EventSense-IP/vivado/build*/
+xsim.dir/
+xvlog*.log
+xelab*.log
+xsim*.log
+*.jou
+*.pb
+*.wdb

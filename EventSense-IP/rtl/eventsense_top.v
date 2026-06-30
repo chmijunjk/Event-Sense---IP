@@ -12,16 +12,22 @@ module eventsense_top #(
     input wire in_valid,
     input wire [SAMPLE_WIDTH-1:0] sample_in,
     output wire out_valid,
-    output wire [SAMPLE_WIDTH-1:0] smooth_out,
-    output wire signed [INTERNAL_WIDTH-1:0] baseline_out,
-    output wire signed [INTERNAL_WIDTH-1:0] corrected_out,
-    output wire freeze_baseline,
+    output reg [SAMPLE_WIDTH-1:0] smooth_out,
+    output reg signed [INTERNAL_WIDTH-1:0] baseline_out,
+    output reg signed [INTERNAL_WIDTH-1:0] corrected_out,
+    output reg freeze_baseline,
     output wire event_flag,
     output wire signed [INTERNAL_WIDTH-1:0] event_value
 );
 
     wire ma_valid;
     wire baseline_valid;
+    wire [SAMPLE_WIDTH-1:0] ma_smooth_out;
+    wire signed [INTERNAL_WIDTH-1:0] baseline_stage_out;
+    wire signed [INTERNAL_WIDTH-1:0] corrected_stage_out;
+    wire freeze_stage_out;
+
+    reg [SAMPLE_WIDTH-1:0] smooth_stage_delay;
 
     moving_average #(
         .WIDTH(SAMPLE_WIDTH)
@@ -31,7 +37,7 @@ module eventsense_top #(
         .in_valid(in_valid),
         .sample_in(sample_in),
         .out_valid(ma_valid),
-        .smooth_out(smooth_out)
+        .smooth_out(ma_smooth_out)
     );
 
     baseline_tracker #(
@@ -43,11 +49,11 @@ module eventsense_top #(
         .clk(clk),
         .rst(rst),
         .in_valid(ma_valid),
-        .smooth_in(smooth_out),
+        .smooth_in(ma_smooth_out),
         .out_valid(baseline_valid),
-        .baseline_out(baseline_out),
-        .corrected_out(corrected_out),
-        .freeze_out(freeze_baseline)
+        .baseline_out(baseline_stage_out),
+        .corrected_out(corrected_stage_out),
+        .freeze_out(freeze_stage_out)
     );
 
     event_detector #(
@@ -57,11 +63,31 @@ module eventsense_top #(
         .clk(clk),
         .rst(rst),
         .in_valid(baseline_valid),
-        .corrected_in(corrected_out),
+        .corrected_in(corrected_stage_out),
         .out_valid(out_valid),
         .event_flag(event_flag),
         .event_value(event_value)
     );
 
-endmodule
+    always @(posedge clk) begin
+        if (rst) begin
+            smooth_stage_delay <= {SAMPLE_WIDTH{1'b0}};
+            smooth_out <= {SAMPLE_WIDTH{1'b0}};
+            baseline_out <= {INTERNAL_WIDTH{1'b0}};
+            corrected_out <= {INTERNAL_WIDTH{1'b0}};
+            freeze_baseline <= 1'b0;
+        end else begin
+            if (ma_valid) begin
+                smooth_stage_delay <= ma_smooth_out;
+            end
 
+            if (baseline_valid) begin
+                smooth_out <= smooth_stage_delay;
+                baseline_out <= baseline_stage_out;
+                corrected_out <= corrected_stage_out;
+                freeze_baseline <= freeze_stage_out;
+            end
+        end
+    end
+
+endmodule
