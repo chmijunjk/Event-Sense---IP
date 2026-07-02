@@ -31,7 +31,7 @@ vivado/build_basys3/eventsense_basys3_project/eventsense_basys3.runs/impl_1/even
    - `eventsense_basys3_top_utilization_placed.rpt`
    - `eventsense_basys3_top_timing_summary_routed.rpt`
    - `eventsense_basys3_top_power_routed.rpt`
-2. 수치가 바뀌었으면 `report/hardware_summary.md` 갱신 (LUT/FF/WNS/Fmax)
+2. 수치가 바뀌었으면 `report/하드웨어_성능_요약.md` 갱신 (LUT/FF/WNS/Fmax)
 
 ## RTL self-check
 

@@ -22,6 +22,6 @@
 
 ## 어디서부터 볼까
 
-1. 현재 상황: [report/project_status.md](EventSense-IP/report/project_status.md)
-2. 프로젝트 설명: [report/project_guide_ko.md](EventSense-IP/report/project_guide_ko.md)
-3. 보드 도착하면: [report/bringup_checklist.md](EventSense-IP/report/bringup_checklist.md)
+1. 현재 상황: [진행현황_및_남은계획.md](EventSense-IP/report/진행현황_및_남은계획.md)
+2. 프로젝트 설명: [프로젝트_전체_설명서.md](EventSense-IP/report/프로젝트_전체_설명서.md)
+3. 보드 도착하면: [보드_브링업_체크리스트.md](EventSense-IP/report/보드_브링업_체크리스트.md)
