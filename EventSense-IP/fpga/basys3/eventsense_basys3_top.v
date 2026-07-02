@@ -1,6 +1,11 @@
 `timescale 1ns / 1ps
 
-module eventsense_basys3_top (
+module eventsense_basys3_top #(
+    // 100 MHz / 100_000 = 1 kHz sample rate, matching the simulated sample
+    // rate so baseline tracking is visible to the eye. Lower this in
+    // simulation to keep runs short.
+    parameter SAMPLE_DIV = 100_000
+) (
     input wire clk,
     input wire btnC,
     input wire [15:0] sw,
@@ -9,6 +14,28 @@ module eventsense_basys3_top (
     output wire dp,
     output reg [3:0] an
 );
+
+    // btnC is asynchronous; synchronize it before using it as reset.
+    reg [1:0] rst_sync;
+    always @(posedge clk) begin
+        rst_sync <= {rst_sync[0], btnC};
+    end
+    wire rst = rst_sync[1];
+
+    reg [$clog2(SAMPLE_DIV)-1:0] sample_cnt;
+    reg sample_tick;
+    always @(posedge clk) begin
+        if (rst) begin
+            sample_cnt <= 0;
+            sample_tick <= 1'b0;
+        end else if (sample_cnt == SAMPLE_DIV - 1) begin
+            sample_cnt <= 0;
+            sample_tick <= 1'b1;
+        end else begin
+            sample_cnt <= sample_cnt + 1'b1;
+            sample_tick <= 1'b0;
+        end
+    end
 
     wire out_valid;
     wire [11:0] smooth_out;
@@ -20,8 +47,8 @@ module eventsense_basys3_top (
 
     eventsense_top u_eventsense_top (
         .clk(clk),
-        .rst(btnC),
-        .in_valid(1'b1),
+        .rst(rst),
+        .in_valid(sample_tick),
         .sample_in(sw[11:0]),
         .out_valid(out_valid),
         .smooth_out(smooth_out),
@@ -34,7 +61,7 @@ module eventsense_basys3_top (
 
     reg [23:0] event_hold;
     always @(posedge clk) begin
-        if (btnC) begin
+        if (rst) begin
             event_hold <= 24'd0;
         end else if (event_flag) begin
             event_hold <= 24'hFFFFFF;
@@ -61,7 +88,7 @@ module eventsense_basys3_top (
 
     reg [16:0] refresh_counter;
     always @(posedge clk) begin
-        if (btnC) begin
+        if (rst) begin
             refresh_counter <= 17'd0;
         end else begin
             refresh_counter <= refresh_counter + 17'd1;
