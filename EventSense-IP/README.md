@@ -53,15 +53,19 @@ python sim/eventsense_algorithm.py
 python sim/plot_results.py
 ```
 
-Codex bundled Python을 쓸 때는 루트 폴더에서 다음처럼 실행할 수 있습니다.
+RTL self-check (Vivado 필요):
 
 ```powershell
-& "C:\Users\kjs85\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe" EventSense-IP\sim\generate_sensor_data.py
-& "C:\Users\kjs85\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe" EventSense-IP\sim\eventsense_algorithm.py
-& "C:\Users\kjs85\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe" EventSense-IP\sim\plot_results.py
+cmd /c vivado\run_selfcheck_xsim.bat
 ```
+
+## Documents
+
+진행 현황, 발표 자료, 브링업 체크리스트 등 모든 문서는 [report/README.md](report/README.md)에서 안내합니다.
 
 ## Hardware Note
 
-Basys 3의 XADC에 FSR 전압을 넣을 때는 입력 범위를 0~1V 안으로 제한해야 합니다. 3.3V를 그대로 XADC 입력에 넣으면 보드 손상 위험이 있습니다.
+실센서 입력은 XADC 대신 **Pmod AD1 (12-bit SPI ADC)** 을 사용하기로 확정했습니다.
+FSR 전압분배 출력이 Pmod AD1 입력 범위(0~3.3V) 안인지 배선 전에 멀티미터로 확인합니다.
+(XADC는 0~1V 제한 때문에 실수 시 보드 손상 위험이 있어 제외)
 

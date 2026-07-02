@@ -1,0 +1,40 @@
+set repo_dir {C:/Users/kjs85/Desktop/SemiconductorDesign/EventSense-IP}
+set build_dir [file join $repo_dir vivado build_basys3]
+set project_dir [file join $build_dir eventsense_basys3_project]
+
+lappend auto_path {C:/AMDDesignTools/2026.1/Vivado/data/XilinxTclStore/support/appinit}
+lappend auto_path {C:/AMDDesignTools/2026.1/Vivado/data/XilinxTclStore/support/args}
+lappend auto_path {C:/AMDDesignTools/2026.1/Vivado/data/XilinxTclStore/tclapp}
+set_param general.maxThreads 1
+
+create_project eventsense_basys3 $project_dir -part xc7a35tcpg236-1 -force
+
+set source_files [list]
+lappend source_files [file join $repo_dir rtl moving_average.v]
+lappend source_files [file join $repo_dir rtl baseline_tracker.v]
+lappend source_files [file join $repo_dir rtl event_detector.v]
+lappend source_files [file join $repo_dir rtl eventsense_top.v]
+lappend source_files [file join $repo_dir fpga basys3 eventsense_basys3_top.v]
+add_files -fileset sources_1 $source_files
+
+set xdc_file [file join $repo_dir fpga basys3 basys3_eventsense.xdc]
+add_files -fileset constrs_1 [list $xdc_file]
+set_property top eventsense_basys3_top [get_filesets sources_1]
+update_compile_order -fileset sources_1
+
+launch_runs synth_1 -jobs 1
+wait_on_run synth_1
+launch_runs impl_1 -to_step write_bitstream -jobs 1
+wait_on_run impl_1
+
+set status [get_property STATUS [get_runs impl_1]]
+puts "CODEX_IMPL_STATUS=$status"
+set bitfile [file join $project_dir eventsense_basys3.runs impl_1 eventsense_basys3_top.bit]
+if {[file exists $bitfile]} {
+    puts "CODEX_BIT_RESULT=PASS"
+    puts "CODEX_BIT_FILE=$bitfile"
+    exit 0
+} else {
+    puts "CODEX_BIT_RESULT=FAIL"
+    exit 1
+}
