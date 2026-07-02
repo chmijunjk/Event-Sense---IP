@@ -25,6 +25,18 @@ C:\AMDDesignTools\2026.1\Vivado\bin\vivado.bat -mode batch -source ..\create_bas
 vivado/build_basys3/eventsense_basys3_project/eventsense_basys3.runs/impl_1/eventsense_basys3_top.bit
 ```
 
+## 실센서(AD1) 변형 빌드
+
+보드에 FSR + Pmod AD1을 배선한 뒤에는 top을 `eventsense_ad1_top`으로 바꿔 빌드한다.
+`create_basys3_project_and_bitstream.tcl`에서:
+
+1. `source_files`에 `rtl/pmod_ad1_spi.v`, `rtl/uart_tx.v`, `rtl/event_uart_streamer.v`,
+   `fpga/basys3/eventsense_ad1_top.v` 추가
+2. XDC를 `fpga/basys3/basys3_eventsense_ad1.xdc`로 교체
+3. `set_property top eventsense_ad1_top ...`으로 변경
+
+PC에서는 시리얼 터미널 115200 8N1로 이벤트 패킷(0xA5, 값 상위, 값 하위)을 수신한다.
+
 ## 빌드 후 할 일
 
 1. `impl_1/` 안의 아래 3개 리포트를 `synthesis_reports/`에 복사 (git 보관용):

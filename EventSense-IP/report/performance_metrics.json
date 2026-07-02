@@ -1,12 +1,12 @@
 {
   "samples": 2000,
-  "event_count": 57,
-  "event_compression_ratio_percent": 97.15,
-  "raw_rmse": 30.716274188123794,
-  "corrected_rmse": 24.3696327424112,
-  "rmse_reduction_percent": 20.662146088559386,
-  "baseline_mean_abs_error": 18.828,
-  "raw_zero_pressure_variance": 713.3033797048231,
-  "corrected_zero_pressure_variance": 163.5742850081209,
-  "noise_variance_reduction_percent": 77.06806252960547
+  "event_count": 53,
+  "event_compression_ratio_percent": 97.35000000000001,
+  "raw_rmse": 29.853291275837577,
+  "corrected_rmse": 24.460018397376565,
+  "rmse_reduction_percent": 18.06592388299302,
+  "baseline_mean_abs_error": 17.9105,
+  "raw_zero_pressure_variance": 349.5331184238401,
+  "corrected_zero_pressure_variance": 132.94291081138337,
+  "noise_variance_reduction_percent": 61.9655752762809
 }
