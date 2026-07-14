@@ -1,28 +1,32 @@
-# 제27회 대한민국 반도체설계대전 준비
+# 제7회 대학생 반도체설계대전 — EventSense-IP
 
-## 폴더 구성
+이 작업공간에는 대회 원본 자료와 실제 출품 프로젝트만 남겨 두었다.
+현재 기준일은 2026-07-14이며, 알고리즘·RTL·Vivado 구현·Basys 3 실물 검증까지 완료된 상태다.
+
+## 지금 먼저 볼 것
+
+1. 제출 준비: [제출 체크리스트](EventSense-IP/report/대회제출/제출_체크리스트.md)
+2. 최종 설명 원고: [설계결과물 설명서](EventSense-IP/report/대회제출/설계결과물_설명서_최종.md)
+3. 보드 다시 사용하기: [Basys 3 사용법](EventSense-IP/report/보드_브링업_체크리스트.md)
+4. 보드에 올릴 파일: [bitstreams 안내](EventSense-IP/bitstreams/README.md)
+5. 코드 위치 이해하기: [코드 구조 설명서](EventSense-IP/report/코드_구조_설명서.md)
+
+## 현재 확인된 결과
+
+- Python·MATLAB 교차검증 완료
+- Verilog RTL 2,000샘플 × 5신호 자동 비교 PASS
+- Basys 3 구현: LUT 259개(1.25%), FF 221개(0.53%), WNS +2.235 ns
+- FSR + Pmod AD1 + UART 실측 완료
+- 60초 동안 60,000샘플 중 1,134개 이벤트만 전송
+- 원시 16-bit 전송 대비 통신량 97.165% 절감
+
+실측 원본과 해석은 [실측 기록](EventSense-IP/report/검증기록/실측_2026-07-13.md)에 있다.
+
+## 폴더
 
 | 폴더 | 내용 |
 | --- | --- |
-| `EventSense-IP/` | 출품작 프로젝트 전체 (RTL, 시뮬레이션, Vivado, 문서) |
-| `대회자료/` | 공고문, 참가신청서, 지난 대회 평가 결과 PDF |
+| [EventSense-IP](EventSense-IP/) | RTL, 시뮬레이션, FPGA 빌드 스크립트, 보고서 전체 |
+| [대회자료](대회자료/) | 공고문·신청서·평가 결과 원본 PDF |
 
-## EventSense-IP 내부 구성
-
-| 폴더 | 내용 |
-| --- | --- |
-| `rtl/` | 최종 제출용 수동 Verilog RTL (4개 모듈) |
-| `tb/` | 테스트벤치 (Python 골든 모델과 자동 비교하는 self-check 포함) |
-| `sim/` | Python 알고리즘 골든 모델, 데이터 생성/검증 스크립트 |
-| `matlab/`, `simulink/`, `hdl_codegen/` | MATLAB 교차검증, Simulink 모델, HDL Coder 산출물 |
-| `fpga/basys3/` | Basys 3 보드용 top 래퍼와 핀 제약(XDC) |
-| `vivado/` | 합성/비트스트림 스크립트, 근거 리포트 사본 (`synthesis_reports/`) |
-| `data/` | 합성 센서 데이터와 골든 벡터 |
-| `report/` | **모든 문서** — [report/README.md](EventSense-IP/report/README.md)에서 안내 |
-
-## 어디서부터 볼까
-
-1. 현재 상황: [진행현황_및_남은계획.md](EventSense-IP/report/진행현황_및_남은계획.md)
-2. 프로젝트 설명: [프로젝트_전체_설명서.md](EventSense-IP/report/프로젝트_전체_설명서.md)
-3. 코드가 궁금하면: [코드_구조_설명서.md](EventSense-IP/report/코드_구조_설명서.md) — 파일별 역할·데이터 흐름·정리 규칙
-4. 보드 도착하면: [보드_브링업_체크리스트.md](EventSense-IP/report/보드_브링업_체크리스트.md)
+임시 집필 폴더, 과거 초안, 교체 전 백업, Vivado/MATLAB 캐시는 정리했다. 다시 생성되는 파일은 각 하위 README의 명령으로 복구할 수 있다.

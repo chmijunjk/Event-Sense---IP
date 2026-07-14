@@ -1,4 +1,5 @@
-set repo_dir {C:/Users/kjs85/Desktop/SemiconductorDesign/EventSense-IP}
+set script_dir [file dirname [file normalize [info script]]]
+set repo_dir [file normalize [file join $script_dir ..]]
 set build_dir [file join $repo_dir vivado build_basys3]
 set project_dir [file join $build_dir eventsense_basys3_project]
 
