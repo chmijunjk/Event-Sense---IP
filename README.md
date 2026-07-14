@@ -24,4 +24,5 @@
 
 1. 현재 상황: [진행현황_및_남은계획.md](EventSense-IP/report/진행현황_및_남은계획.md)
 2. 프로젝트 설명: [프로젝트_전체_설명서.md](EventSense-IP/report/프로젝트_전체_설명서.md)
-3. 보드 도착하면: [보드_브링업_체크리스트.md](EventSense-IP/report/보드_브링업_체크리스트.md)
+3. 코드가 궁금하면: [코드_구조_설명서.md](EventSense-IP/report/코드_구조_설명서.md) — 파일별 역할·데이터 흐름·정리 규칙
+4. 보드 도착하면: [보드_브링업_체크리스트.md](EventSense-IP/report/보드_브링업_체크리스트.md)

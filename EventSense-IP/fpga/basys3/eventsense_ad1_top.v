@@ -6,6 +6,9 @@
 // Same display map as the switch demo top:
 // - sw[15:14] selects 7-seg/LED value: 00 smooth, 01 baseline, 10 corrected,
 //   11 event value
+// - sw[13] freezes the numeric display so a rapidly changing sensor value can
+//   be read by eye. With sw[13] low, the display is refreshed at 10 Hz while
+//   the ADC and EventSense pipeline continue running at 1 kHz.
 // - led[12] out_valid, led[13] freeze, led[14] event (held), led[15] sign
 // - UART: 3-byte packet (0xA5, value hi, value lo) per event, 115200 8N1
 module eventsense_ad1_top #(
@@ -111,14 +114,40 @@ module eventsense_ad1_top #(
         end
     end
 
-    reg signed [15:0] display_value;
+    reg signed [15:0] display_source;
     always @(*) begin
         case (sw[15:14])
-            2'b00: display_value = {4'd0, smooth_out};
-            2'b01: display_value = baseline_out;
-            2'b10: display_value = corrected_out;
-            default: display_value = event_value;
+            2'b00: display_source = {4'd0, smooth_out};
+            2'b01: display_source = baseline_out;
+            2'b10: display_source = corrected_out;
+            default: display_source = event_value;
         endcase
+    end
+
+    // Human-readable display path. Decimating only this path preserves the
+    // 1 kHz sensor-processing and event-detection behavior.
+    reg signed [15:0] display_value;
+    reg [6:0] display_decim;
+    reg [1:0] display_hold_sync;
+    wire display_hold = display_hold_sync[1];
+
+    always @(posedge clk) begin
+        if (rst) begin
+            display_value <= 16'sd0;
+            display_decim <= 7'd0;
+            display_hold_sync <= 2'b00;
+        end else begin
+            display_hold_sync <= {display_hold_sync[0], sw[13]};
+
+            if (!display_hold && out_valid) begin
+                if (display_decim == 7'd99) begin
+                    display_decim <= 7'd0;
+                    display_value <= display_source;
+                end else begin
+                    display_decim <= display_decim + 1'b1;
+                end
+            end
+        end
     end
 
     assign led[11:0] = display_value[11:0];
