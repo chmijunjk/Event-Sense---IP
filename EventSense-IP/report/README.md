@@ -26,6 +26,9 @@
 | 자료 | 내용 |
 | --- | --- |
 | [실측 기록](검증기록/실측_2026-07-13.md) | Basys 3 + Pmod AD1 + FSR 60초 시험 |
+| [정량 힘 최종 검증 결과](검증기록/정량_힘_최종_검증_결과_2026-07-18.md) | 50~150 g 교정·독립 검증, 반복성·히스테리시스·드리프트·접촉 시험 |
+| [정량 힘 검증 프로토콜](검증기록/정량_힘_검증_프로토콜_2026-07-18.md) | 최종 고정 구조와 분석·제외 기준 |
+| [정량 힘 검증 완료 엑셀](검증기록/EventSense_정량_힘_검증_완료_20260718.xlsx) | 16진수 ADC→질량·힘 변환 및 전체 정량 결과 |
 | [검증기록 폴더](검증기록/) | HDL Coder, RTL self-check, 시나리오, 버그 수정, 전체 재검증 |
 | [performance_metrics.md](performance_metrics.md) | Python 성능지표 |
 | [performance_metrics_matlab.txt](performance_metrics_matlab.txt) | MATLAB 교차검증 |

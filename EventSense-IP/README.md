@@ -14,6 +14,8 @@
 | Vivado 구현 | LUT 1.25%, FF 0.53%, DSP/BRAM 0, WNS +2.235 ns |
 | 실제 보드 | Basys 3 + Pmod AD1 + FSR + UART 동작 |
 | 실제 통신량 | 60초 시험에서 97.165% 절감 |
+| 정량 힘 검증 | 0.520~1.501 N에서 독립 검증 MAE 0.101 N |
+| 센서 한계 측정 | 50 g 반복 CV 4.531%, 1분/10분 드리프트 2.702%/8.385% |
 
 ## 폴더 구조
 
@@ -27,7 +29,8 @@
 | [hdl_codegen](hdl_codegen/) | HDL Coder 실행 스크립트와 핵심 생성 Verilog |
 | [fpga/basys3](fpga/basys3/) | Basys 3 top과 XDC |
 | [vivado](vivado/) | self-check·합성·비트스트림 빌드 스크립트 |
-| [bitstreams](bitstreams/) | 실제 보드에서 확인한 최종 bitstream 2개 |
+| [bitstreams](bitstreams/) | 데모·실센서·정량 측정용 bitstream |
+| [captures](captures/) | 정량 힘 검증의 원시 UART BIN·CSV |
 | [data](data/) | 재현에 필요한 입력·골든 벡터 |
 | [report](report/) | 최종 문서와 검증 근거 |
 
