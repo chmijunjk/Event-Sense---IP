@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:1100px; height:700px; background:#fff; overflow:hidden;
+    font-family:"Malgun Gothic","맑은 고딕",sans-serif; }
+  .card { position:absolute; border-radius:10px; background:#fff;
+    display:flex; flex-direction:column; justify-content:center; align-items:center;
+    gap:5px; text-align:center; }
+  .neutral { background:#F4F6F8; border:1.5px solid #AEB9C4; }
+  .blue    { background:#EDF3FA; border:1.5px solid #3D6FA8; }
+  .white   { border:1.5px solid #7E93A8; }
+  .green   { background:#EBF4EE; border:1.75px solid #4A8A5C; }
+  .card .name { font-size:16px; font-weight:700; color:#1A2733; letter-spacing:-0.3px; }
+  .card .sub  { font-size:12.5px; color:#4E5E6D; line-height:1.45; }
+  .lbl { position:absolute; font-size:12.5px; color:#B0762A; font-weight:700; text-align:center; }
+  .edge { position:absolute; font-size:12.5px; color:#6E7C8A; }
+</style></head>
+<body>
+
+  <div class="card neutral" style="left:370px; top:16px; width:360px; height:84px;">
+    <div class="name">합성 센서 데이터 2,000샘플</div>
+    <div class="sub">FSR-402 물리 모델 기반 (잡음 · 드리프트 · 이벤트 포함)</div>
+  </div>
+
+  <div class="card blue" style="left:36px; top:172px; width:300px; height:92px;">
+    <div class="name">Python 골든 모델</div>
+    <div class="sub">성능지표 A 산출</div>
+  </div>
+  <div class="card blue" style="left:400px; top:172px; width:300px; height:92px;">
+    <div class="name">MATLAB 독립 구현</div>
+    <div class="sub">성능지표 B 산출</div>
+  </div>
+  <div class="card blue" style="left:764px; top:172px; width:300px; height:92px;">
+    <div class="name">Simulink 모델</div>
+    <div class="sub">HDL Coder로 Verilog 자동생성<br>0 error / 0 warning</div>
+  </div>
+  <div class="lbl" style="left:238px; top:138px; width:260px;">지표 소수점 일치 (교차검증)</div>
+
+  <div class="card neutral" style="left:36px; top:352px; width:300px; height:92px;">
+    <div class="name">골든 기대벡터 내보내기</div>
+    <div class="sub">5개 신호 × 2,000 샘플</div>
+  </div>
+  <div class="card white" style="left:400px; top:340px; width:300px; height:118px;">
+    <div class="name">Verilog RTL (수동 설계)</div>
+    <div class="sub">xsim 시뮬레이션에서 샘플별 자동 대조<br>불일치 1건도 즉시 실패 처리</div>
+  </div>
+  <div class="card white" style="left:764px; top:340px; width:300px; height:118px;">
+    <div class="name">시나리오 검증 5종</div>
+    <div class="sub">드리프트 · 탭 · 지속눌림<br>저속램프 · 스파이크 (합격 기준 정의)</div>
+  </div>
+
+  <div class="card green" style="left:305px; top:566px; width:490px; height:104px;">
+    <div class="name">결과: 전 구간 PASS</div>
+    <div class="sub">smooth / baseline / corrected / event_flag / event_value<br>2,000샘플 × 5신호 100% 일치 · 시나리오 5종 전부 PASS</div>
+  </div>
+
+  <svg width="1100" height="700" style="position:absolute; left:0; top:0; pointer-events:none;">
+    <defs>
+      <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 1 L 9 5 L 0 9 z" fill="#66768A"/>
+      </marker>
+    </defs>
+    <g stroke="#66768A" stroke-width="1.7" fill="none" marker-end="url(#ah)">
+      <path d="M 450 100 C 300 118, 225 130, 190 168"/>
+      <line x1="550" y1="100" x2="550" y2="168"/>
+      <path d="M 650 100 C 800 118, 875 130, 910 168"/>
+      <line x1="186" y1="264" x2="186" y2="348"/>
+      <line x1="336" y1="396" x2="396" y2="396"/>
+      <line x1="914" y1="264" x2="914" y2="336"/>
+      <path d="M 760 396 L 704 396"/>
+      <line x1="550" y1="458" x2="550" y2="562"/>
+    </g>
+    <g stroke="#B0762A" stroke-width="1.6" stroke-dasharray="5 4" fill="none">
+      <line x1="340" y1="216" x2="396" y2="216"/>
+    </g>
+  </svg>
+  <div class="edge" style="left:200px; top:296px;">골든 벡터 내보내기</div>
+  <div class="edge" style="left:566px; top:500px;">전 벡터 자동 대조</div>
+
+</body></html>

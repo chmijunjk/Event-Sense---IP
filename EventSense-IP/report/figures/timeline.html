@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:1100px; height:790px; background:#fff; overflow:hidden;
+    font-family:"Malgun Gothic","맑은 고딕",sans-serif; }
+  .date { position:absolute; width:150px; text-align:right; font-size:13.5px;
+    font-weight:700; color:#3D5A78; }
+  .card { position:absolute; left:214px; width:862px; height:62px; border-radius:9px;
+    background:#fff; border:1.5px solid #7E93A8; padding:9px 18px 0;
+    display:flex; flex-direction:column; gap:3px; }
+  .c-hl  { background:#FBF3E9; border-color:#C98A3D; }
+  .c-end { background:#EBF4EE; border-color:#4A8A5C; }
+  .card .name { font-size:15px; font-weight:700; color:#1A2733; letter-spacing:-0.3px; }
+  .card .sub  { font-size:12.5px; color:#4E5E6D; }
+</style></head>
+<body>
+
+  <svg width="1100" height="790" style="position:absolute; left:0; top:0;">
+    <line x1="182" y1="30" x2="182" y2="760" stroke="#B9C6D2" stroke-width="2.5"/>
+    <g fill="#3D6FA8">
+      <circle cx="182" cy="52" r="6"/><circle cx="182" cy="126" r="6"/>
+      <circle cx="182" cy="200" r="6"/><circle cx="182" cy="274" r="6"/>
+      <circle cx="182" cy="348" r="6"/><circle cx="182" cy="422" r="6"/>
+      <circle cx="182" cy="496" r="6"/>
+    </g>
+    <g fill="#C98A3D">
+      <circle cx="182" cy="570" r="6"/><circle cx="182" cy="644" r="6"/>
+    </g>
+    <circle cx="182" cy="718" r="6" fill="#4A8A5C"/>
+  </svg>
+
+  <div class="date" style="left:8px; top:44px;">5월 초</div>
+  <div class="card" style="top:22px;">
+    <div class="name">아이템 선정 / 문제 정의</div>
+    <div class="sub">센서 잡음·드리프트 문제 정의, IP 범위 확정</div>
+  </div>
+
+  <div class="date" style="left:8px; top:118px;">5월 중순</div>
+  <div class="card" style="top:96px;">
+    <div class="name">알고리즘 개발 (Python)</div>
+    <div class="sub">합성 데이터 2,000샘플 생성, 골든 모델 작성 · 잡음 분산 62% 감소, 압축 97% 정량화</div>
+  </div>
+
+  <div class="date" style="left:8px; top:192px;">5월 하순</div>
+  <div class="card" style="top:170px;">
+    <div class="name">MATLAB / Simulink 교차검증</div>
+    <div class="sub">동일 알고리즘 MATLAB 구현으로 지표 일치 확인 · HDL Coder로 Verilog 자동생성</div>
+  </div>
+
+  <div class="date" style="left:8px; top:266px;">6월 초</div>
+  <div class="card" style="top:244px;">
+    <div class="name">Verilog RTL 직접 설계</div>
+    <div class="sub">4개 모듈 수동 작성 (시프트·덧셈 연산만 사용)</div>
+  </div>
+
+  <div class="date" style="left:8px; top:340px;">6월 중순</div>
+  <div class="card" style="top:318px;">
+    <div class="name">RTL 자동 검증 (self-check)</div>
+    <div class="sub">골든 벡터 전수 대조로 결함 2건 발견·수정</div>
+  </div>
+
+  <div class="date" style="left:8px; top:414px;">6월 하순</div>
+  <div class="card" style="top:392px;">
+    <div class="name">Vivado 합성 / 구현 / 비트스트림</div>
+    <div class="sub">Artix-7 타이밍 통과, LUT 1.25% 실측</div>
+  </div>
+
+  <div class="date" style="left:8px; top:488px;">7월 초</div>
+  <div class="card" style="top:466px;">
+    <div class="name">데이터 근거 강화 / 주변 IP</div>
+    <div class="sub">FSR-402 물리 모델 기반 데이터로 전환 · 시나리오 5종, SPI ADC·UART 사전 검증</div>
+  </div>
+
+  <div class="date" style="left:8px; top:562px;">7월 13일</div>
+  <div class="card c-hl" style="top:540px;">
+    <div class="name">보드 데모 (Basys 3)</div>
+    <div class="sub">스위치 데모 + FSR 실센서 연동, UART 압축률 97.165% 실측 완료</div>
+  </div>
+
+  <div class="date" style="left:8px; top:636px;">7월 18일</div>
+  <div class="card c-hl" style="top:614px;">
+    <div class="name">정량 힘 교정·검증</div>
+    <div class="sub">50/100/150 g 교정과 독립 검증 MAE 0.101 N · 접촉 30회 정량, 측정용 UART RTL 제작</div>
+  </div>
+
+  <div class="date" style="left:8px; top:710px;">7월 하순</div>
+  <div class="card c-end" style="top:688px;">
+    <div class="name">문서화 / 제출</div>
+    <div class="sub">설명서 완성, 예선 제출 (7월 23일 마감)</div>
+  </div>
+
+</body></html>

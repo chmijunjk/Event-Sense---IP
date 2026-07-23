@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:1140px; height:300px; background:#fff; overflow:hidden;
+    font-family:"Malgun Gothic","맑은 고딕",sans-serif; }
+  .title { position:absolute; top:14px; left:0; width:1140px; text-align:center;
+    font-size:20px; font-weight:700; color:#16324F; letter-spacing:-0.3px; }
+  .card { position:absolute; top:62px; height:134px; border-radius:10px;
+    display:flex; flex-direction:column; justify-content:center; align-items:center;
+    text-align:center; gap:5px; }
+  .card .name { font-size:18px; font-weight:700; color:#1A2733; letter-spacing:-0.4px; }
+  .card .sub  { font-size:13.5px; color:#4E5E6D; line-height:1.4; }
+  .neutral { background:#F4F6F8; border:1.5px solid #AEB9C4; }
+  .blue    { background:#EDF3FA; border:1.5px solid #3D6FA8; }
+  .green   { background:#EBF4EE; border:1.5px solid #4A8A5C; }
+  .step { font-size:11.5px; font-weight:700; color:#3D6FA8; letter-spacing:1px; }
+  .edge { position:absolute; top:202px; font-size:13px; font-style:italic; color:#6E7C8A; }
+  .note { position:absolute; top:252px; left:0; width:1140px; text-align:center;
+    font-size:14.5px; color:#4A5A68; }
+  .note b { color:#1A2733; font-weight:600; }
+</style></head>
+<body>
+  <div class="title">3단 스트리밍 파이프라인 &nbsp;·&nbsp; DSP·BRAM 없음, 시프트·덧셈만 사용</div>
+
+  <div class="card neutral" style="left:6px; width:160px;">
+    <div class="name">원시 샘플</div>
+    <div class="sub">FSR 센서<br>12-bit ADC</div>
+  </div>
+  <div class="card blue" style="left:200px; width:224px;">
+    <div class="step">1단</div>
+    <div class="name">이동평균 필터</div>
+    <div class="sub">4-tap 평균, &gt;&gt;2<br>순간 잡음 제거</div>
+  </div>
+  <div class="card blue" style="left:458px; width:224px;">
+    <div class="step">2단</div>
+    <div class="name">EMA 기준선 추적</div>
+    <div class="sub">&gt;&gt;5 드리프트 보정<br>|편차| &gt; 60 이면 freeze</div>
+  </div>
+  <div class="card blue" style="left:716px; width:224px;">
+    <div class="step">3단</div>
+    <div class="name">델타 이벤트 검출</div>
+    <div class="sub">|Δ전송값| ≥ 90<br>변화량 부호화</div>
+  </div>
+  <div class="card green" style="left:974px; width:160px;">
+    <div class="name">출력</div>
+    <div class="sub">보정값 +<br>이벤트 플래그</div>
+  </div>
+
+  <svg width="1140" height="300" style="position:absolute; left:0; top:0; pointer-events:none;">
+    <defs>
+      <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 1 L 9 5 L 0 9 z" fill="#66768A"/>
+      </marker>
+    </defs>
+    <g stroke="#66768A" stroke-width="1.8" marker-end="url(#ah)">
+      <line x1="168" y1="129" x2="196" y2="129"/>
+      <line x1="426" y1="129" x2="454" y2="129"/>
+      <line x1="684" y1="129" x2="712" y2="129"/>
+      <line x1="942" y1="129" x2="970" y2="129"/>
+    </g>
+  </svg>
+  <div class="edge" style="left:410px;">smooth</div>
+  <div class="edge" style="left:658px;">corrected</div>
+
+  <div class="note"><b>corrected = smooth − baseline</b> &nbsp;&nbsp;·&nbsp;&nbsp; 이벤트 샘플만 전송하여 데이터량 <b>97% 이상 절감</b></div>
+</body></html>

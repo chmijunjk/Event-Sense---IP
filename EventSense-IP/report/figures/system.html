@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:1180px; height:810px; background:#fff; overflow:hidden;
+    font-family:"Malgun Gothic","맑은 고딕",sans-serif; }
+  .group { position:absolute; border-radius:14px; }
+  .g-in   { background:#F0F7F2; border:2px solid #3E7A4E; }
+  .g-fpga { background:#F7FAFC; border:2px solid #6E89A6; }
+  .g-core { background:#FBF3E9; border:2px solid #C98A3D; }
+  .g-wrap { background:#EDF3FA; border:1.75px solid #5C7A99; }
+  .ghead { position:absolute; left:0; width:100%; text-align:center; }
+  .ghead .gname { font-size:19px; font-weight:700; color:#1A2733; letter-spacing:-0.3px; }
+  .ghead .gsub  { font-size:13px; color:#5A6B7A; margin-top:4px; }
+  .chip { display:inline-block; margin-left:9px; padding:3px 12px 4px; border-radius:20px;
+    font-size:12.5px; font-weight:700; vertical-align:3px; color:#fff; }
+  .c-core { background:#C98A3D; } .c-wrap { background:#5C7A99; } .c-in { background:#3E7A4E; }
+  .mod { position:absolute; border-radius:10px; background:#fff;
+    display:flex; flex-direction:column; justify-content:center; align-items:center;
+    gap:4px; text-align:center; }
+  .m-core { border:1.75px solid #C98A3D; }
+  .m-in   { border:1.75px solid #4A8A5C; }
+  .m-w    { border:1.5px solid #7E93A8; }
+  .mod .name { font-size:16px; font-weight:700; color:#1A2733; letter-spacing:-0.3px; }
+  .mod .sub  { font-size:13px; color:#4E5E6D; line-height:1.45; }
+  .lbl { position:absolute; font-size:12.5px; font-weight:700; color:#B0762A; }
+  .glbl { position:absolute; font-size:12.5px; font-weight:700; color:#3E7A4E; }
+  .note { position:absolute; text-align:center; font-size:13px; color:#4E5E6D; }
+</style></head>
+<body>
+
+  <!-- 실측 센서 입력 (좌) -->
+  <div class="group g-in" style="left:16px; top:20px; width:290px; height:744px;">
+    <div class="ghead" style="top:20px;"><span class="gname">실측 센서 입력</span><span class="chip c-in">아날로그 경로</span></div>
+  </div>
+  <div class="mod m-in" style="left:44px; top:110px; width:234px; height:130px;">
+    <div class="name">FSR + 10 kΩ 전압분배</div>
+    <div class="sub">3.3 V 분압 회로<br>힘에 따라 A0 전압 변화</div>
+  </div>
+  <div class="mod m-in" style="left:44px; top:330px; width:234px; height:140px;">
+    <div class="name">Pmod AD1</div>
+    <div class="sub">AD7476A 12-bit ADC<br>SPI 10 MHz</div>
+  </div>
+  <div class="note" style="left:44px; top:560px; width:234px;">변환값 data0[11:0]을<br>SPI(CS_n·SCLK·DOUT)로<br>FPGA에 전달</div>
+
+  <!-- FPGA (우) -->
+  <div class="group g-fpga" style="left:330px; top:20px; width:834px; height:744px;">
+    <div class="ghead" style="top:18px;"><span class="gname">Basys 3 FPGA (Artix-7 XC7A35T)</span>
+      <div class="gsub">100 MHz 시스템 클럭 · 센서 처리 1 kHz 샘플 tick</div></div>
+  </div>
+
+  <!-- 코어 -->
+  <div class="group g-core" style="left:356px; top:96px; width:782px; height:216px;">
+    <div class="ghead" style="top:14px;"><span class="gname">eventsense_top</span><span class="chip c-core">공통 코어 · 수동 작성 RTL</span></div>
+  </div>
+  <div class="mod m-core" style="left:376px; top:158px; width:178px; height:130px;">
+    <div class="name">이동평균 필터</div>
+    <div class="sub">4-tap, 덧셈 + &gt;&gt;2<br>순간 잡음 제거</div>
+  </div>
+  <div class="mod m-core" style="left:572px; top:158px; width:178px; height:130px;">
+    <div class="name">기준선 추적</div>
+    <div class="sub">freeze-EMA<br>|편차| &gt; 60 이면 동결</div>
+  </div>
+  <div class="mod m-core" style="left:768px; top:158px; width:178px; height:130px;">
+    <div class="name">이벤트 검출</div>
+    <div class="sub">|Δ전송값| ≥ 90 LSB<br>변화량 부호화</div>
+  </div>
+  <div class="mod m-core" style="left:964px; top:158px; width:154px; height:130px;">
+    <div class="name">출력 정렬</div>
+    <div class="sub">동일 샘플 기준<br>보정값 + 플래그</div>
+  </div>
+
+  <!-- 래퍼 3종 -->
+  <div class="group g-wrap" style="left:356px; top:452px; width:246px; height:284px;">
+    <div class="ghead" style="top:16px;"><span class="gname" style="font-size:16.5px;">스위치 데모</span></div>
+    <div class="ghead" style="top:44px;"><span class="gsub">eventsense_basys3_top</span></div>
+  </div>
+  <div class="mod m-w" style="left:376px; top:530px; width:206px; height:84px;">
+    <div class="sub">스위치 12-bit로 센서값 모사<br>btnC 리셋 동기화</div>
+  </div>
+  <div class="mod m-w" style="left:376px; top:632px; width:206px; height:84px;">
+    <div class="sub">LED 상태 표시<br>7-seg 16진 표시</div>
+  </div>
+
+  <div class="group g-wrap" style="left:624px; top:452px; width:246px; height:284px;">
+    <div class="ghead" style="top:16px;"><span class="gname" style="font-size:16.5px;">실센서 이벤트</span></div>
+    <div class="ghead" style="top:44px;"><span class="gsub">eventsense_ad1_top</span></div>
+  </div>
+  <div class="mod m-w" style="left:644px; top:530px; width:206px; height:84px;">
+    <div class="sub">SPI 수신 → 코어 처리<br>(1 kHz)</div>
+  </div>
+  <div class="mod m-w" style="left:644px; top:632px; width:206px; height:84px;">
+    <div class="sub">이벤트 샘플만<br>3바이트 UART 전송</div>
+  </div>
+
+  <div class="group g-wrap" style="left:892px; top:452px; width:246px; height:284px;">
+    <div class="ghead" style="top:16px;"><span class="gname" style="font-size:16.5px;">정량 측정</span></div>
+    <div class="ghead" style="top:44px;"><span class="gsub">eventsense_ad1_characterization_top</span></div>
+  </div>
+  <div class="mod m-w" style="left:912px; top:530px; width:206px; height:84px;">
+    <div class="sub">전 샘플 1 kHz<br>원시 스트리밍</div>
+  </div>
+  <div class="mod m-w" style="left:912px; top:632px; width:206px; height:84px;">
+    <div class="sub">9바이트 UART<br>누락 샘플 검증</div>
+  </div>
+
+  <!-- 화살표 -->
+  <svg width="1180" height="810" style="position:absolute; left:0; top:0; pointer-events:none;">
+    <defs>
+      <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+        <path d="M 0 1 L 9 5 L 0 9 z" fill="#66768A"/></marker>
+      <marker id="ahg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+        <path d="M 0 1 L 9 5 L 0 9 z" fill="#3E7A4E"/></marker>
+      <marker id="ahc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+        <path d="M 0 1 L 9 5 L 0 9 z" fill="#B0762A"/></marker>
+    </defs>
+    <!-- 입력 경로 -->
+    <g stroke="#3E7A4E" stroke-width="2.2" fill="none">
+      <line x1="161" y1="240" x2="161" y2="326" marker-end="url(#ahg)"/>
+      <path d="M 278 380 L 322 380 L 322 424 L 700 424 L 700 448" marker-end="url(#ahg)"/>
+      <path d="M 322 424 L 968 424 L 968 448" marker-end="url(#ahg)"/>
+    </g>
+    <!-- 코어 내부 -->
+    <g stroke="#66768A" stroke-width="2" marker-end="url(#ah)">
+      <line x1="554" y1="223" x2="568" y2="223"/>
+      <line x1="750" y1="223" x2="764" y2="223"/>
+      <line x1="946" y1="223" x2="960" y2="223"/>
+    </g>
+    <!-- 인스턴스화 -->
+    <g stroke="#C98A3D" stroke-width="2" stroke-dasharray="7 5" fill="none" marker-end="url(#ahc)">
+      <line x1="479" y1="312" x2="479" y2="448"/>
+      <line x1="747" y1="312" x2="747" y2="448"/>
+      <line x1="1015" y1="312" x2="1015" y2="448"/>
+    </g>
+    <!-- 래퍼 내부 세로 -->
+    <g stroke="#66768A" stroke-width="1.8" marker-end="url(#ah)">
+      <line x1="479" y1="614" x2="479" y2="628"/>
+      <line x1="747" y1="614" x2="747" y2="628"/>
+      <line x1="1015" y1="614" x2="1015" y2="628"/>
+    </g>
+  </svg>
+  <div class="lbl" style="left:494px; top:368px;">인스턴스화</div>
+  <div class="lbl" style="left:762px; top:368px;">인스턴스화</div>
+  <div class="lbl" style="left:1030px; top:368px;">인스턴스화</div>
+  <div class="glbl" style="left:338px; top:398px;">SPI · data0[11:0]</div>
+
+  <div class="note" style="left:0px; top:778px; width:1180px;">세 래퍼는 동일한 공통 코어를 인스턴스화하며, 실센서 이벤트 래퍼와 정량 측정 래퍼가 같은 FSR·ADC 입력 경로를 사용한다.</div>
+
+</body></html>

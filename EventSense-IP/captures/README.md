@@ -6,7 +6,7 @@
 | --- | --- |
 | `calibration_final_fixture/` | R1~R3 교정, R4~R5 독립 검증 |
 | `repeatability_50g_final_fixture/` | 50 g 반복 5회(첫 파일 4회 + `R5/` 1회) |
-| `drift_1min/R2/` | 1분 공식 반복 중 첫 회차 원본·재디코딩 CSV |
+| `drift_1min/R2/` | 1분 공식 반복 중 첫 회차 원본·재디코딩 CSV — 기본 CSV(22,707행)는 캡처 중단된 부분 파일이며, 전체본은 `.decoded.csv`(BIN 109,972패킷 재해석본)를 사용할 것 |
 | `drift_1min_final_fixture/` | 1분 반복 R2, 실패 R3, 재측정 R3_retry |
 | `drift_10min_final_fixture/` | 100 g 10분 지속 하중 |
 | `contacts_30_final_fixture/` | 손가락 의도 접촉 30회 |

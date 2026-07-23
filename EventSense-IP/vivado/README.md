@@ -22,6 +22,8 @@ EventSense-IP 폴더에서:
 
     cmd /c vivado\run_selfcheck_xsim.bat
 
+스크립트는 `py -3`, `python` 순서로 Python 3를 찾는다. 별도 실행 파일을 사용하려면 먼저 `EVENTSENSE_PYTHON` 환경 변수에 `python.exe`의 전체 경로를 지정한다.
+
 마지막에 다음 문장이 나와야 한다.
 
     PASS: EventSense RTL matched Python golden model for 2000 samples
