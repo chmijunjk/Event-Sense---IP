@@ -1,0 +1,231 @@
+{
+  "sdf": {
+    "mtm_control": "TYPICAL",
+    "kinds": {
+      "INTERCONNECT": {
+        "records": 9469,
+        "triplets": 18938,
+        "missing_min": 0,
+        "missing_typ": 18938,
+        "missing_max": 0,
+        "first_line": 19,
+        "example": "(INTERCONNECT FE_OFC438_n_203/Y g9592__9315/S0  (0.004::0.004) (0.004::0.004))"
+      },
+      "IOPATH": {
+        "records": 11963,
+        "triplets": 23693,
+        "missing_min": 0,
+        "missing_typ": 23693,
+        "missing_max": 0,
+        "first_line": 9497,
+        "example": "(IOPATH A Y  (0.109::0.111) (0.108::0.109))"
+      },
+      "WIDTH": {
+        "records": 1241,
+        "triplets": 1241,
+        "missing_min": 0,
+        "missing_typ": 1241,
+        "missing_max": 0,
+        "first_line": 13686,
+        "example": "(WIDTH (negedge RN) (0.453::0.453))"
+      },
+      "RECREM": {
+        "records": 215,
+        "triplets": 430,
+        "missing_min": 0,
+        "missing_typ": 430,
+        "missing_max": 0,
+        "first_line": 13687,
+        "example": "(RECREM (posedge RN) (posedge CK) (-0.061::-0.061) (0.170::0.170))"
+      },
+      "SETUPHOLD": {
+        "records": 1026,
+        "triplets": 2052,
+        "missing_min": 0,
+        "missing_typ": 2052,
+        "missing_max": 0,
+        "first_line": 13688,
+        "example": "(SETUPHOLD (posedge D) (posedge CK) (0.108::0.108) (-0.062::-0.062))"
+      }
+    },
+    "total_records": 23914,
+    "scope": "Static scan of generated SDF; no Xcelium rerun"
+  },
+  "numeric_model": {
+    "scope": "Mathematical model only, not RTL simulation",
+    "coefficient_policy": "nearest Q1.14, ties toward positive infinity",
+    "pixel_rounding_policy": "floor(value + 0.5), matches RTL expression",
+    "pixels_per_angle": 691200,
+    "total_pixel_angle_pairs": 7603200,
+    "analytic_per_axis_error_bound_pixels": 0.525634765625,
+    "angles": [
+      {
+        "angle_deg": 0,
+        "cos_q14": 16384,
+        "sin_q14": 0,
+        "max_abs_x_error_pixels": 0.0,
+        "max_abs_y_error_pixels": 0.0
+      },
+      {
+        "angle_deg": 30,
+        "cos_q14": 14189,
+        "sin_q14": 8192,
+        "max_abs_x_error_pixels": 0.5000000000000284,
+        "max_abs_y_error_pixels": 0.5000000000000284
+      },
+      {
+        "angle_deg": 45,
+        "cos_q14": 11585,
+        "sin_q14": 11585,
+        "max_abs_x_error_pixels": 0.5067093990478497,
+        "max_abs_y_error_pixels": 0.5067093990478497
+      },
+      {
+        "angle_deg": 60,
+        "cos_q14": 8192,
+        "sin_q14": 14189,
+        "max_abs_x_error_pixels": 0.5000000000000568,
+        "max_abs_y_error_pixels": 0.5000000000000284
+      },
+      {
+        "angle_deg": 90,
+        "cos_q14": 0,
+        "sin_q14": 16384,
+        "max_abs_x_error_pixels": 5.684341886080802e-14,
+        "max_abs_y_error_pixels": 2.842170943040401e-14
+      },
+      {
+        "angle_deg": 135,
+        "cos_q14": -11585,
+        "sin_q14": 11585,
+        "max_abs_x_error_pixels": 0.5067093990478497,
+        "max_abs_y_error_pixels": 0.5067093990478497
+      },
+      {
+        "angle_deg": 180,
+        "cos_q14": -16384,
+        "sin_q14": 0,
+        "max_abs_x_error_pixels": 5.684341886080802e-14,
+        "max_abs_y_error_pixels": 6.039613253960852e-14
+      },
+      {
+        "angle_deg": 225,
+        "cos_q14": -11585,
+        "sin_q14": -11585,
+        "max_abs_x_error_pixels": 0.5067093990479066,
+        "max_abs_y_error_pixels": 0.5067093990478497
+      },
+      {
+        "angle_deg": 270,
+        "cos_q14": 0,
+        "sin_q14": -16384,
+        "max_abs_x_error_pixels": 1.1368683772161603e-13,
+        "max_abs_y_error_pixels": 7.105427357601002e-14
+      },
+      {
+        "angle_deg": 315,
+        "cos_q14": 11585,
+        "sin_q14": -11585,
+        "max_abs_x_error_pixels": 0.5067093990478497,
+        "max_abs_y_error_pixels": 0.5067093990478497
+      },
+      {
+        "angle_deg": -30,
+        "cos_q14": 14189,
+        "sin_q14": -8192,
+        "max_abs_x_error_pixels": 0.5000000000000284,
+        "max_abs_y_error_pixels": 0.5000000000000284
+      }
+    ]
+  },
+  "input_traces": {
+    "scope": "All local DELTA files under draft field interpretation; not SDK verification",
+    "traces": [
+      {
+        "archive": "digital/2026-09-15-14-27-41-DELTA.zip",
+        "unknown_non_group_words": 7,
+        "packets": 27112057,
+        "columns": 1952385,
+        "mirror_1_columns": 0,
+        "invalid_column_packets": 0,
+        "group_packets": 25153472,
+        "mgroup_packets": 21185122,
+        "groups_before_first_column": 2,
+        "events_before_first_column": 3,
+        "empty_group_packets": 0,
+        "events": 86778745,
+        "events_with_invalid_column": 0,
+        "events_with_invalid_row": 0,
+        "mgroup_second_address_underflow": 0,
+        "sgroup_overlap_pixels": 0,
+        "first_column_word_index": 9,
+        "groups_in_prefix": [
+          {
+            "word_index": 7,
+            "hex": "94668004",
+            "mask_events": 2
+          },
+          {
+            "word_index": 8,
+            "hex": "81660020",
+            "mask_events": 1
+          }
+        ]
+      },
+      {
+        "archive": "digital/2026-09-22-16-42-32-DELTA.zip",
+        "unknown_non_group_words": 7,
+        "packets": 24849727,
+        "columns": 1862822,
+        "mirror_1_columns": 0,
+        "invalid_column_packets": 0,
+        "group_packets": 22980716,
+        "mgroup_packets": 19569570,
+        "groups_before_first_column": 1,
+        "events_before_first_column": 1,
+        "empty_group_packets": 0,
+        "events": 75340609,
+        "events_with_invalid_column": 0,
+        "events_with_invalid_row": 0,
+        "mgroup_second_address_underflow": 0,
+        "sgroup_overlap_pixels": 0,
+        "first_column_word_index": 8,
+        "groups_in_prefix": [
+          {
+            "word_index": 7,
+            "hex": "80ce0001",
+            "mask_events": 1
+          }
+        ]
+      },
+      {
+        "archive": "digital/2026-09-22-16-42-44-DELTA.zip",
+        "unknown_non_group_words": 7,
+        "packets": 27819484,
+        "columns": 1934455,
+        "mirror_1_columns": 0,
+        "invalid_column_packets": 0,
+        "group_packets": 25878861,
+        "mgroup_packets": 22386436,
+        "groups_before_first_column": 0,
+        "events_before_first_column": 0,
+        "empty_group_packets": 0,
+        "events": 88075183,
+        "events_with_invalid_column": 0,
+        "events_with_invalid_row": 0,
+        "mgroup_second_address_underflow": 0,
+        "sgroup_overlap_pixels": 0,
+        "first_column_word_index": 7,
+        "groups_in_prefix": []
+      }
+    ]
+  },
+  "source_sha256": {
+    "rtl/delta_packet_decoder.sv": "f766e2e9152227f76cc59f9b252b636ac49263badda12477afdcfe3a030e6617",
+    "rtl/world_coord_mapper_3mul.sv": "9a3cd24e2fc15dcfc276a373a84f326699e23861eb97043eb84dc9fb9dc8b27f",
+    "rtl/dvs_world_mapper_top.sv": "ad85c49a29ce29ebce6d57dad54fcd0be72698b1a8795ed293412502f492a6bc",
+    "scripts/postsim.sdf_cmd": "b9d79074bd98876823ac18836a660aea36f5131f6f11c024db5112813dcaf772",
+    "scripts/generate_real_vectors.py": "c00a81c2c15b72073713ca00b6e95dc8c393f791772615c8d18598726a530387",
+    "reports/innovus/dvs_world_mapper_top_postroute.sdf": "c46686078c3a44fdf524e53cae1284e448ff2b585ba9964363aef29312430028"
+  }
+}
