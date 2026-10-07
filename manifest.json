@@ -1,0 +1,26 @@
+{
+  "source": "digital.zip",
+  "recordings": [
+    {
+      "file": "2026-09-15-14-27-41-DELTA.zip",
+      "bytes": 86038657,
+      "sha256": "5be890f85a3a26287d6929c7b4ac96ed3d0b26af9871b36bf9ff894a4f6d6e21",
+      "dvs_member": "2026-09-15-14-27-41-DELTA.dvs",
+      "dvs_bytes": 108448228
+    },
+    {
+      "file": "2026-09-22-16-42-32-DELTA.zip",
+      "bytes": 79530251,
+      "sha256": "df9b03e20899f6697b8b975036022a4c0656f8c7a622c97aad6bc6c6047e2a7a",
+      "dvs_member": "2026-09-22-16-42-32-DELTA.dvs",
+      "dvs_bytes": 99398908
+    },
+    {
+      "file": "2026-09-22-16-42-44-DELTA.zip",
+      "bytes": 89626023,
+      "sha256": "768b779d6cb6126f9f3f2f17ad886a0e502d6441c63d4c2627ceefb38caf6c5c",
+      "dvs_member": "2026-09-22-16-42-44-DELTA.dvs",
+      "dvs_bytes": 111277936
+    }
+  ]
+}
