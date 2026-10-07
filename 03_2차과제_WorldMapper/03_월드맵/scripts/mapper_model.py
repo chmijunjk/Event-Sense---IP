@@ -72,7 +72,7 @@ def write_cfg(path: Path, gframes, theta_rad, world_cx, world_cy) -> dict[str, n
     }
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="", encoding="ascii") as handle:
-        writer = csv.writer(handle)
+        writer = csv.writer(handle, lineterminator="\n")
         writer.writerow(CFG_FIELDS)
         for row in zip(*(table[k] for k in CFG_FIELDS)):
             writer.writerow([*(int(v) for v in row[:5]), f"{row[5]:.6f}"])
