@@ -1,0 +1,5 @@
+top=aer_v1_row_top
+clock_ns=4.000
+library=/home/data/aiasic26410/nexus_aer_2026/pdk/gsclib045_all_v4.7/gsclib045/timing/slow_vdd1v0_basicCells.lib
+power_mode=vectorless
+boundary=transmitter_only

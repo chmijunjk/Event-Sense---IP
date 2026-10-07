@@ -1,0 +1,7 @@
+archive=2026-09-15-14-27-41-DELTA.zip
+member=2026-09-15-14-27-41-DELTA.dvs
+start_word=9
+packet_count=4096
+expected_event_count=3321
+angle_deg=0
+world_center=2048,1024

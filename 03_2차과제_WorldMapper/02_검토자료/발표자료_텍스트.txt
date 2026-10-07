@@ -1,0 +1,272 @@
+ppt/slides/slide1.xml
+DIGITAL 2차 최종 설계
+DELTA AER
+World Mapper
+960 × 720 pixel coordinate
+→ 4096 × 2048 world memory
+RTL · Synthesis · Place & Route · Post-Sim
+NEXUS  |  AI 반도체 회로 설계 경진대회
+2026-09-30 설계 기준
+
+ppt/slides/slide2.xml
+SCOPE
+02
+과제 정의
+n × m  ≪  N × M
+960 × 720
+시각 뉴런 좌표
+고정 위치
+방향 변경
+4096 × 2048
+world memory
+01
+입력
+NRV DELTA 32-bit 패킷
+02
+변환
+Q1.14 2D rotation
+03
+출력
+23-bit world address
+04
+저장
+외부 SRAM update interface
+200 MHz
+목표 주파수
+200 MEvents/s
+처리율 상한
+SRAM 제외
+코어 PPA 경계
+설계 경계  |  pad · package · external SRAM 제외
+
+ppt/slides/slide3.xml
+DATA
+03
+공식 데이터 특성
+3개 시퀀스 / 약 1.59초
+960 × 720 · ON/OFF polarity · frame marker
+최대 평균 대비 약 3.6× 처리 여유
+
+ppt/slides/slide4.xml
+ARCHITECTURE
+04
+시스템 구조
+DELTA 입력
+32-bit / ready-valid
+패킷 디코더
+column · group · mask
+3-Mul 회전
+Q1.14 / 4-cycle
+경계 검사
+clip · drop counter
+SRAM 주소
+23-bit / write pulse
+event stream
+world update
+전역 stall 경로
+mem_ready
+mapper valid
+decoder ready
+pkt_ready
+4 cycle
+좌표 변환 latency
+1 event/cycle
+steady-state throughput
+lossless
+backpressure 적용
+observable
+복원·drop·error counter
+
+ppt/slides/slide5.xml
+DECODER
+05
+DELTA 패킷 디코딩
+32-bit packet
+type
+mirror / frame
+column / group
+mask / polarity
+COLUMN
+열 문맥 갱신
+SGROUP
+OFF → ON
+MGROUP
+group1 → group2
+EVENT
+lowest-bit 우선
+직렬화 순서
+SGROUP  OFF[7:0] → ON[7:0]    |    MGROUP  group1[7:0] → group2[15:8]
+mask 잔존 시 pkt_ready = 0
+최대 16
+패킷당 직렬 이벤트
+3종
+packet · event · error counter
+무손실
+ready/valid handshake
+mirror 대응
+group2 주소 반전
+
+ppt/slides/slide6.xml
+DATAPATH
+06
+3-Multiplier 좌표 변환
+기존 4곱셈
+4
+x′ = c·u − s·v
+y′ = s·u + c·v
+multiplier = 4
+제안 3곱셈
+3
+p = c·(u+v)
+q = (s−c)·u
+r = (s+c)·v
+x′ = p−r    y′ = p+q
+곱셈기 25% 감소
+Q1.14 좌표식
+u=x−480  ·  v=y−360  ·  X=X0+round(x′)  ·  Y=Y0+round(y′)
+S0 중심 이동
+S1 pre-add
+S2 multiply
+S3 add/sub
+S4 주소
+
+ppt/slides/slide7.xml
+ADDRESS
+07
+메모리 매핑
+SENSOR
+(x, y)
+960 × 720
+rotation
++ origin
+WORLD MEMORY
+(X, Y)
+4096 × 2048
+addr = { world_y[10:0], world_x[11:0] }
+23 bit
+범위 내 → write valid    |    범위 밖 → drop counter
+
+ppt/slides/slide8.xml
+VERIFY
+08
+RTL 기능 검증
+Directed sequence
+COLUMN
+SGROUP
+EVENT 0
+EVENT 1
+MGROUP
+EVENT 2
+FRAME END
+검증 항목
+PASS
+좌표 항등
+(480,360) → (2048,1024)
+PASS
+90° 회전
+Q1.14 sin/cos exact
+PASS
+backpressure
+mem_ready=0 안정성
+PASS
+범위 처리
+drop=1 / no write
+WORLD_MAPPER_TEST_PASS
+8
+packet words
+4
+decoded
+3
+mapped
+dropped = 1
+
+ppt/slides/slide9.xml
+REAL DATA
+09
+실데이터 검증
+4,096
+공식 packet words
+3,321
+복원 event
+0
+format error
+100%
+Python golden exact match
+WORLD_MAPPER_REAL_DATA_PASS  packets=4096  events=3321  errors=0
+
+ppt/slides/slide10.xml
+GENUS
+10
+합성 및 타이밍
+3,770
+standard cells
+513
+sequential
+3,257
+combinational
++0.408 ns
+setup WNS @ 5.0 ns
+0.000 ns
+setup TNS
+합성 결과
+9716.220 µm²
+cell area
+0.789289 mW
+vectorless total power
+Cadence Genus 23.14 · slow 0.9 V · 125 °C
+5.0 ns
+target clock
+200 MHz
+동작 주파수 충족
+critical path 4.592 ns
+
+ppt/slides/slide11.xml
+INNOVUS
+11
+배치배선 및 Post-Sim
+실제 final DEF 기반 시각화
+3,793
+instances
+63.583%
+core density
++0.056 ns
+setup WNS
++0.302 ns
+hold WNS
+0
+DRC violation
+0
+connectivity issue
+0.8705 mW
+post-route power
+POSTSIM PASS  addr=4,196,352
+
+ppt/slides/slide12.xml
+SUMMARY
+12
+설계 결과
+200 MHz
+동작 주파수
+9,968.958 µm²
+배치배선 cell area
+0.8705 mW
+post-route power
+제출 결과물
+✓
+RTL / testbench
+✓
+합성 netlist / SDC
+✓
+GDS / DEF / SPEF / SDF
+✓
+기능검증 로그
+✓
+PPA / timing reports
+✓
+상세보고서 / 발표자료
+핵심 판단
+공식 데이터 exact match
+setup · hold · DRC · connectivity  0 violation
+3-Mul 구조 / 1 event per cycle
+제출 준비 완료
+확장 과제  |  VCD/SAIF 전력 · burst FIFO · programmable homography

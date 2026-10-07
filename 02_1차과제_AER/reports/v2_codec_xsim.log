@@ -1,0 +1,46 @@
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/kjs85/Desktop/�ؼ�'s ������/���Ƹ�, ��ȸ, ������, ��ȸ/SemiconductorDesign/01_1������_AER/rtl/aer_frame_tx.v" into library work
+INFO: [VRFC 10-311] analyzing module aer_frame_tx
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/kjs85/Desktop/�ؼ�'s ������/���Ƹ�, ��ȸ, ������, ��ȸ/SemiconductorDesign/01_1������_AER/rtl/aer_frame_rx.v" into library work
+INFO: [VRFC 10-311] analyzing module aer_frame_rx
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/kjs85/Desktop/�ؼ�'s ������/���Ƹ�, ��ȸ, ������, ��ȸ/SemiconductorDesign/01_1������_AER/tb/tb_aer_frame_codec.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_aer_frame_codec
+Vivado Simulator v2026.1
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/AMDDesignTools/2026.1/Vivado/bin/unwrapped/win64.o/xelab.exe --nolog tb_aer_frame_codec -s tb_aer_frame_codec_sim 
+Multi-threading is on. Using 14 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.aer_frame_tx(ROW_W=4,COL_W=4,DAT...
+Compiling module work.aer_frame_rx(ROW_W=4,COL_W=4,DAT...
+Compiling module work.tb_aer_frame_codec
+Built simulation snapshot tb_aer_frame_codec_sim
+
+****** xsim v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Wed Aug 26 00:00:37 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tb_aer_frame_codec_sim/xsim_script.tcl
+# xsim {tb_aer_frame_codec_sim} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+ROUND_TRIP row=1 k=1 words=2 bits/event=12/1
+ROUND_TRIP row=2 k=2 words=3 bits/event=18/2
+ROUND_TRIP row=3 k=3 words=4 bits/event=24/3
+ROUND_TRIP row=4 k=4 words=5 bits/event=30/4
+ROUND_TRIP row=5 k=8 words=9 bits/event=54/8
+ROUND_TRIP row=6 k=16 words=17 bits/event=102/16
+AGGREGATE words=40 events=34 bits/event=240/34
+ROUND_TRIP row=10 k=4 words=5 bits/event=30/4
+AER_CODEC_TEST_PASS events=39 words=45 stalls=15 errors=3
+$finish called at time : 1120 ns : File "C:/Users/kjs85/Desktop/�ؼ�'s ������/���Ƹ�, ��ȸ, ������, ��ȸ/SemiconductorDesign/01_1������_AER/tb/tb_aer_frame_codec.sv" Line 564
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Aug 26 00:00:39 2026...

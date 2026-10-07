@@ -1,0 +1,60 @@
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/kjs85/Desktop/�ؼ�'s ������/���Ƹ�, ��ȸ, ������, ��ȸ/SemiconductorDesign/01_1������_AER/rtl/aer_row_batcher.v" into library work
+INFO: [VRFC 10-311] analyzing module aer_row_batcher
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/kjs85/Desktop/�ؼ�'s ������/���Ƹ�, ��ȸ, ������, ��ȸ/SemiconductorDesign/01_1������_AER/rtl/aer_flat_burst_tx.v" into library work
+INFO: [VRFC 10-311] analyzing module aer_flat_burst_tx
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/kjs85/Desktop/�ؼ�'s ������/���Ƹ�, ��ȸ, ������, ��ȸ/SemiconductorDesign/01_1������_AER/rtl/aer_frame_tx.v" into library work
+INFO: [VRFC 10-311] analyzing module aer_frame_tx
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/kjs85/Desktop/�ؼ�'s ������/���Ƹ�, ��ȸ, ������, ��ȸ/SemiconductorDesign/01_1������_AER/rtl/aer_frame_rx.v" into library work
+INFO: [VRFC 10-311] analyzing module aer_frame_rx
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/kjs85/Desktop/�ؼ�'s ������/���Ƹ�, ��ȸ, ������, ��ȸ/SemiconductorDesign/01_1������_AER/rtl/aer_v1_row_top.v" into library work
+INFO: [VRFC 10-311] analyzing module aer_v1_row_top
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/kjs85/Desktop/�ؼ�'s ������/���Ƹ�, ��ȸ, ������, ��ȸ/SemiconductorDesign/01_1������_AER/rtl/aer_v2_top.v" into library work
+INFO: [VRFC 10-311] analyzing module aer_v2_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/kjs85/Desktop/�ؼ�'s ������/���Ƹ�, ��ȸ, ������, ��ȸ/SemiconductorDesign/01_1������_AER/tb/tb_aer_integrated_compare.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_aer_integrated_compare
+Vivado Simulator v2026.1
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/AMDDesignTools/2026.1/Vivado/bin/unwrapped/win64.o/xelab.exe --nolog tb_aer_integrated_compare -s tb_aer_integrated_compare_sim 
+Multi-threading is on. Using 14 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.aer_row_batcher(ROW_W=4,N_REQ=25...
+Compiling module work.aer_flat_burst_tx(ROW_W=4,COL_W=...
+Compiling module work.aer_v1_row_top_default
+Compiling module work.aer_frame_tx(ROW_W=4,COL_W=4,DAT...
+Compiling module work.aer_v2_top_default
+Compiling module work.aer_frame_rx(ROW_W=4,COL_W=4,DAT...
+Compiling module work.tb_aer_integrated_compare
+Built simulation snapshot tb_aer_integrated_compare_sim
+
+****** xsim v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Wed Aug 26 00:00:50 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tb_aer_integrated_compare_sim/xsim_script.tcl
+# xsim {tb_aer_integrated_compare_sim} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+K_RESULT k=1 v1_words=1 v1_payload_bits=8 v2_words=2 v2_payload_bits=12
+K_RESULT k=2 v1_words=2 v1_payload_bits=16 v2_words=3 v2_payload_bits=18
+K_RESULT k=3 v1_words=3 v1_payload_bits=24 v2_words=4 v2_payload_bits=24
+K_RESULT k=4 v1_words=4 v1_payload_bits=32 v2_words=5 v2_payload_bits=30
+K_RESULT k=8 v1_words=8 v1_payload_bits=64 v2_words=9 v2_payload_bits=54
+K_RESULT k=16 v1_words=16 v1_payload_bits=128 v2_words=17 v2_payload_bits=102
+AGGREGATE_RESULT events=34 v1_words=34 v1_payload_bits=272 v2_words=40 v2_payload_bits=240
+SPARSE_MASKS_PASS high=8000 sparse1=8421 sparse2=A55A
+ROW_RR_PASS sequence=0,4,8,15,0,4,8,15
+RESET_RECOVERY_PASS
+AER_INTEGRATED_COMPARE_PASS k_cases=6 aggregate_v1_words=34 aggregate_v2_words=40 stalls=23/27/10
+$finish called at time : 1870 ns : File "C:/Users/kjs85/Desktop/�ؼ�'s ������/���Ƹ�, ��ȸ, ������, ��ȸ/SemiconductorDesign/01_1������_AER/tb/tb_aer_integrated_compare.sv" Line 816
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Aug 26 00:00:52 2026...

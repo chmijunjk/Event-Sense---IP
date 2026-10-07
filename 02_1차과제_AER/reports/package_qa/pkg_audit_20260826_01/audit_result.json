@@ -1,0 +1,309 @@
+{
+  "submission": "C:\\Users\\kjs85\\Desktop\\준성's 서랍장\\동아리, 학회, 공모전, 대회\\SemiconductorDesign\\01_1차과제_AER\\04_제출본",
+  "findings": [
+    {
+      "severity": "medium",
+      "code": "repro_shell_not_executable",
+      "location": "ZIP:scripts/*.csh",
+      "detail": "README uses ./script, but archived C-shell scripts lack executable permission"
+    },
+    {
+      "severity": "medium",
+      "code": "sensitive_ipv4_address",
+      "location": "NEXUS_AER_1차/04_제출본/NEXUS_AER_1차_보고서.pdf:binary-strings:line 3827",
+      "detail": "potential sensitive value detected (value withheld)"
+    },
+    {
+      "severity": "medium",
+      "code": "sensitive_ipv4_address",
+      "location": "NEXUS_AER_1차_보고서.pdf:metadata:/Producer:line 1",
+      "detail": "potential sensitive value detected (value withheld)"
+    },
+    {
+      "severity": "medium",
+      "code": "sensitive_license_server_locator",
+      "location": "NEXUS_AER_1차/04_제출본/NEXUS_AER_1차_보고서.pdf:binary-strings:line 132",
+      "detail": "potential sensitive value detected (value withheld)"
+    }
+  ],
+  "limitations": [],
+  "outer_hashes": {
+    "NEXUS_AER_1차_보고서.docx": {
+      "bytes": 344360,
+      "sha256": "c59e143f405e13d028eef623646eb0df59353bf1fa10dd04b2886bd56906a364",
+      "declared_match": true
+    },
+    "NEXUS_AER_1차_보고서.pdf": {
+      "bytes": 1026791,
+      "sha256": "58468c09d7e31c0fdebea87b8ef5a17786de03f275cd2b1c93dfbeca1818feb0",
+      "declared_match": true
+    },
+    "NEXUS_AER_1차_제출패키지.zip": {
+      "bytes": 1229208,
+      "sha256": "5e899cbc175b79d62319fa73a4d1af231e1b9c7ecfb63380194d853145e6f326",
+      "declared_match": true
+    }
+  },
+  "zip": {
+    "entries": 165,
+    "archive_comment_bytes": 0,
+    "crc_ok": true,
+    "encrypted_entries": 0,
+    "timestamps": [
+      [
+        2026,
+        8,
+        24,
+        0,
+        0,
+        0
+      ]
+    ],
+    "create_systems": {
+      "0": 165
+    },
+    "duplicate_names": 0,
+    "casefold_duplicate_names": 0,
+    "unsafe_paths": [],
+    "long_paths": 0,
+    "total_uncompressed_bytes": 3948170,
+    "largest_compression_ratio": 33.95027407987471,
+    "nonexecutable_shell_scripts": [
+      "NEXUS_AER_1차/scripts/run_final_regression_xrun.csh",
+      "NEXUS_AER_1차/scripts/run_flat_compare_xrun.csh",
+      "NEXUS_AER_1차/scripts/run_flat_genus.csh",
+      "NEXUS_AER_1차/scripts/run_system_genus.csh",
+      "NEXUS_AER_1차/scripts/run_v2_codec_xrun.csh",
+      "NEXUS_AER_1차/scripts/run_v2_genus.csh"
+    ],
+    "duplicate_content_groups": [
+      [
+        "NEXUS_AER_1차/reports/fmax_sweep/aer_v1_row_top/clock_3p000ns/check_design.rpt",
+        "NEXUS_AER_1차/reports/fmax_sweep/aer_v1_row_top/clock_3p400ns/check_design.rpt",
+        "NEXUS_AER_1차/reports/fmax_sweep/aer_v1_row_top/clock_3p500ns/check_design.rpt",
+        "NEXUS_AER_1차/reports/fmax_sweep/aer_v1_row_top/clock_4p000ns/check_design.rpt",
+        "NEXUS_AER_1차/reports/fmax_sweep/aer_v1_row_top/clock_5p000ns/check_design.rpt",
+        "NEXUS_AER_1차/reports/genus_system/aer_v1_row_top/clock_10p000ns/check_design.rpt"
+      ],
+      [
+        "NEXUS_AER_1차/reports/fmax_sweep/aer_v2_top/clock_3p000ns/check_design.rpt",
+        "NEXUS_AER_1차/reports/fmax_sweep/aer_v2_top/clock_3p400ns/check_design.rpt",
+        "NEXUS_AER_1차/reports/fmax_sweep/aer_v2_top/clock_3p500ns/check_design.rpt",
+        "NEXUS_AER_1차/reports/fmax_sweep/aer_v2_top/clock_4p000ns/check_design.rpt",
+        "NEXUS_AER_1차/reports/fmax_sweep/aer_v2_top/clock_5p000ns/check_design.rpt",
+        "NEXUS_AER_1차/reports/genus_system/aer_v2_top/clock_10p000ns/check_design.rpt"
+      ],
+      [
+        "NEXUS_AER_1차/reports/genus_system/aer_v0_top/clock_10p000ns/area.rpt",
+        "NEXUS_AER_1차/reports/snu/genus/aer_v0_top/area.rpt"
+      ],
+      [
+        "NEXUS_AER_1차/reports/genus_system/aer_v0_top/clock_10p000ns/check_design.rpt",
+        "NEXUS_AER_1차/reports/snu/genus/aer_v0_top/check_design.rpt"
+      ],
+      [
+        "NEXUS_AER_1차/reports/genus_system/aer_v0_top/clock_10p000ns/power_vectorless.rpt",
+        "NEXUS_AER_1차/reports/snu/genus/aer_v0_top/power_vectorless.rpt"
+      ],
+      [
+        "NEXUS_AER_1차/reports/genus_system/aer_v0_top/clock_10p000ns/qor.rpt",
+        "NEXUS_AER_1차/reports/snu/genus/aer_v0_top/qor.rpt"
+      ],
+      [
+        "NEXUS_AER_1차/reports/genus_system/aer_v0_top/clock_10p000ns/timing.rpt",
+        "NEXUS_AER_1차/reports/snu/genus/aer_v0_top/timing.rpt"
+      ],
+      [
+        "NEXUS_AER_1차/reports/genus_system/aer_v1_top/clock_10p000ns/area.rpt",
+        "NEXUS_AER_1차/reports/snu/genus/aer_v1_top/area.rpt"
+      ],
+      [
+        "NEXUS_AER_1차/reports/genus_system/aer_v1_top/clock_10p000ns/check_design.rpt",
+        "NEXUS_AER_1차/reports/snu/genus/aer_v1_top/check_design.rpt"
+      ],
+      [
+        "NEXUS_AER_1차/reports/genus_system/aer_v1_top/clock_10p000ns/power_vectorless.rpt",
+        "NEXUS_AER_1차/reports/snu/genus/aer_v1_top/power_vectorless.rpt"
+      ],
+      [
+        "NEXUS_AER_1차/reports/genus_system/aer_v1_top/clock_10p000ns/qor.rpt",
+        "NEXUS_AER_1차/reports/snu/genus/aer_v1_top/qor.rpt"
+      ],
+      [
+        "NEXUS_AER_1차/reports/genus_system/aer_v1_top/clock_10p000ns/timing.rpt",
+        "NEXUS_AER_1차/reports/snu/genus/aer_v1_top/timing.rpt"
+      ],
+      [
+        "NEXUS_AER_1차/reports/snu/genus/aer_v0_top/README.txt",
+        "NEXUS_AER_1차/reports/snu/genus/aer_v1_top/README.txt"
+      ]
+    ],
+    "top_level_prefixes": [
+      "NEXUS_AER_1차"
+    ],
+    "required_missing": [],
+    "manifest": {
+      "rows": 164,
+      "malformed_rows": 0,
+      "mismatches": [],
+      "unlisted_entries": [
+        "NEXUS_AER_1차/PACKAGE_SHA256_MANIFEST.txt"
+      ]
+    },
+    "outer_copy_matches": {
+      "NEXUS_AER_1차/04_제출본/NEXUS_AER_1차_보고서.docx": true,
+      "NEXUS_AER_1차/04_제출본/NEXUS_AER_1차_보고서.pdf": true,
+      "NEXUS_AER_1차/04_제출본/README_재현방법.md": true,
+      "NEXUS_AER_1차/04_제출본/제출전_체크리스트.md": true
+    }
+  },
+  "docx": {
+    "parts": 23,
+    "comments_parts": [],
+    "tracked_change_elements": 0,
+    "track_revisions_enabled": false,
+    "macro_parts": [],
+    "active_content_parts": [],
+    "broken_internal_relationships": [],
+    "external_relationships": [
+      {
+        "source": "word/document.xml",
+        "type": "hyperlink",
+        "scheme": "relative-file"
+      },
+      {
+        "source": "word/document.xml",
+        "type": "hyperlink",
+        "scheme": "relative-file"
+      },
+      {
+        "source": "word/document.xml",
+        "type": "hyperlink",
+        "scheme": "relative-file"
+      },
+      {
+        "source": "word/document.xml",
+        "type": "hyperlink",
+        "scheme": "relative-file"
+      },
+      {
+        "source": "word/document.xml",
+        "type": "hyperlink",
+        "scheme": "relative-file"
+      },
+      {
+        "source": "word/document.xml",
+        "type": "hyperlink",
+        "scheme": "relative-file"
+      },
+      {
+        "source": "word/document.xml",
+        "type": "hyperlink",
+        "scheme": "relative-file"
+      },
+      {
+        "source": "word/document.xml",
+        "type": "hyperlink",
+        "scheme": "relative-file"
+      },
+      {
+        "source": "word/document.xml",
+        "type": "hyperlink",
+        "scheme": "relative-file"
+      },
+      {
+        "source": "word/document.xml",
+        "type": "hyperlink",
+        "scheme": "relative-file"
+      },
+      {
+        "source": "word/document.xml",
+        "type": "hyperlink",
+        "scheme": "relative-file"
+      }
+    ],
+    "core_metadata_nonempty": [
+      "title",
+      "subject",
+      "keywords",
+      "revision",
+      "created",
+      "modified"
+    ],
+    "custom_properties": false,
+    "broken_packaged_file_hyperlinks": [],
+    "standalone_matches_inner_summary": {
+      "parts": true,
+      "comments_parts": true,
+      "tracked_change_elements": true,
+      "track_revisions_enabled": true,
+      "macro_parts": true,
+      "active_content_parts": true,
+      "broken_internal_relationships": true,
+      "core_metadata_nonempty": true,
+      "custom_properties": true
+    }
+  },
+  "pdf": {
+    "pages": 23,
+    "encrypted": false,
+    "metadata_nonempty": [
+      "/Title",
+      "/Subject",
+      "/Keywords",
+      "/Creator",
+      "/Producer",
+      "/CreationDate"
+    ],
+    "attachments": [],
+    "active_names": {},
+    "widgets": 0
+  },
+  "images": {
+    "architecture_comparison.png": {
+      "format": "PNG",
+      "size": [
+        2200,
+        1300
+      ],
+      "metadata_keys": [
+        "dpi"
+      ],
+      "exif_tags_nonempty": []
+    },
+    "fairness_service.png": {
+      "format": "PNG",
+      "size": [
+        1800,
+        1080
+      ],
+      "metadata_keys": [
+        "dpi"
+      ],
+      "exif_tags_nonempty": []
+    },
+    "genus_ppa_100mhz.png": {
+      "format": "PNG",
+      "size": [
+        1800,
+        1500
+      ],
+      "metadata_keys": [
+        "dpi"
+      ],
+      "exif_tags_nonempty": []
+    },
+    "payload_bits_per_event.png": {
+      "format": "PNG",
+      "size": [
+        1800,
+        1080
+      ],
+      "metadata_keys": [
+        "dpi"
+      ],
+      "exif_tags_nonempty": []
+    }
+  },
+  "verdict": "PASS_WITH_FINDINGS"
+}

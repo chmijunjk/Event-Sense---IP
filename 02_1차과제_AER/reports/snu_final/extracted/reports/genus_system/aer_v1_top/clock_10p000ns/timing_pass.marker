@@ -1,0 +1,1 @@
+AER_SYSTEM_TIMING_PASS top=aer_v1_top clock_ns=10.0 power=vectorless

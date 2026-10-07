@@ -1,0 +1,1 @@
+s1(30Sep2026:14:59:02):  xrun -64bit -sv -access +rwc -timescale 1ns/1ps -xmlibdirname reports/postsim/xcelium.d -logfile reports/postsim/xrun.log +neg_tchk -sdf_cmd_file scripts/postsim.sdf_cmd pdk/gsclib045_all_v4.7/gsclib045/verilog/slow_vdd1v0_basicCells.v reports/innovus/dvs_world_mapper_top_postroute.v tb/tb_dvs_world_mapper_postsim.sv 

@@ -1,0 +1,127 @@
+{
+  "2026-09-15-14-27-41-DELTA.zip": {
+    "packet_words": 27112057,
+    "frame_end_words": 2061,
+    "mask_events_using_draft_format": 86778745,
+    "timestamp_count": 4132,
+    "timestamp_first_12_raw": [
+      812885,
+      8389155,
+      812886,
+      8388928,
+      812887,
+      8388702,
+      812887,
+      8389475,
+      812888,
+      8389248,
+      812889,
+      8389022
+    ],
+    "timestamp_last_12_raw": [
+      814473,
+      8388711,
+      814473,
+      8389484,
+      814474,
+      8389257,
+      814475,
+      8389031,
+      814476,
+      8388804,
+      814476,
+      8389577
+    ],
+    "ideal_decoder_mevents_per_second_at_200mhz": 152.38938259474193
+  },
+  "provided_vector": {
+    "start_word": 9,
+    "packet_count": 4096,
+    "exact_raw_input_match": true,
+    "mask_events": 3321,
+    "groups_with_offset": 873,
+    "mirror_column_words": 0,
+    "best_case_cycles_packet_plus_events": 7417,
+    "ideal_decoder_mevents_per_second_at_200mhz": 89.55103141431846
+  },
+  "2026-09-22-16-42-32-DELTA.zip": {
+    "packet_words": 24849727,
+    "frame_end_words": 2062,
+    "mask_events_using_draft_format": 75340609,
+    "timestamp_count": 4120,
+    "timestamp_first_12_raw": [
+      13275,
+      8389249,
+      13276,
+      8389022,
+      13277,
+      8388795,
+      13277,
+      8389568,
+      13278,
+      8389342,
+      13279,
+      8389115
+    ],
+    "timestamp_last_12_raw": [
+      14860,
+      8389484,
+      14861,
+      8389258,
+      14862,
+      8389031,
+      14863,
+      8388804,
+      14863,
+      8389577,
+      14864,
+      8389351
+    ],
+    "ideal_decoder_mevents_per_second_at_200mhz": 150.394962244662
+  },
+  "2026-09-22-16-42-44-DELTA.zip": {
+    "packet_words": 27819484,
+    "frame_end_words": 2053,
+    "mask_events_using_draft_format": 88075183,
+    "timestamp_count": 4108,
+    "timestamp_first_12_raw": [
+      23028,
+      8388928,
+      23029,
+      8388701,
+      23029,
+      8389475,
+      23030,
+      8389248,
+      23031,
+      8389021,
+      23032,
+      8388794
+    ],
+    "timestamp_last_12_raw": [
+      24612,
+      8389390,
+      24613,
+      8389164,
+      24614,
+      8388937,
+      24615,
+      8388710,
+      24615,
+      8389484,
+      24616,
+      8389257
+    ],
+    "ideal_decoder_mevents_per_second_at_200mhz": 151.991778879696
+  },
+  "submission": {
+    "file_count": 53,
+    "timing_summary_members": [],
+    "video_members": [],
+    "run_script_members": [],
+    "vector_meta_members": [
+      "추가설명자료/06_공식데이터_검증/real_vector_meta.svh"
+    ],
+    "pdf_same_as_inspected": true
+  }
+}

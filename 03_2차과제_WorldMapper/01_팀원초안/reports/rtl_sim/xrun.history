@@ -1,0 +1,1 @@
+s1(30Sep2026:14:16:54):  xrun -64bit -sv -access +rwc -timescale 1ns/1ps -xmlibdirname reports/rtl_sim/xcelium.d -logfile reports/rtl_sim/xrun.log rtl/delta_packet_decoder.sv rtl/world_coord_mapper_3mul.sv rtl/dvs_world_mapper_top.sv tb/tb_dvs_world_mapper.sv 

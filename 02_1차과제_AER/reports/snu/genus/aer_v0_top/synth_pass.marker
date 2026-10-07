@@ -1,0 +1,1 @@
+AER_FLAT_GENUS_SYNTH_PASS top=aer_v0_top library=/home/data/aiasic26410/nexus_aer_2026/pdk/gsclib045_all_v4.7/gsclib045/timing/slow_vdd1v0_basicCells.lib sdc=/home/data/aiasic26410/nexus_aer_2026/scripts/v2_codec.sdc

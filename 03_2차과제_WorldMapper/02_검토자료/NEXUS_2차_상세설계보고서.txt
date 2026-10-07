@@ -1,0 +1,435 @@
+PAGE 1
+DELTA AER World Mapper
+2차 최종 설계 결과
+960 x 720 pixel coordinate to 4096 x 2048 world memory
+NEXUS
+AI 반도체 회로 설계 경진대회
+Digital 2차 과제 | 2026-09-30 기준
+
+
+PAGE 2
+NEXUS 2차 과제 | DELTA AER World Mapper
+1
+1. 설계 요약
+고정된 위치의 960 x 720 DELTA DVS가 방향을 바꿀 때 발생하는 이벤트를 4096 x 2048 world memory 주소로
+변환하는 디지털 코어를 RTL부터 GDS까지 구현했다.
+ 200 MHz
+ post-route 통과
+ 0.8705 mW
+ post-route 전력
+ 9,968.958 um2
+ post-route 셀 면적
+ 0 / 0
+DRC / 연결성
+핵심 판단
+공식 데이터의 최대 평균 이벤트율 약 55.4 MEvents/s에 대해 200 MEvents/s 처리 구조를 확보했다.
+3-multiplier 회전식, valid/ready backpressure, 범위 밖 좌표 drop을 포함하며, 공식 trace 3,321개 이벤트를
+golden model과 exact compare했다.
+제출 범위
+요구 항목
+증빙
+회로도
+구조도, 3-multiplier datapath, RTL hierarchy
+Layout
+GDS, DEF, 배치배선 시각화
+Po-Sim
+post-route netlist + SDF, Xcelium PASS
+기능 점검
+directed test + official DELTA trace exact match
+면적·전력
+Genus와 Innovus report
+
+
+PAGE 3
+NEXUS 2차 과제 | DELTA AER World Mapper
+2
+2. 과제 정의와 설계 경계
+오리엔테이션의 Digital 2차 과제는 n x m 시각 신경의 출력을 더 큰 N x M world memory에 매핑하고, 센서 위
+치는 고정한 채 방향 변화만 반영하는 회로를 요구한다.
+항목
+설정
+근거
+n x m
+960 x 720
+공식 DELTA DVS 데이터
+N x M
+4096 x 2048
+23-bit power-of-two address
+크기 비율
+약 12.1배
+8,388,608 / 691,200 pixels
+센서 위치
+고정
+world 중심 레지스터
+센서 방향
+가변
+Q1.14 sine/cosine
+PPA 경계
+외부 world SRAM의 bit-cell 면적과 전력은 코어 PPA에서 제외했다. 제공된 PDK에 SRAM macro가 없으므로 표
+준셀 플립플롭으로 8.39 Mbit를 구현하면 좌표 변환 로직의 PPA를 왜곡한다. 본 코어는 23-bit address, polarity,
+frame, valid/ready write request까지 제공한다.
+검증 기준
+slow corner 0.9 V, 125 C, 5.0 ns clock, post-route QRC extraction과 OCV 분석을 기준으로 한다. 전력은 실제
+SAIF가 아닌 vectorless estimate이므로 절대 실측값이 아니다.
+
+
+PAGE 4
+NEXUS 2차 과제 | DELTA AER World Mapper
+3
+3. 공식 DELTA 데이터
+파일
+frame-end
+event
+시간
+평균률
+09-15 14:27:41
+2,061
+86,778,745
+1.59 s
+54.6 M/s
+09-22 16:42:32
+2,062
+75,340,609
+1.59 s
+47.4 M/s
+09-22 16:42:44
+2,053
+88,075,183
+1.59 s
+55.4 M/s
+첫 파일은 수평 방향 변화가 두드러지고, 두 번째와 세 번째 파일은 동일한 실내 장면에서 회전 방향이 다르다. 회
+로 검증에는 첫 파일의 첫 COLUMN 이후 4,096 packet word를 사용했다.
+
+
+PAGE 5
+NEXUS 2차 과제 | DELTA AER World Mapper
+4
+4. 회로 구조
+DELTA
+packet
+packet
+decoder
+3-mul
+mapper
+bounds +
+address
+4096
+x
+2048
+SRAM
+valid/ready backpressure
+Q1.14, 4-cycle pipeline
+DELTA packet decoder
+COLUMN 패킷에서 column, frame, mirror 문맥을 보존한다. SGROUP의 OFF/ON mask와 MGROUP의 두
+row-group mask를 priority encoder로 직렬화한다. 마스크가 남아 있는 동안 pkt_ready를 낮춰 데이터 손실을 방
+지한다.
+좌표 변환기
+센서 중심을 원점으로 옮긴 뒤 3-multiplier 회전식을 적용한다. 4-stage global-stall pipeline은 출력
+backpressure 중 주소와 부가정보를 유지한다.
+메모리 주소 생성기
+world 범위를 검사하고 유효 좌표만 `{world_y, world_x}` 23-bit 주소로 출력한다. 범위 밖 이벤트는 drop counter
+에 기록한다.
+
+
+PAGE 6
+NEXUS 2차 과제 | DELTA AER World Mapper
+5
+5. DELTA 패킷 디코딩
+형식
+주요 필드
+동작
+COLUMN
+type[31:26]=1, mirror, frame, column
+열 문맥 갱신
+SGROUP
+offset=0, group, OFF mask, ON mask
+최대 16 event 직렬화
+MGROUP
+offset>0, group1/2 mask, polarity
+mirror에 따라 group2 주소 계산
+TIMESTAMP
+type=2
+metadata consume
+FRAME END
+type=3
+metadata consume
+직렬화 순서
+SGROUP: OFF mask[7:0] -> ON mask[7:0]
+MGROUP: group1 mask[7:0] -> group2 mask[15:8]
+Each mask: lowest active bit first
+패킷 카운터, 복원 이벤트 카운터, 형식 오류 카운터를 제공해 기능 점검과 실시간 상태 확인에 활용한다.
+
+
+PAGE 7
+NEXUS 2차 과제 | DELTA AER World Mapper
+6
+6. 3-Multiplier 좌표 변환
+4개 곱셈식
+3개 곱셈식
+x' = c*u - s*v
+y' = s*u + c*v
+multiplier = 4
+p = c*(u+v)
+q = (s-c)*u
+r = (s+c)*v
+x'=p-r, y'=p+q
+25% 감소
+좌표식
+u = x - 480,  v = y - 360
+X = X0 + round(c*u - s*v)
+Y = Y0 + round(s*u + c*v)
+addr = Y * 4096 + X
+c와 s는 signed Q1.14이며 1.0은 16384다. 3개의 multiplier와 add/subtract를 4-cycle pipeline으로 분리했다. 출
+력이 막히면 전체 pipeline을 정지해 valid 데이터의 안정성을 보장한다.
+
+
+PAGE 8
+NEXUS 2차 과제 | DELTA AER World Mapper
+7
+7. RTL 기능 검증
+시험
+입력
+예상
+결과
+0도 중심
+(480,360)
+(2048,1024)
+PASS
+0도 변위
+(490,360)
+(2058,1024)
+PASS
+90도 회전
+(490,360)
+(2048,1034)
+PASS
+backpressure
+mem_ready=0
+주소 안정
+PASS
+범위 밖
+world center=0
+drop=1
+PASS
+WORLD_MAPPER_TEST_PASS packets=8 decoded=4 mapped=3 dropped=1
+검증은 Cadence Xcelium 23.09에서 수행했다. 테스트벤치는 출력 handshake마다 x, y, polarity, frame, linear
+address를 scoreboard와 비교한다.
+
+
+PAGE 9
+NEXUS 2차 과제 | DELTA AER World Mapper
+8
+8. 공식 데이터 기능 검증
+ 4,096
+packet words
+ 3,321
+decoded events
+ 0
+format errors
+ 100%
+exact match
+WORLD_MAPPER_REAL_DATA_PASS packets=4096 events=3321 errors=0
+Python golden model과 RTL이 `{frame, polarity, world_y, world_x}` 32-bit 비교에서 모두 일치했다. memory
+output에는 주기적인 backpressure를 넣어 stall 복구도 동시에 검증했다.
+
+
+PAGE 10
+NEXUS 2차 과제 | DELTA AER World Mapper
+9
+9. 합성 결과
+항목
+결과
+조건
+cell count
+3,770
+scan flop 제외
+sequential
+513
+DFF
+combinational
+3,257
+logic + arithmetic
+cell area
+9,716.220 um2
+timing library area
+setup WNS
++0.408 ns
+5.0 ns clock
+TNS
+0.000 ns
+violating path 0
+vectorless power
+0.7893 mW
+200 MHz
+Cadence Genus 23.14와 gpdk045 slow_vdd1v0 library를 사용했다. 자동 scan flop 선택을 금지해 물리설계에서
+불완전 scan chain을 추론하지 않도록 했다.
+
+
+PAGE 11
+NEXUS 2차 과제 | DELTA AER World Mapper
+10
+10. 배치배선과 Layout
+ 3,793
+instances
+ 63.583%
+ density
+ 0
+DRC
+ 0
+connectivity
+Metal5/Metal6 core ring, Metal1 standard-cell power rail 연결, clock tree, timing-driven detailed route를 수행
+했다. 최종 GDS와 DEF를 제출 증빙으로 보존했다.
+
+
+PAGE 12
+NEXUS 2차 과제 | DELTA AER World Mapper
+11
+11. Post-Route Timing
+모드
+WNS
+TNS
+위반 경로
+전체 경로
+setup
++0.056 ns
+0.000 ns
+0
+730
+hold
++0.302 ns
+0.000 ns
+0
+730
+ 5.0 ns
+clock period
+ 200 MHz
+ 검증 주파수
+ QRC
+post-route RC
+ OCV
+CPPR both
+setup slack이 56 ps로 작으므로 200 MHz만 보증한다. 200 MHz보다 높은 주파수는 추가 물리 최적화와 corner
+sweep 없이 보고하지 않는다.
+DRC와 연결성
+No DRC violations were found
+Found no problems or warnings
+
+
+PAGE 13
+NEXUS 2차 과제 | DELTA AER World Mapper
+12
+12. 전력과 면적
+Genus
+Innovus
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+Power estimate at 200 MHz (mW)
+vectorless
+post-route RC
+항목
+Genus
+Innovus
+변화
+cell area
+9,716.220 um2
+9,968.958 um2
++2.60%
+total power
+0.7893 mW
+0.8705 mW
++10.3%
+internal
+0.5855 mW
+0.5622 mW
+-
+switching
+0.2036 mW
+0.3081 mW
+-
+leakage
+0.000207 mW
+0.000221 mW
+-
+배선 부하와 clock tree 때문에 면적과 전력이 증가했다. 전력은 vectorless activity 기반 추정이며 SRAM, pad,
+package 전력을 포함하지 않는다.
+
+
+PAGE 14
+NEXUS 2차 과제 | DELTA AER World Mapper
+13
+13. Post-Layout Simulation
+Innovus post-route netlist와 SDF, slow cell model을 Xcelium에 적용했다. 센서 중심 (480,360), frame 12, ON
+event의 기대 world 좌표는 (2048,1024)다.
+SDF scope : tb_dvs_world_mapper_postsim.dut
+clock     : 5.0 ns
+expected  : addr = {1024, 2048} = 4,196,352
+WORLD_MAPPER_POSTSIM_PASS addr=4196352
+WORLD_MAPPER_POSTSIM_RUN_PASS
+gate-level timing check가 활성화된 상태에서 중심 이벤트 주소, polarity, frame을 확인했다.
+ Netlist
+ post-route
+ SDF
+annotated
+ Cell model
+ slow 0.9 V
+ Result
+ PASS
+
+
+PAGE 15
+NEXUS 2차 과제 | DELTA AER World Mapper
+14
+14. 설계 한계와 확장
+현재 범위
+영향
+확장 방향
+2D rigid rotation
+큰 yaw와 lens distortion 미포함
+programmable affine / homography
+설정값 안정 조건
+이벤트 중간 계수 변경 가능
+frame-boundary atomic commit
+외부 SRAM
+동일 주소 충돌 정책 외부화
+accumulator와 saturation
+vectorless power
+실데이터 activity 미반영
+VCD/SAIF 기반 power
+단일 코어
+burst peak 처리 여유 제한
+dual mapper 또는 event FIFO
+현재 결과는 과제의 방향 변경과 pixel-to-world mapping을 충족하는 최소 완결 코어다. 카메라 광학 모델과
+world-memory update policy는 상위 시스템 요구에 맞춰 확장한다.
+
+
+PAGE 16
+NEXUS 2차 과제 | DELTA AER World Mapper
+15
+15. 재현과 제출 파일
+source ~/control_digi.cshrc
+csh scripts/run_rtl_xrun.csh
+csh scripts/run_real_xrun.csh
+csh scripts/run_genus.csh
+csh scripts/run_innovus.csh
+csh scripts/run_postsim.csh
+분류
+파일
+RTL
+delta_packet_decoder.sv, world_coord_mapper_3mul.sv, dvs_world_mapper_top.sv
+합성
+mapped.v, mapped.sdc, area/timing/power report
+물리
+postroute.v, SDF, SPEF, DEF, GDS
+검증
+directed/real/postsim testbench와 log
+문서
+상세보고서 PDF, 발표자료 PPTX, 10분 발표대본
+원본 PDK와 대용량 DVS archive는 제출 압축에 포함하지 않는다. 재현용 4,096 packet vector와 golden output은
+ 포함한다.
+출처
+2026년 반도체설계경진대회 오리엔테이션, NRV DELTA SDK 및 주최측 배포 DELTA 데이터, Cadence Xcelium/Genus/Innovus 실행
+ 결과.

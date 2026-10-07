@@ -1,0 +1,107 @@
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/kjs85/Desktop/�ؼ�'s ������/���Ƹ�, ��ȸ, ������, ��ȸ/SemiconductorDesign/01_1������_AER/rtl/aer_flat_core.v" into library work
+INFO: [VRFC 10-311] analyzing module aer_flat_core
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/kjs85/Desktop/�ؼ�'s ������/���Ƹ�, ��ȸ, ������, ��ȸ/SemiconductorDesign/01_1������_AER/rtl/aer_event_fifo.v" into library work
+INFO: [VRFC 10-311] analyzing module aer_event_fifo
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/kjs85/Desktop/�ؼ�'s ������/���Ƹ�, ��ȸ, ������, ��ȸ/SemiconductorDesign/01_1������_AER/rtl/aer_v1_fifo_top.v" into library work
+INFO: [VRFC 10-311] analyzing module aer_v1_fifo_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/kjs85/Desktop/�ؼ�'s ������/���Ƹ�, ��ȸ, ������, ��ȸ/SemiconductorDesign/01_1������_AER/tb/tb_aer_v1_fifo.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_aer_v1_fifo
+Vivado Simulator v2026.1
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/AMDDesignTools/2026.1/Vivado/bin/unwrapped/win64.o/xelab.exe --nolog tb_aer_v1_fifo --generic_top FIFO_DEPTH=1 -s tb_aer_v1_fifo_d1_sim 
+Multi-threading is on. Using 14 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.aer_flat_core(ROW_W=4,COL_W=4,N_...
+Compiling module work.aer_event_fifo(DEPTH=1)
+Compiling module work.aer_v1_fifo_top(FIFO_DEPTH=1)
+Compiling module work.tb_aer_v1_fifo(FIFO_DEPTH=1)
+Built simulation snapshot tb_aer_v1_fifo_d1_sim
+
+****** xsim v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Wed Aug 26 00:00:22 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tb_aer_v1_fifo_d1_sim/xsim_script.tcl
+# xsim {tb_aer_v1_fifo_d1_sim} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+AER_V1_FIFO_PASS depth=1 singles=256 capacity=2 rr=256/256 reset_stall=2
+$finish called at time : 15830 ns : File "C:/Users/kjs85/Desktop/�ؼ�'s ������/���Ƹ�, ��ȸ, ������, ��ȸ/SemiconductorDesign/01_1������_AER/tb/tb_aer_v1_fifo.sv" Line 404
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Aug 26 00:00:24 2026...
+Vivado Simulator v2026.1
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/AMDDesignTools/2026.1/Vivado/bin/unwrapped/win64.o/xelab.exe --nolog tb_aer_v1_fifo --generic_top FIFO_DEPTH=3 -s tb_aer_v1_fifo_d3_sim 
+Multi-threading is on. Using 14 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.aer_flat_core(ROW_W=4,COL_W=4,N_...
+Compiling module work.aer_event_fifo(DEPTH=3)
+Compiling module work.aer_v1_fifo_top(FIFO_DEPTH=3)
+Compiling module work.tb_aer_v1_fifo(FIFO_DEPTH=3)
+Built simulation snapshot tb_aer_v1_fifo_d3_sim
+
+****** xsim v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Wed Aug 26 00:00:27 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tb_aer_v1_fifo_d3_sim/xsim_script.tcl
+# xsim {tb_aer_v1_fifo_d3_sim} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+AER_V1_FIFO_PASS depth=3 singles=256 capacity=4 rr=256/256 reset_stall=2
+$finish called at time : 15890 ns : File "C:/Users/kjs85/Desktop/�ؼ�'s ������/���Ƹ�, ��ȸ, ������, ��ȸ/SemiconductorDesign/01_1������_AER/tb/tb_aer_v1_fifo.sv" Line 404
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Aug 26 00:00:29 2026...
+Vivado Simulator v2026.1
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/AMDDesignTools/2026.1/Vivado/bin/unwrapped/win64.o/xelab.exe --nolog tb_aer_v1_fifo --generic_top FIFO_DEPTH=4 -s tb_aer_v1_fifo_d4_sim 
+Multi-threading is on. Using 14 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.aer_flat_core(ROW_W=4,COL_W=4,N_...
+Compiling module work.aer_event_fifo_default
+Compiling module work.aer_v1_fifo_top_default
+Compiling module work.tb_aer_v1_fifo
+Built simulation snapshot tb_aer_v1_fifo_d4_sim
+
+****** xsim v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Wed Aug 26 00:00:32 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tb_aer_v1_fifo_d4_sim/xsim_script.tcl
+# xsim {tb_aer_v1_fifo_d4_sim} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+AER_V1_FIFO_PASS depth=4 singles=256 capacity=5 rr=256/256 reset_stall=2
+$finish called at time : 15920 ns : File "C:/Users/kjs85/Desktop/�ؼ�'s ������/���Ƹ�, ��ȸ, ������, ��ȸ/SemiconductorDesign/01_1������_AER/tb/tb_aer_v1_fifo.sv" Line 404
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Aug 26 00:00:34 2026...

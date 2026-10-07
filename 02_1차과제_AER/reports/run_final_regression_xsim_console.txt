@@ -1,0 +1,302 @@
+Running run_flat_compare_xsim.ps1
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/kjs85/Desktop/�ؼ�'s ������/���Ƹ�, ��ȸ, ������, ��ȸ/SemiconductorDesign/01_1������_AER/rtl/aer_flat_core.v" into library work
+INFO: [VRFC 10-311] analyzing module aer_flat_core
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/kjs85/Desktop/�ؼ�'s ������/���Ƹ�, ��ȸ, ������, ��ȸ/SemiconductorDesign/01_1������_AER/rtl/aer_v0_top.v" into library work
+INFO: [VRFC 10-311] analyzing module aer_v0_top
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/kjs85/Desktop/�ؼ�'s ������/���Ƹ�, ��ȸ, ������, ��ȸ/SemiconductorDesign/01_1������_AER/rtl/aer_v1_top.v" into library work
+INFO: [VRFC 10-311] analyzing module aer_v1_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/kjs85/Desktop/�ؼ�'s ������/���Ƹ�, ��ȸ, ������, ��ȸ/SemiconductorDesign/01_1������_AER/tb/tb_aer_flat_compare.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_aer_flat_compare
+Vivado Simulator v2026.1
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/AMDDesignTools/2026.1/Vivado/bin/unwrapped/win64.o/xelab.exe --nolog tb_aer_flat_compare -s tb_aer_flat_compare_sim 
+Multi-threading is on. Using 14 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.aer_flat_core(ROW_W=4,COL_W=4,N_...
+Compiling module work.aer_v0_top_default
+Compiling module work.aer_flat_core(ROW_W=4,COL_W=4,N_...
+Compiling module work.aer_v1_top_default
+Compiling module work.tb_aer_flat_compare
+Built simulation snapshot tb_aer_flat_compare_sim
+
+****** xsim v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Mon Aug 24 14:49:38 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tb_aer_flat_compare_sim/xsim_script.tcl
+# xsim {tb_aer_flat_compare_sim} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+STARVATION_EVIDENCE fixed(low=512 victim=0) rr(low=256 victim=256)
+AER_FLAT_COMPARE_PASS singles=512 rr_cycle_accepts=512 fixed_low=512 fixed_victim=0 rr_low=256 rr_victim=256 stalls=4/4 replace=2 sparse_wrap=3 reset_stall=2
+$finish called at time : 26330 ns : File "C:/Users/kjs85/Desktop/�ؼ�'s ������/���Ƹ�, ��ȸ, ������, ��ȸ/SemiconductorDesign/01_1������_AER/tb/tb_aer_flat_compare.sv" Line 779
+exit
+INFO: [Common 17-206] Exiting xsim at Mon Aug 24 14:49:40 2026...
+AER flat V0/V1 comparison passed. Transcript: C:\Users\kjs85\Desktop\준성's 서랍장\동아리, 학회, 공모전, 대회\SemiconductorDesign\01_1차과제_AER\reports\flat_compare_xsim.log
+Running run_v1_fifo_xsim.ps1
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/kjs85/Desktop/�ؼ�'s ������/���Ƹ�, ��ȸ, ������, ��ȸ/SemiconductorDesign/01_1������_AER/rtl/aer_flat_core.v" into library work
+INFO: [VRFC 10-311] analyzing module aer_flat_core
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/kjs85/Desktop/�ؼ�'s ������/���Ƹ�, ��ȸ, ������, ��ȸ/SemiconductorDesign/01_1������_AER/rtl/aer_event_fifo.v" into library work
+INFO: [VRFC 10-311] analyzing module aer_event_fifo
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/kjs85/Desktop/�ؼ�'s ������/���Ƹ�, ��ȸ, ������, ��ȸ/SemiconductorDesign/01_1������_AER/rtl/aer_v1_fifo_top.v" into library work
+INFO: [VRFC 10-311] analyzing module aer_v1_fifo_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/kjs85/Desktop/�ؼ�'s ������/���Ƹ�, ��ȸ, ������, ��ȸ/SemiconductorDesign/01_1������_AER/tb/tb_aer_v1_fifo.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_aer_v1_fifo
+Vivado Simulator v2026.1
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/AMDDesignTools/2026.1/Vivado/bin/unwrapped/win64.o/xelab.exe --nolog tb_aer_v1_fifo --generic_top FIFO_DEPTH=1 -s tb_aer_v1_fifo_d1_sim 
+Multi-threading is on. Using 14 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.aer_flat_core(ROW_W=4,COL_W=4,N_...
+Compiling module work.aer_event_fifo(DEPTH=1)
+Compiling module work.aer_v1_fifo_top(FIFO_DEPTH=1)
+Compiling module work.tb_aer_v1_fifo(FIFO_DEPTH=1)
+Built simulation snapshot tb_aer_v1_fifo_d1_sim
+
+****** xsim v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Mon Aug 24 14:49:45 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tb_aer_v1_fifo_d1_sim/xsim_script.tcl
+# xsim {tb_aer_v1_fifo_d1_sim} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+AER_V1_FIFO_PASS depth=1 singles=256 capacity=2 rr=256/256 reset_stall=2
+$finish called at time : 15830 ns : File "C:/Users/kjs85/Desktop/�ؼ�'s ������/���Ƹ�, ��ȸ, ������, ��ȸ/SemiconductorDesign/01_1������_AER/tb/tb_aer_v1_fifo.sv" Line 404
+exit
+INFO: [Common 17-206] Exiting xsim at Mon Aug 24 14:49:46 2026...
+Vivado Simulator v2026.1
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/AMDDesignTools/2026.1/Vivado/bin/unwrapped/win64.o/xelab.exe --nolog tb_aer_v1_fifo --generic_top FIFO_DEPTH=3 -s tb_aer_v1_fifo_d3_sim 
+Multi-threading is on. Using 14 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.aer_flat_core(ROW_W=4,COL_W=4,N_...
+Compiling module work.aer_event_fifo(DEPTH=3)
+Compiling module work.aer_v1_fifo_top(FIFO_DEPTH=3)
+Compiling module work.tb_aer_v1_fifo(FIFO_DEPTH=3)
+Built simulation snapshot tb_aer_v1_fifo_d3_sim
+
+****** xsim v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Mon Aug 24 14:49:50 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tb_aer_v1_fifo_d3_sim/xsim_script.tcl
+# xsim {tb_aer_v1_fifo_d3_sim} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+AER_V1_FIFO_PASS depth=3 singles=256 capacity=4 rr=256/256 reset_stall=2
+$finish called at time : 15890 ns : File "C:/Users/kjs85/Desktop/�ؼ�'s ������/���Ƹ�, ��ȸ, ������, ��ȸ/SemiconductorDesign/01_1������_AER/tb/tb_aer_v1_fifo.sv" Line 404
+exit
+INFO: [Common 17-206] Exiting xsim at Mon Aug 24 14:49:52 2026...
+Vivado Simulator v2026.1
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/AMDDesignTools/2026.1/Vivado/bin/unwrapped/win64.o/xelab.exe --nolog tb_aer_v1_fifo --generic_top FIFO_DEPTH=4 -s tb_aer_v1_fifo_d4_sim 
+Multi-threading is on. Using 14 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.aer_flat_core(ROW_W=4,COL_W=4,N_...
+Compiling module work.aer_event_fifo_default
+Compiling module work.aer_v1_fifo_top_default
+Compiling module work.tb_aer_v1_fifo
+Built simulation snapshot tb_aer_v1_fifo_d4_sim
+
+****** xsim v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Mon Aug 24 14:49:55 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tb_aer_v1_fifo_d4_sim/xsim_script.tcl
+# xsim {tb_aer_v1_fifo_d4_sim} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+AER_V1_FIFO_PASS depth=4 singles=256 capacity=5 rr=256/256 reset_stall=2
+$finish called at time : 15920 ns : File "C:/Users/kjs85/Desktop/�ؼ�'s ������/���Ƹ�, ��ȸ, ������, ��ȸ/SemiconductorDesign/01_1������_AER/tb/tb_aer_v1_fifo.sv" Line 404
+exit
+INFO: [Common 17-206] Exiting xsim at Mon Aug 24 14:49:57 2026...
+AER V1 FIFO simulation passed. Transcript: C:\Users\kjs85\Desktop\준성's 서랍장\동아리, 학회, 공모전, 대회\SemiconductorDesign\01_1차과제_AER\reports\v1_fifo_xsim.log
+Running run_v2_codec_xsim.ps1
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/kjs85/Desktop/�ؼ�'s ������/���Ƹ�, ��ȸ, ������, ��ȸ/SemiconductorDesign/01_1������_AER/rtl/aer_frame_tx.v" into library work
+INFO: [VRFC 10-311] analyzing module aer_frame_tx
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/kjs85/Desktop/�ؼ�'s ������/���Ƹ�, ��ȸ, ������, ��ȸ/SemiconductorDesign/01_1������_AER/rtl/aer_frame_rx.v" into library work
+INFO: [VRFC 10-311] analyzing module aer_frame_rx
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/kjs85/Desktop/�ؼ�'s ������/���Ƹ�, ��ȸ, ������, ��ȸ/SemiconductorDesign/01_1������_AER/tb/tb_aer_frame_codec.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_aer_frame_codec
+Vivado Simulator v2026.1
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/AMDDesignTools/2026.1/Vivado/bin/unwrapped/win64.o/xelab.exe --nolog tb_aer_frame_codec -s tb_aer_frame_codec_sim 
+Multi-threading is on. Using 14 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.aer_frame_tx(ROW_W=4,COL_W=4,DAT...
+Compiling module work.aer_frame_rx(ROW_W=4,COL_W=4,DAT...
+Compiling module work.tb_aer_frame_codec
+Built simulation snapshot tb_aer_frame_codec_sim
+
+****** xsim v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Mon Aug 24 14:50:00 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tb_aer_frame_codec_sim/xsim_script.tcl
+# xsim {tb_aer_frame_codec_sim} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+ROUND_TRIP row=1 k=1 words=2 bits/event=12/1
+ROUND_TRIP row=2 k=2 words=3 bits/event=18/2
+ROUND_TRIP row=3 k=3 words=4 bits/event=24/3
+ROUND_TRIP row=4 k=4 words=5 bits/event=30/4
+ROUND_TRIP row=5 k=8 words=9 bits/event=54/8
+ROUND_TRIP row=6 k=16 words=17 bits/event=102/16
+AGGREGATE words=40 events=34 bits/event=240/34
+ROUND_TRIP row=10 k=4 words=5 bits/event=30/4
+AER_CODEC_TEST_PASS events=39 words=45 stalls=15 errors=3
+$finish called at time : 1120 ns : File "C:/Users/kjs85/Desktop/�ؼ�'s ������/���Ƹ�, ��ȸ, ������, ��ȸ/SemiconductorDesign/01_1������_AER/tb/tb_aer_frame_codec.sv" Line 564
+exit
+INFO: [Common 17-206] Exiting xsim at Mon Aug 24 14:50:02 2026...
+AER V2 codec simulation passed. Transcript: C:\Users\kjs85\Desktop\준성's 서랍장\동아리, 학회, 공모전, 대회\SemiconductorDesign\01_1차과제_AER\reports\v2_codec_xsim.log
+Running run_rx_malformed_xsim.ps1
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/kjs85/Desktop/�ؼ�'s ������/���Ƹ�, ��ȸ, ������, ��ȸ/SemiconductorDesign/01_1������_AER/rtl/aer_frame_rx.v" into library work
+INFO: [VRFC 10-311] analyzing module aer_frame_rx
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/kjs85/Desktop/�ؼ�'s ������/���Ƹ�, ��ȸ, ������, ��ȸ/SemiconductorDesign/01_1������_AER/tb/tb_aer_frame_rx_malformed.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_aer_frame_rx_malformed
+Vivado Simulator v2026.1
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/AMDDesignTools/2026.1/Vivado/bin/unwrapped/win64.o/xelab.exe --nolog tb_aer_frame_rx_malformed -s tb_aer_frame_rx_malformed_sim 
+Multi-threading is on. Using 14 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.aer_frame_rx(N_ROWS=10,N_COLS=12...
+Compiling module work.tb_aer_frame_rx_malformed
+Built simulation snapshot tb_aer_frame_rx_malformed_sim
+
+****** xsim v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Mon Aug 24 14:50:05 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tb_aer_frame_rx_malformed_sim/xsim_script.tcl
+# xsim {tb_aer_frame_rx_malformed_sim} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+AER_RX_MALFORMED_PASS errors=9 events=8 stalls=4
+$finish called at time : 990 ns : File "C:/Users/kjs85/Desktop/�ؼ�'s ������/���Ƹ�, ��ȸ, ������, ��ȸ/SemiconductorDesign/01_1������_AER/tb/tb_aer_frame_rx_malformed.sv" Line 369
+exit
+INFO: [Common 17-206] Exiting xsim at Mon Aug 24 14:50:07 2026...
+AER malformed-frame simulation passed. Transcript: C:\Users\kjs85\Desktop\준성's 서랍장\동아리, 학회, 공모전, 대회\SemiconductorDesign\01_1차과제_AER\reports\rx_malformed_xsim.log
+Running run_integrated_compare_xsim.ps1
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/kjs85/Desktop/�ؼ�'s ������/���Ƹ�, ��ȸ, ������, ��ȸ/SemiconductorDesign/01_1������_AER/rtl/aer_row_batcher.v" into library work
+INFO: [VRFC 10-311] analyzing module aer_row_batcher
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/kjs85/Desktop/�ؼ�'s ������/���Ƹ�, ��ȸ, ������, ��ȸ/SemiconductorDesign/01_1������_AER/rtl/aer_flat_burst_tx.v" into library work
+INFO: [VRFC 10-311] analyzing module aer_flat_burst_tx
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/kjs85/Desktop/�ؼ�'s ������/���Ƹ�, ��ȸ, ������, ��ȸ/SemiconductorDesign/01_1������_AER/rtl/aer_frame_tx.v" into library work
+INFO: [VRFC 10-311] analyzing module aer_frame_tx
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/kjs85/Desktop/�ؼ�'s ������/���Ƹ�, ��ȸ, ������, ��ȸ/SemiconductorDesign/01_1������_AER/rtl/aer_frame_rx.v" into library work
+INFO: [VRFC 10-311] analyzing module aer_frame_rx
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/kjs85/Desktop/�ؼ�'s ������/���Ƹ�, ��ȸ, ������, ��ȸ/SemiconductorDesign/01_1������_AER/rtl/aer_v1_row_top.v" into library work
+INFO: [VRFC 10-311] analyzing module aer_v1_row_top
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/kjs85/Desktop/�ؼ�'s ������/���Ƹ�, ��ȸ, ������, ��ȸ/SemiconductorDesign/01_1������_AER/rtl/aer_v2_top.v" into library work
+INFO: [VRFC 10-311] analyzing module aer_v2_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/kjs85/Desktop/�ؼ�'s ������/���Ƹ�, ��ȸ, ������, ��ȸ/SemiconductorDesign/01_1������_AER/tb/tb_aer_integrated_compare.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_aer_integrated_compare
+Vivado Simulator v2026.1
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/AMDDesignTools/2026.1/Vivado/bin/unwrapped/win64.o/xelab.exe --nolog tb_aer_integrated_compare -s tb_aer_integrated_compare_sim 
+Multi-threading is on. Using 14 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.aer_row_batcher(ROW_W=4,N_REQ=25...
+Compiling module work.aer_flat_burst_tx(ROW_W=4,COL_W=...
+Compiling module work.aer_v1_row_top_default
+Compiling module work.aer_frame_tx(ROW_W=4,COL_W=4,DAT...
+Compiling module work.aer_v2_top_default
+Compiling module work.aer_frame_rx(ROW_W=4,COL_W=4,DAT...
+Compiling module work.tb_aer_integrated_compare
+Built simulation snapshot tb_aer_integrated_compare_sim
+
+****** xsim v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Mon Aug 24 14:50:15 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tb_aer_integrated_compare_sim/xsim_script.tcl
+# xsim {tb_aer_integrated_compare_sim} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+K_RESULT k=1 v1_words=1 v1_payload_bits=8 v2_words=2 v2_payload_bits=12
+K_RESULT k=2 v1_words=2 v1_payload_bits=16 v2_words=3 v2_payload_bits=18
+K_RESULT k=3 v1_words=3 v1_payload_bits=24 v2_words=4 v2_payload_bits=24
+K_RESULT k=4 v1_words=4 v1_payload_bits=32 v2_words=5 v2_payload_bits=30
+K_RESULT k=8 v1_words=8 v1_payload_bits=64 v2_words=9 v2_payload_bits=54
+K_RESULT k=16 v1_words=16 v1_payload_bits=128 v2_words=17 v2_payload_bits=102
+AGGREGATE_RESULT events=34 v1_words=34 v1_payload_bits=272 v2_words=40 v2_payload_bits=240
+SPARSE_MASKS_PASS high=8000 sparse1=8421 sparse2=A55A
+ROW_RR_PASS sequence=0,4,8,15,0,4,8,15
+RESET_RECOVERY_PASS
+AER_INTEGRATED_COMPARE_PASS k_cases=6 aggregate_v1_words=34 aggregate_v2_words=40 stalls=23/27/10
+$finish called at time : 1870 ns : File "C:/Users/kjs85/Desktop/�ؼ�'s ������/���Ƹ�, ��ȸ, ������, ��ȸ/SemiconductorDesign/01_1������_AER/tb/tb_aer_integrated_compare.sv" Line 816
+exit
+INFO: [Common 17-206] Exiting xsim at Mon Aug 24 14:50:17 2026...
+AER integrated V1-row/V2 comparison passed. Transcript: C:\Users\kjs85\Desktop\준성's 서랍장\동아리, 학회, 공모전, 대회\SemiconductorDesign\01_1차과제_AER\reports\integrated_compare_xsim.log
+AER_FINAL_XSIM_PASS cases=5

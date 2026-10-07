@@ -1,0 +1,5 @@
+COMPILED_SDF_FILE = "reports/innovus/dvs_world_mapper_top_postroute.sdf.X",
+SCOPE = tb_dvs_world_mapper_postsim.dut,
+MTM_CONTROL = "TYPICAL",
+SCALE_FACTORS = "1.0:1.0:1.0",
+SCALE_TYPE = "FROM_MTM";
