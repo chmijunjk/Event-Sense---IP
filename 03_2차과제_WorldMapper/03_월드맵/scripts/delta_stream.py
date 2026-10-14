@@ -88,8 +88,11 @@ def column_context(words: np.ndarray, kinds: dict[str, np.ndarray]):
     }
 
 
-def expand_groups(gw, column, frame8, mirror, gframe):
-    """Expand group words into events in the RTL serialization order."""
+def expand_groups(gw, column, frame8, mirror, gframe, ctx=None):
+    """Expand group words into events in the RTL serialization order.
+
+    ctx marks group words that follow a COLUMN; events without it come from
+    group words before the first COLUMN (RTL reset context)."""
     offset = (gw >> 26) & 0x1F
     group = (gw >> 18) & 0x7F
     mask1 = gw & 0xFF
@@ -117,12 +120,15 @@ def expand_groups(gw, column, frame8, mirror, gframe):
     )
     flat = hit.ravel()
     per_word = hit.sum(axis=1)
+    if ctx is None:
+        ctx = np.ones(len(gw), dtype=bool)
     return {
         "x": np.repeat((column & 0x3FF).astype(np.uint16), per_word),
         "y": rows.ravel()[flat].astype(np.uint16),
         "pol": pols.ravel()[flat].astype(np.uint8),
         "frame8": np.repeat(frame8.astype(np.uint8), per_word),
         "gframe": np.repeat(gframe.astype(np.int32), per_word),
+        "ctx": np.repeat(np.asarray(ctx, dtype=bool), per_word),
     }
 
 
@@ -137,14 +143,14 @@ def decode(words: np.ndarray, chunk_words: int = 1 << 22) -> dict[str, np.ndarra
         sel = group_index[start : start + chunk_words]
         parts.append(
             expand_groups(words[sel], ctx["column"][sel], ctx["frame8"][sel],
-                          ctx["mirror"][sel], ctx["gframe"][sel])
+                          ctx["mirror"][sel], ctx["gframe"][sel], ctx["has_context"][sel])
         )
     if parts:
         events = {key: np.concatenate([p[key] for p in parts]) for key in parts[0]}
     else:
         events = {k: np.zeros(0, dtype=t) for k, t in
                   [("x", np.uint16), ("y", np.uint16), ("pol", np.uint8),
-                   ("frame8", np.uint8), ("gframe", np.int32)]}
+                   ("frame8", np.uint8), ("gframe", np.int32), ("ctx", bool)]}
 
     orphan = group_index[~ctx["has_context"][group_index]]
     stats = {

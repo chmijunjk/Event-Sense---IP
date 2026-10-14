@@ -97,22 +97,55 @@ def cfg_for_events(table: dict[str, np.ndarray], gframe: np.ndarray):
             table["world_cx"][index], table["world_cy"][index])
 
 
-def map_events(events: dict, table: dict[str, np.ndarray] | None, chunk: int = 8_000_000):
+RESET_CFG = (16384, 0, 2048, 1024)
+
+
+def read_applied(path: Path) -> dict[int, int]:
+    """Frame -> frame whose orientation was applied (-1: reset orientation),
+    as logged by the frame-sync harness."""
+    with Path(path).open(encoding="ascii") as handle:
+        return {int(r["gframe"]): int(r["applied_gframe"]) for r in csv.DictReader(handle)}
+
+
+def map_events(events: dict, table: dict[str, np.ndarray] | None, chunk: int = 8_000_000,
+               orphan_reset: bool = False, applied: dict[int, int] | None = None):
     """map_rtl over a whole decoded stream in chunks (a recording has ~9e7 events).
 
-    table=None means the fixed 0-degree setting (16384, 0, 2048, 1024).
+    table=None means the fixed 0-degree setting RESET_CFG.
+    orphan_reset: events before the first COLUMN use RESET_CFG (frame-sync
+        revision: the orientation register only changes at frame starts).
+    applied: per-frame source frame of the orientation actually applied by the
+        frame-sync revision (from read_applied); -1 selects RESET_CFG.
     Returns int32 world x/y and the in-range mask.
     """
     n = len(events["x"])
     wx = np.empty(n, dtype=np.int32)
     wy = np.empty(n, dtype=np.int32)
     valid = np.empty(n, dtype=bool)
+    lut = None
+    if applied:
+        first = min(applied)
+        lut = np.full(max(applied) - first + 1, -1, dtype=np.int64)
+        for frame, source in applied.items():
+            lut[frame - first] = source
     for start in range(0, n, chunk):
         sl = slice(start, start + chunk)
         if table is None:
-            c, s, cx, cy = 16384, 0, 2048, 1024
+            c, s, cx, cy = RESET_CFG
         else:
-            c, s, cx, cy = cfg_for_events(table, events["gframe"][sl])
+            frames = events["gframe"][sl].astype(np.int64)
+            reset = np.zeros(len(frames), dtype=bool)
+            if lut is not None:
+                pos = np.clip(frames - first, 0, len(lut) - 1)
+                frames = lut[pos]
+                reset |= frames < 0
+            if orphan_reset:
+                reset |= ~events["ctx"][sl]
+            c, s, cx, cy = cfg_for_events(table, np.where(reset, table["gframe"][0], frames))
+            c = np.where(reset, RESET_CFG[0], c)
+            s = np.where(reset, RESET_CFG[1], s)
+            cx = np.where(reset, RESET_CFG[2], cx)
+            cy = np.where(reset, RESET_CFG[3], cy)
         x, y, ok = map_rtl(events["x"][sl], events["y"][sl], c, s, cx, cy)
         wx[sl], wy[sl], valid[sl] = x, y, ok
     return wx, wy, valid
