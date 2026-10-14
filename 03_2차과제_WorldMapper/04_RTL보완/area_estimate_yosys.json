@@ -1,0 +1,18 @@
+{
+  "tool": "Yosys 0.33, synth -flatten + abc generic gates (not the contest library)",
+  "draft": {
+    "flops": 516,
+    "logic_cells": 4860,
+    "nand2_eq": 11230.1
+  },
+  "revision": {
+    "flops": 670,
+    "logic_cells": 4992,
+    "nand2_eq": 12649.5
+  },
+  "delta": {
+    "flops": 154,
+    "logic_cells": 132,
+    "nand2_eq_percent": 12.6
+  }
+}

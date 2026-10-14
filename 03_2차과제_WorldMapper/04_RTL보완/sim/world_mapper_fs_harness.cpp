@@ -3,7 +3,10 @@
 // Streams a big-endian DELTA word file back-to-back and plays the host: when
 // the DUT reports frame_start for global frame G it writes the orientation of
 // frame G+1 (tag (G+1) mod 256) through cfg_wr_*, optionally after a delay or
-// skipping every K-th frame.  The orientation of the first frame is written
+// skipping every K-th frame.  Like a real host it sends the newest orientation
+// that is ready (computed host_delay cycles after its frame_start); older
+// ready ones that never got out are superseded.  The orientation of the first
+// frame is written
 // before the stream starts.  A reference model of orientation_frame_sync runs
 // alongside and is compared with cfg_active_frame / cfg_miss_count /
 // cfg_late_count after every frame start.  The orientation actually applied
@@ -93,7 +96,9 @@ struct RefSync {
     int miss = 0;
     int late = 0;
 
-    // Called with the state before the edge; write and apply are exclusive.
+    // Called with the state before the edge.  The apply uses the entry that
+    // was pending before the edge; a write on the same edge becomes the next
+    // pending entry, and a write always replaces an unapplied one.
     void edge(bool frame_start, int frame8, bool write, int write_tag, long write_global) {
         if (frame_start) {
             const int ahead = (tag - frame8) & 0xFF;
@@ -108,7 +113,7 @@ struct RefSync {
             }
             started = true;
         }
-        if (write && !pending) {
+        if (write) {
             pending = true;
             tag = write_tag;
             pending_global = write_global;
@@ -221,6 +226,9 @@ int main(int argc, char** argv) {
         top->pkt_valid = have_word ? 1 : 0;
         top->pkt_data = have_word ? words[next_word] : 0;
         top->mem_ready = (stall > 0.0 && uni(rng) < stall) ? 0 : 1;
+        // Host: send the newest orientation that is ready; older ready ones
+        // are superseded (ready times are monotonic, so they form a prefix).
+        while (writes.size() >= 2 && writes[1].due <= cycles) writes.pop_front();
         const bool write_due = !writes.empty() && writes.front().due <= cycles;
         drive_write(write_due, write_due ? writes.front().target : 0);
         top->eval();
@@ -253,6 +261,7 @@ int main(int argc, char** argv) {
             }
             const long target = check_global + 1;
             const bool drop = drop_every > 0 && ((target - first_global) % drop_every) == 0;
+            // The orientation of G+1 becomes ready host_delay cycles later.
             if (!drop) writes.push_back({target, cycles + uint64_t(host_delay)});
             // Compare the DUT policy state with the reference.
             const int dut_active = top->cfg_active_frame;

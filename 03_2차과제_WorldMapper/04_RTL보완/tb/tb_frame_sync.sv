@@ -15,7 +15,10 @@
 //   14 : D  late #1 (tag 13 written after frame 13 began)
 //   15 : D  miss #2 (pending tag 16 is in the future)
 //   16 : E  (tag 16, on time)
-//   17 : F  (90 deg; written while E was pending, waits on cfg_wr_ready)
+//   17 : F  (90 deg; written on the very edge that applies E to frame 16,
+//            so it stays pending for frame 17)
+//   18 : L  (a stale K tagged 17 is written during frame 17 and replaced by
+//            L tagged 18 before frame 18 starts)
 //   254: G, 255: H, 0: I (on time across the 8-bit wrap)
 //   1  : J  late #2 (tag 0 written during frame 0, compared modulo 256)
 // mem_ready is held low across the 12/13 boundary to check that a stalled
@@ -240,7 +243,7 @@ module tb_frame_sync;
         frame_packet(15, 497);
         check_status(13, 2, 1, "frame 15");
 
-        // F (90 deg) for frame 17 waits while E is pending, then lands.
+        // F (90 deg) for frame 17 lands on the edge that applies E to frame 16.
         fork
             host_write(17, 0, ONE, 1700, 1000);
             begin
@@ -252,6 +255,13 @@ module tb_frame_sync;
         expect_event(490, 360, 17, 0, ONE, 1700, 1000);
         frame_packet(17, 490);
         check_status(17, 2, 1, "frame 17");
+
+        // A stale entry is replaced by a newer write before the frame starts.
+        host_write(17, ONE, 0, 1750, 1000);
+        host_write(18, ONE, 0, 1800, 1000);
+        expect_event(491, 360, 18, ONE, 0, 1800, 1000);
+        frame_packet(18, 491);
+        check_status(18, 2, 1, "frame 18");
 
         // Across the 8-bit wrap.
         host_write(254, ONE, 0, 2540, 1000);
@@ -275,8 +285,8 @@ module tb_frame_sync;
             $display("COUNT MISMATCH: checked %0d expected %0d", n_checked, n_expected);
             errors = errors + 1;
         end
-        if (frame_pulses != 12) begin
-            $display("FRAME_START pulses %0d, expected 12", frame_pulses);
+        if (frame_pulses != 13) begin
+            $display("FRAME_START pulses %0d, expected 13", frame_pulses);
             errors = errors + 1;
         end
         if (errors == 0)

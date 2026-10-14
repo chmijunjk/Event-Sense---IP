@@ -17,7 +17,12 @@
 // The first frame after reset applies any pending entry regardless of tag.
 //
 // Protocol: frame_start tells the host that frame F began; the host then
-// writes the orientation for F+1.  wr_ready is low while an entry is pending.
+// writes the orientation for F+1.  A write always lands and replaces an entry
+// that has not been applied yet, so a host that fell one frame behind catches
+// up as soon as its next orientation is ready (with a blocking shadow a late
+// entry would hold the slot for a whole frame and the lag would persist).  A
+// write on the same edge as an apply becomes the next pending entry.
+// wr_ready is kept for the handshake and is always high.
 module orientation_frame_sync #(
     parameter signed [15:0] RESET_COS_Q14 = 16'sd16384,
     parameter signed [15:0] RESET_SIN_Q14 = 16'sd0,
@@ -56,7 +61,7 @@ module orientation_frame_sync #(
     reg [10:0]        pending_cy;
     reg               started;
 
-    assign wr_ready = !pending;
+    assign wr_ready = 1'b1;
 
     wire [7:0] ahead = pending_frame - frame_start_id;
     wire tag_in_future = (ahead != 8'd0) && !ahead[7];
@@ -80,17 +85,6 @@ module orientation_frame_sync #(
             miss_count <= 8'd0;
             late_count <= 8'd0;
         end else begin
-            // wr_ready is !pending and apply needs pending, so a write and an
-            // apply never fall on the same edge.
-            if (wr_valid && !pending) begin
-                pending <= 1'b1;
-                pending_frame <= wr_frame;
-                pending_cos <= wr_cos_q14;
-                pending_sin <= wr_sin_q14;
-                pending_cx <= wr_world_cx;
-                pending_cy <= wr_world_cy;
-            end
-
             if (frame_start)
                 started <= 1'b1;
 
@@ -105,6 +99,17 @@ module orientation_frame_sync #(
                     late_count <= late_count + 8'd1;
             end else if (frame_start && (miss_count != 8'hff)) begin
                 miss_count <= miss_count + 8'd1;
+            end
+
+            // Placed after the apply so a write on the apply edge stays
+            // pending for the next frame.
+            if (wr_valid) begin
+                pending <= 1'b1;
+                pending_frame <= wr_frame;
+                pending_cos <= wr_cos_q14;
+                pending_sin <= wr_sin_q14;
+                pending_cx <= wr_world_cx;
+                pending_cy <= wr_world_cy;
             end
         end
     end

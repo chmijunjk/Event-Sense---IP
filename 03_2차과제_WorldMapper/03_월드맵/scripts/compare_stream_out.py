@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Prepare inputs for sim/tb_world_mapper_stream.sv and check its output.
+"""Prepare inputs for the streaming testbenches and check their output.
+
+  sim/tb_world_mapper_stream.sv               draft RTL (--design draft)
+  ../04_RTL보완/tb/tb_world_mapper_stream_fs.sv frame-sync revision (--design frame_sync,
+                                               needs --cfg and the bench's +APPLIED log)
 
   prepare: write the raw big-endian .dvs and the cfg table as 64-bit hex rows
            {cos_q14, sin_q14, world_cx, world_cy}, and print the plusargs
@@ -14,7 +18,7 @@ from pathlib import Path
 import numpy as np
 
 from delta_stream import decode, load_words
-from mapper_model import map_events, pack, read_cfg
+from mapper_model import map_events, pack, read_applied, read_cfg
 
 
 def prepare(args) -> None:
@@ -39,7 +43,14 @@ def prepare(args) -> None:
 def compare(args) -> None:
     got = np.array([int(t, 16) for t in Path(args.out).read_text().split()], dtype=np.uint32)
     events = decode(load_words(args.stream))
-    wx, wy, valid = map_events(events, read_cfg(args.cfg) if args.cfg else None)
+    table = read_cfg(args.cfg) if args.cfg else None
+    if args.design == "frame_sync":
+        if table is None or args.applied is None:
+            raise SystemExit("--design frame_sync needs --cfg and --applied")
+        wx, wy, valid = map_events(events, table, orphan_reset=True,
+                                   applied=read_applied(args.applied))
+    else:
+        wx, wy, valid = map_events(events, table)
     ref = pack(events["frame8"][valid], events["pol"][valid], wx[valid], wy[valid])
     same = len(got) == len(ref) and bool(np.array_equal(got, ref))
     print(f"STREAM_COMPARE bench_outputs={len(got)} model_outputs={len(ref)} bit_exact={same}")
@@ -58,6 +69,8 @@ def main() -> None:
     c.add_argument("stream", type=Path)
     c.add_argument("out", type=Path)
     c.add_argument("--cfg", type=Path)
+    c.add_argument("--design", choices=["draft", "frame_sync"], default="draft")
+    c.add_argument("--applied", type=Path, help="frame_sync: the bench's +APPLIED csv")
     args = parser.parse_args()
     prepare(args) if args.cmd == "prepare" else compare(args)
 
