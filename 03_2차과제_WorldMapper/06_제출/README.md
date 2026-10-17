@@ -10,6 +10,8 @@
 | `render_slides.py` | 발표자료의 구조도 4장(4, 6, 12, 14쪽)을 `img/블록도_*.png`로 뽑습니다 |
 | `lo_pdf.py` | LibreOffice PDF 변환. LibreOffice가 한글과 숫자 사이에 넣는 간격("제 27 회")을 없앱니다 |
 
+**상태 (2026-10-17):** 최종 서버 실행의 보고서 묶음이 `../04_RTL보완/server/results/fs_reports_rtl_area.tgz`에 있습니다. 이걸로 만든 결과물 폴더는 파일 120개, ZIP 약 13 MB입니다. 발표 영상만 녹화해 넣으면 됩니다.
+
 ## 만드는 순서
 
 1. 서버에서 최종 실행의 보고서를 묶습니다(`04_RTL보완` 폴더에서 `csh server/pack_reports.csh rtl_area` → `fs_reports_rtl_area.tgz`).

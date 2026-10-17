@@ -73,8 +73,10 @@ No. of Tchecks    = 3323   Annotated = 89.14% (2962/3323)
 FS_CMP sdf_warnings=384 timing_violations=1
   $setuphold<hold>( posedge CK:2590 PS, negedge D:2559 PS, 0.032 : 32 PS, 0.041 : 41 PS )
   (at 2.59 ns, during reset, while the netlist settles from time-zero X)
-SDF warnings: 361 SDFNET (REMOVAL checks absent from the gsclib045 Verilog
-  cell models; = the 361 unannotated checks), 23 SDFNCAP (port assigns)
+SDF warnings: 361 SDFNET (the SDF's REMOVAL entries find no matching check:
+  the gsclib045 Verilog models write the reset-release check as $hold(CK, RN),
+  so these 361 $hold checks keep the model's default limits; corrected from
+  the per-check statistics in the run-2 log), 23 SDFNCAP (port assigns)
 == Post-route simulation, fast corner (MTM MINIMUM)
 STREAM_TB outputs=979607 frame_starts=12 miss=0 late=0 X_OUTPUTS 0
 FS_CMP outputs bit_exact=1 lines=979607

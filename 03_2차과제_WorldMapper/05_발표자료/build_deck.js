@@ -681,8 +681,8 @@ const SYNTH_GROWTH = growth(PPA.final.synth, PPA.draft.synth);
     "RECOVERY·REMOVAL 분리, hold 최적화는 fast 코너",
     "입출력 시점은 SDC와 같게(에지 후 0.5 ns, 다음 에지 0.5 ns 전)",
   ], "✓");
-  s.addText(`미적용 ${P.removal}개는 REMOVAL 체크로, gsclib045 Verilog 셀 모델에 없는 체크입니다(모델에 있는 체크는 모두 적용). SDF: write_sdf -recrem split, min = fast_view, max = slow_view · Xcelium +neg_tchk`, T({ x: 0.6, y: 6.2, w: 12.13, h: 0.55, fontSize: 11, color: C.accent5, objectName: "postsim-note" }));
-  s.addNotes(`post-sim도 다시 했습니다. 초안의 post-sim은 SDF를 TYPICAL로 읽었는데 typ 값이 비어 있어서 타이밍 체크가 하나도 적용되지 않았습니다. 최종 흐름은 slow 코너를 MAXIMUM, fast 코너를 MINIMUM으로 읽고, 공식 롤 녹화 12프레임, 이벤트 98만 개를 메모리 정지와 함께 넣었습니다. 두 코너 모두 출력이 모델과 비트 단위로 일치했고, 타이밍 위반과 X는 없었습니다. 타이밍 체크는 89%가 적용됐고, 나머지는 셀 모델에 없는 REMOVAL 체크입니다.`);
+  s.addText(`미적용 ${P.removal}개는 리셋 해제 hold 체크: 셀 모델은 $hold(CK, RN), SDF는 REMOVAL로 적어 짝이 맞지 않아 모델 기본값으로 검사. setuphold·recovery·width ${fmt(P.annotated)}개는 모두 적용 · SDF: write_sdf -recrem split, min = fast_view, max = slow_view · Xcelium +neg_tchk`, T({ x: 0.6, y: 6.2, w: 12.13, h: 0.55, fontSize: 11, color: C.accent5, objectName: "postsim-note" }));
+  s.addNotes(`post-sim도 다시 했습니다. 초안의 post-sim은 SDF를 TYPICAL로 읽었는데 typ 값이 비어 있어서 타이밍 체크가 하나도 적용되지 않았습니다. 최종 흐름은 slow 코너를 MAXIMUM, fast 코너를 MINIMUM으로 읽고, 공식 롤 녹화 12프레임, 이벤트 98만 개를 메모리 정지와 함께 넣었습니다. 두 코너 모두 출력이 모델과 비트 단위로 일치했고, 타이밍 위반과 X는 없었습니다. 타이밍 체크는 89%에 SDF 값이 들어갔고, 나머지는 셀 모델과 SDF의 표기가 달라 모델 기본값으로 검사한 리셋 해제 체크입니다.`);
 }
 
 // 17 --------------------------------------------------------------- pros / cons

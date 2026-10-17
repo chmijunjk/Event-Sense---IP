@@ -62,7 +62,7 @@ scp aiasic26410@210.126.11.74:/home/data/aiasic26410/nexus_aer_2026_phase2/fs_re
 |---|---|---|
 | post-sim 입력 | 패킷 2개 스모크 테스트 | 공식 롤 녹화 12프레임(25만 word, 이벤트 98만, 5.3° 회전), 10% `mem_ready` stall, 모델과 비트 비교 |
 | SDF MTM | `TYPICAL`. SDF typ 칸이 비어 있어 타이밍 체크 0/3,947 적용 | slow `MAXIMUM`, fast `MINIMUM` |
-| RECREM | 합쳐서 출력. 셀 모델에 없는 체크라 215건 적용 실패(`SDFNET`) | `write_sdf -recrem split` |
+| RECREM | 합쳐서 출력. 셀 모델에 `$recrem`이 없어 215건 적용 실패(`SDFNET`) | `write_sdf -recrem split`. RECOVERY 361개는 적용. REMOVAL 361개는 셀 모델의 `$hold(CK, RN)`과 짝이 맞지 않아 모델 기본값으로 검사 |
 | hold | slow 코너만 | fast 코너 추가, CTS 후와 배선 후 hold 최적화(목표 여유 10 ps) |
 | 배선 후 최적화 | 없음(`optDesign -postCTS`까지) | setup·hold 최적화(`optDesign -postRoute`, `-hold`) 뒤 `ecoRoute -fix_drc`로 DRC 정리 |
 | max fanout | 49개 넷 위반이 남음 | `setOptMode -fixFanoutLoad true` |
