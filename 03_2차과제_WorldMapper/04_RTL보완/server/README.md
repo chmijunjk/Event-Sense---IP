@@ -41,11 +41,20 @@ tail -f flow_area.log
 ## 3. 결과 보내기
 
 1. `cat reports/rtl_area/summary.txt` 내용을 채팅에 붙여 넣거나 캡처해서 보냅니다. PPT에 필요한 숫자는 이 파일에 다 있습니다.
-2. 전체 보고서가 필요하면 서버에서 `csh server/pack_reports.csh rtl_area`로 `fs_reports_rtl_area.tgz`를 만듭니다. PC에서 받은 뒤 저장소의 새 브랜치에 올립니다(GitHub 웹의 Add file → Upload files도 됩니다).
+2. 전체 보고서는 서버에서 `csh server/pack_reports.csh rtl_area`로 `fs_reports_rtl_area.tgz`를 만듭니다. PC로 받은 뒤 이 폴더의 `results/`에 올립니다. GitHub 웹에서 Add file → Upload files를 써도 됩니다. 제출 묶음(`../../06_제출/make_package.py`)이 이 파일을 씁니다.
 
 ```powershell
 scp aiasic26410@210.126.11.74:/home/data/aiasic26410/nexus_aer_2026_phase2/fs_rev/fs_reports_rtl_area.tgz .
 ```
+
+## 실행 결과 (2026-10-17, snu.polaris.04)
+
+| 실행 | 바꾼 것 | 결과 |
+|---|---|---|
+| 1차 22:38 ([기록](results/run1_2026-10-17_summary.txt)) | Innovus 스크립트 v3 | setup +0.024 ns, hold −0.000 ns(1경로), DRC 1, slow post-sim에서 reset 중 hold 위반 1건 |
+| **2차 23:38 ([기록](results/run2_2026-10-17_summary.txt), 최종)** | v4: hold 목표 여유 10 ps, `ecoRoute -fix_drc`, TB 클록 20 ns 뒤 시작 | setup +0.028 ns, hold +0.009 ns, DRC 0, 연결 0, slow·fast post-sim 비트 일치·위반 0 |
+
+두 실행 모두 RTL 단계(지시형 TB, 12프레임 비트 비교)와 Genus 결과(셀 면적 10,352.7 µm², 플립플롭 558)가 같습니다. 2차 배치배선 결과는 셀 면적 11,572.3 µm², 밀도 69.3%, 전력 0.981 mW입니다.
 
 ## 초안 서버 흐름에서 바꾼 점
 
@@ -54,9 +63,10 @@ scp aiasic26410@210.126.11.74:/home/data/aiasic26410/nexus_aer_2026_phase2/fs_re
 | post-sim 입력 | 패킷 2개 스모크 테스트 | 공식 롤 녹화 12프레임(25만 word, 이벤트 98만, 5.3° 회전), 10% `mem_ready` stall, 모델과 비트 비교 |
 | SDF MTM | `TYPICAL`. SDF typ 칸이 비어 있어 타이밍 체크 0/3,947 적용 | slow `MAXIMUM`, fast `MINIMUM` |
 | RECREM | 합쳐서 출력. 셀 모델에 없는 체크라 215건 적용 실패(`SDFNET`) | `write_sdf -recrem split` |
-| hold | slow 코너만 | fast 코너 추가, CTS 후와 배선 후 hold 최적화 |
+| hold | slow 코너만 | fast 코너 추가, CTS 후와 배선 후 hold 최적화(목표 여유 10 ps) |
+| 배선 후 최적화 | 없음(`optDesign -postCTS`까지) | setup·hold 최적화(`optDesign -postRoute`, `-hold`) 뒤 `ecoRoute -fix_drc`로 DRC 정리 |
 | max fanout | 49개 넷 위반이 남음 | `setOptMode -fixFanoutLoad true` |
-| TB 입출력 시점 | negedge에 입력, 1 ns 뒤 판정 | SDC와 같게 상승 에지 후 0.5 ns에 입력, 다음 에지 0.5 ns 전에 판정 |
+| TB 입출력 시점 | negedge에 입력, 1 ns 뒤 판정 | SDC와 같게 상승 에지 후 0.5 ns에 입력, 다음 에지 0.5 ns 전에 판정. 클록은 20 ns 뒤 시작(time-zero X가 정착한 뒤 첫 에지) |
 
 ## 파일
 
@@ -67,4 +77,4 @@ scp aiasic26410@210.126.11.74:/home/data/aiasic26410/nexus_aer_2026_phase2/fs_re
 - `compare_slice.csh`, `summary.csh`, `pack_reports.csh`
 - `vectors/roll12*`: `2026-09-22-16-42-44-DELTA`의 global frame 769–780. `../../03_월드맵/scripts/make_slice.py`로 만들었습니다. 기대 출력은 정시 호스트 기준 모델 출력이고, stall이 있어도 같습니다.
 
-이 흐름은 클라우드 환경에서 tcsh와 가짜 툴(RTL 단계는 Icarus로 실제 실행)로 확인했습니다. Genus·Innovus 명령 자체는 서버에서 처음 돌아갑니다. 확실하지 않은 옵션(`-typ_view`, `-fixFanoutLoad` 등)은 실패하면 경고를 남기고 다음 방법으로 넘어가도록 했습니다.
+이 흐름은 먼저 클라우드 환경에서 확인했습니다. tcsh와 가짜 툴을 썼고 RTL 단계만 Icarus로 실제 실행했습니다. 그다음 대회 서버에서 전체를 실행했습니다(위 실행 결과). 서버마다 다를 수 있는 옵션(`-fixFanoutLoad`, `-holdTargetSlack`, `ecoRoute -fix_drc`, `write_sdf`의 뷰 지정)은 한 줄 `catch`로 감쌌습니다. 실패하면 `FS_WARN`을 남기고 다음 단계로 넘어갑니다.

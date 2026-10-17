@@ -598,9 +598,9 @@ const chartText = { catAxisLabelFontFace: "+mn-lt", valAxisLabelFontFace: "+mn-l
 // gsclib045, 200 MHz.
 const PPA = {
   draft: { synth: 9716.22, cells: 3770, flops: 513, pnr: 9968.958, density: "63.6", setup: "+0.056", hold: "+0.302", power: "0.871", drc: 0, fanout: 49 },
-  final: { synth: 10352.682, cells: 3976, flops: 558, pnr: 11274.714, density: "67.5", setup: "+0.024", hold: "−0.000", power: "0.971", drc: 1, fanout: 0 },
+  final: { synth: 10352.682, cells: 3976, flops: 558, pnr: 11572.254, density: "69.3", setup: "+0.028", hold: "+0.009", power: "0.981", drc: 0, fanout: 0 },
 };
-const POSTSIM = { events: 979607, checks: 3323, annotated: 2962, removal: 361, paths: 13034, draftChecks: 3947 };
+const POSTSIM = { events: 979607, checks: 3323, annotated: 2962, removal: 361, paths: 13103, draftChecks: 3947 };
 const fmt = (v) => Math.round(v).toLocaleString("en-US");
 const growth = (a, b) => `+${((a / b - 1) * 100).toFixed(1)}%`;
 const SYNTH_GROWTH = growth(PPA.final.synth, PPA.draft.synth);
@@ -640,9 +640,9 @@ const SYNTH_GROWTH = growth(PPA.final.synth, PPA.draft.synth);
   panel(s, 0.6, 6.2, 12.13, 0.58, C.background2, "ppa-note");
   s.addText([
     { text: "면적 비교 기준", options: { bold: true } },
-    { text: `  합성은 초안과 같은 설정이라 직접 비교(${SYNTH_GROWTH}, Yosys 추정 +5.8%). 배치배선 면적에는 초안 흐름에 없던 fast 코너 hold 수정·fanout 수정 버퍼가 포함됨`, options: { color: C.accent5 } },
+    { text: `  합성은 초안과 같은 설정이라 직접 비교(${SYNTH_GROWTH}, Yosys 추정 +5.8%). 배치배선 면적에는 초안 흐름에 없던 배선 후 최적화와 fast 코너 hold·fanout 수정이 포함됨`, options: { color: C.accent5 } },
   ], T({ x: 0.8, y: 6.24, w: 11.8, h: 0.5, fontSize: 12, valign: "middle", objectName: "ppa-note-text" }));
-  s.addNotes(`면적과 타이밍입니다. 최종 설계를 대회 서버에서 합성하고 배치배선했습니다. 초안과 같은 설정으로 합성하면 셀 면적은 ${fmt(D.synth)}에서 ${fmt(F.synth)}제곱마이크로미터로 ${SYNTH_GROWTH.slice(1)} 늘었고, 미리 추정한 5.8%와 비슷합니다. 늘어난 플립플롭은 대부분 방향값을 보관하는 레지스터입니다. 배치배선 후 200메가헤르츠에서 setup과 hold를 모두 만족했고, hold는 초안과 달리 fast 코너까지 확인했습니다. 배치배선 면적에는 초안 흐름에 없던 hold 수정과 fanout 수정 버퍼가 포함돼 있습니다.`);
+  s.addNotes(`면적과 타이밍입니다. 최종 설계를 대회 서버에서 합성하고 배치배선했습니다. 초안과 같은 설정으로 합성하면 셀 면적은 ${fmt(D.synth)}에서 ${fmt(F.synth)}제곱마이크로미터로 ${SYNTH_GROWTH.slice(1)} 늘었고, 미리 추정한 5.8%와 비슷합니다. 늘어난 플립플롭은 대부분 방향값을 보관하는 레지스터입니다. 배치배선 후 200메가헤르츠에서 setup과 hold를 모두 만족했고, hold는 초안과 달리 fast 코너까지 확인했습니다. 배치배선 면적에는 초안 흐름에 없던 배선 후 최적화와 hold·fanout 수정이 포함돼 있습니다.`);
 }
 
 // 16 --------------------------------------------------------------- post-sim

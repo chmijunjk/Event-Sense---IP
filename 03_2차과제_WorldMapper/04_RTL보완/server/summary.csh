@@ -30,7 +30,7 @@ if (-f "$R/genus/qor.rpt") then
     grep -h -E 'Category|Subtotal' "$R/genus/power_vectorless.rpt" >> "$S"
     if (-f "$R/genus/block_area.rpt") cat "$R/genus/block_area.rpt" >> "$S"
     if (-f "$R/genus/clock_gating.rpt") grep -h -i -E 'gated|ungated|total' "$R/genus/clock_gating.rpt" | head -8 >> "$S"
-    grep -h -E 'FS_WARN|FS_GENUS' "$R/genus/genus.log" >> "$S"
+    grep -h -E '^FS_(WARN|GENUS)' "$R/genus/genus.log" >> "$S"
 else
     echo "(not run)" >> "$S"
 endif
@@ -39,7 +39,7 @@ echo "== Innovus" >> "$S"
 set L = "$R/innovus/innovus.log"
 if (-f "$L") then
     if (-f "$R/innovus/fs_mmmc.txt") cat "$R/innovus/fs_mmmc.txt" >> "$S"
-    if (-f "$R/innovus/innovus_stdout.log") grep -h -E 'FS_PNR_SCRIPT|FS_SDF_MODE|FS_WARN|FS_ERROR|FS_INNOVUS' "$R/innovus/innovus_stdout.log" >> "$S"
+    if (-f "$R/innovus/innovus_stdout.log") grep -h -E '^FS_(PNR_SCRIPT|SDF_MODE|WARN|ERROR|INNOVUS)' "$R/innovus/innovus_stdout.log" >> "$S"
     echo "-- last setup table" >> "$S"
     grep -h -A4 'Setup mode' "$L" | tail -5 >> "$S"
     echo "-- last hold table" >> "$S"
