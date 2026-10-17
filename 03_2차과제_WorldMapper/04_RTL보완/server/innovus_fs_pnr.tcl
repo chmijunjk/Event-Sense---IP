@@ -61,8 +61,12 @@ extractRC
 
 timeDesign -postRoute -outDir [file join $report_dir timing_setup]
 timeDesign -postRoute -hold -outDir [file join $report_dir timing_hold]
-report_timing -max_paths 10 > [file join $report_dir timing_setup.rpt]
-report_timing -early -max_paths 10 > [file join $report_dir timing_hold.rpt]
+if {[catch {report_timing -max_paths 10 > [file join $report_dir timing_setup.rpt]} msg]} {
+    puts "FS_WARN report_timing setup: $msg"
+}
+if {[catch {report_timing -early -max_paths 10 > [file join $report_dir timing_hold.rpt]} msg]} {
+    puts "FS_WARN report_timing hold: $msg"
+}
 report_area > [file join $report_dir area.rpt]
 report_power > [file join $report_dir power.rpt]
 report_design > [file join $report_dir design.rpt]
@@ -71,25 +75,29 @@ verify_drc -report [file join $report_dir drc.rpt]
 
 saveNetlist [file join $report_dir dvs_world_mapper_top_postroute.v]
 
-set sdf [file join $report_dir dvs_world_mapper_top_postroute.sdf]
-set sdf_modes {}
-if {$::fs_hold_view eq "fast_view"} {
-    lappend sdf_modes [list -recrem split -min_view fast_view -typ_view slow_view -max_view slow_view]
-    lappend sdf_modes [list -recrem split -min_view fast_view -max_view slow_view]
-}
-lappend sdf_modes [list -recrem split -view slow_view]
-lappend sdf_modes [list -recrem split]
-lappend sdf_modes {}
-set sdf_done 0
-foreach mode $sdf_modes {
-    if {![catch {write_sdf {*}$mode $sdf} msg]} {
-        puts "FS_SDF_MODE options=\{$mode\}"
-        set sdf_done 1
-        break
+# Plain Tcl only here: Innovus' script reader stopped on "missing close-brace"
+# for an argument-expansion version of this block.
+set ::fs_sdf [file join $report_dir dvs_world_mapper_top_postroute.sdf]
+set ::fs_sdf_done 0
+proc fs_try_sdf {label args} {
+    if {$::fs_sdf_done} {
+        return
     }
-    puts "FS_WARN write_sdf $mode: $msg"
+    if {[catch {eval write_sdf $args [list $::fs_sdf]} msg]} {
+        puts "FS_WARN write_sdf $label: $msg"
+    } else {
+        puts "FS_SDF_MODE $label"
+        set ::fs_sdf_done 1
+    }
 }
-if {!$sdf_done} {
+if {$::fs_hold_view eq "fast_view"} {
+    fs_try_sdf min_fast_typ_slow_max_slow -recrem split -min_view fast_view -typ_view slow_view -max_view slow_view
+    fs_try_sdf min_fast_max_slow -recrem split -min_view fast_view -max_view slow_view
+}
+fs_try_sdf slow_view -recrem split -view slow_view
+fs_try_sdf recrem_split -recrem split
+fs_try_sdf default
+if {!$::fs_sdf_done} {
     puts "FS_ERROR write_sdf failed"
 }
 
@@ -102,7 +110,7 @@ streamOut [file join $report_dir dvs_world_mapper_top.gds] \
     -mode ALL \
     -units 1000
 
-if {$sdf_done} {
+if {$::fs_sdf_done} {
     puts "FS_INNOVUS_PASS"
 }
 exit

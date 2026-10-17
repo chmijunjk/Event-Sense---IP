@@ -2,7 +2,7 @@
 # Contest-server flow for a revised RTL folder of this bundle.
 #
 #   csh server/run_flow.csh [step] [rtl_dir]
-#     step     check | rtl | genus | innovus | post | summary | all (default)
+#     step     check | rtl | genus | innovus | post | summary | pnr | all (default)
 #     rtl_dir  folder of .sv files in this bundle (default rtl)
 #
 # Copy this bundle (the 04_RTL보완 folder) into the phase-2 project on the
@@ -19,6 +19,7 @@
 #   post     the routed netlist with SDF on the same 12 frames, once with
 #            MTM MAXIMUM (slow) and once with MINIMUM (fast)
 #   summary  reports/<rtl_dir>/summary.txt with the numbers to send back
+#   pnr      innovus, post and summary (to rerun after a finished genus step)
 
 set nonomatch
 set script_dir = $0:h
@@ -42,10 +43,11 @@ switch ("$step")
     case innovus:
     case post:
     case summary:
+    case pnr:
     case all:
         breaksw
     default:
-        echo "usage: csh server/run_flow.csh [check|rtl|genus|innovus|post|summary|all] [rtl_dir]"
+        echo "usage: csh server/run_flow.csh [check|rtl|genus|innovus|post|summary|pnr|all] [rtl_dir]"
         exit 1
 endsw
 if (! -d "$bundle/$variant") then
@@ -137,7 +139,7 @@ if ("$step" == genus || "$step" == all) then
 endif
 
 # ---------------------------------------------------------------- innovus
-if ("$step" == innovus || "$step" == all) then
+if ("$step" == innovus || "$step" == pnr || "$step" == all) then
     mkdir -p "$R/innovus"
     rm -f "$R/innovus"/innovus.log* "$R/innovus"/innovus.cmd*
     innovus -no_gui -batch -files server/innovus_fs_pnr.tcl -log "$R/innovus/innovus"
@@ -150,7 +152,7 @@ endif
 
 # ---------------------------------------------------------------- post
 set post_fail = 0
-if ("$step" == post || "$step" == all) then
+if ("$step" == post || "$step" == pnr || "$step" == all) then
     set netlist = "$R/innovus/dvs_world_mapper_top_postroute.v"
     set sdf = "$R/innovus/dvs_world_mapper_top_postroute.sdf"
     set cells = "$FS_PDK/verilog/slow_vdd1v0_basicCells.v"
@@ -176,7 +178,7 @@ if ("$step" == post || "$step" == all) then
 endif
 
 # ---------------------------------------------------------------- summary
-if ("$step" == summary || "$step" == all || "$step" == post) then
+if ("$step" == summary || "$step" == all || "$step" == post || "$step" == pnr) then
     csh -f server/summary.csh "$R" "$tag"
     echo "FS_FLOW_DONE summary=$R/summary.txt"
 endif
