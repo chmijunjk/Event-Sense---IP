@@ -4,9 +4,11 @@
 //   node build_deck.js [out.pptx] [apply_theme.js]
 //
 // Numbers come from ../03_월드맵 (world maps, throughput), ../04_RTL보완
-// (frame-sync revision, verification, area estimate) and the draft's Genus /
-// Innovus reports in ../01_팀원초안/reports.  Speaker notes are the narration
-// for the 10-minute video.
+// (frame-sync revision, verification, area estimate, contest-server results in
+// server/results) and the draft's Genus / Innovus reports in
+// ../01_팀원초안/reports.  img/layout_final.png is drawn from the final DEF by
+// ../06_제출/render_layout.py --bare.  Speaker notes are the narration for the
+// 10-minute video.
 const path = require("path");
 const fs = require("fs");
 const pptxgen = require("pptxgenjs");
@@ -591,78 +593,99 @@ const chartText = { catAxisLabelFontFace: "+mn-lt", valAxisLabelFontFace: "+mn-l
   s.addNotes("보완 블록의 면적도 줄였습니다. 초안 매퍼는 방향값이 도중에 바뀔 수 있어서, 이벤트마다 방향값을 복사해 단마다 들고 갔습니다. 하지만 방향값을 읽는 곳은 1단의 곱셈 입력과 3단의 중심 덧셈뿐입니다. 그래서 1~3단에 이전 프레임 이벤트가 있으면 새 프레임의 첫 COLUMN을 잠깐 기다리게 했고, 복사 레지스터 101비트를 없앴습니다. 실제 대기는 녹화 하나에서 9사이클뿐이었습니다.");
 }
 
+// Final server run of the area-reduced RTL (../04_RTL보완/server/results) next
+// to the draft's reports (../01_팀원초안/reports): Genus and Innovus 23.14,
+// gsclib045, 200 MHz.
+const PPA = {
+  draft: { synth: 9716.22, cells: 3770, flops: 513, pnr: 9968.958, density: "63.6", setup: "+0.056", hold: "+0.302", power: "0.871", drc: 0, fanout: 49 },
+  final: { synth: 10352.682, cells: 3976, flops: 558, pnr: 11274.714, density: "67.5", setup: "+0.024", hold: "−0.000", power: "0.971", drc: 1, fanout: 0 },
+};
+const POSTSIM = { events: 979607, checks: 3323, annotated: 2962, removal: 361, paths: 13034, draftChecks: 3947 };
+const fmt = (v) => Math.round(v).toLocaleString("en-US");
+const growth = (a, b) => `+${((a / b - 1) * 100).toFixed(1)}%`;
+const SYNTH_GROWTH = growth(PPA.final.synth, PPA.draft.synth);
+
 // 15 --------------------------------------------------------------- PPA
 {
-  const s = content("보완 설계", "14 · 면적·타이밍·전력", "보완 비용: 플립플롭 +53, 면적 +5.8%(추정)");
-  s.addText("초안 (대회 서버 Genus·Innovus, slow 0.9 V 125 °C, 200 MHz)", T({ x: 0.6, y: 1.8, w: 5.9, h: 0.32, fontSize: 13, bold: true, objectName: "draft-ppa-title" }));
+  const D = PPA.draft, F = PPA.final;
+  const s = content("보완 설계", "14 · 면적·타이밍·전력", `보완 비용: 합성 면적 ${SYNTH_GROWTH}, 200 MHz 타이밍 충족`);
   const hdr = (t) => ({ text: t, options: { bold: true, color: C.background1, fill: { color: C.text2 }, fontSize: 12.5, valign: "middle" } });
   const cell = (t, o = {}) => ({ text: t, options: Object.assign({ fontSize: 12.5, color: C.text1, valign: "middle" }, o) });
+  const fin = (t) => cell(t, { bold: true });
   s.addTable([
-    [hdr("항목"), hdr("결과")],
-    [cell("합성 셀 면적"), cell("9,716 µm² (셀 3,770, 순차 513)")],
-    [cell("배치배선 면적 · 밀도"), cell("9,969 µm² · 63.6%")],
-    [cell("setup WNS / hold WNS"), cell("+0.056 ns / +0.302 ns")],
-    [cell("전력 (vectorless)"), cell("0.871 mW")],
-    [cell("DRC · 연결 검사"), cell("0 · 0")],
-  ], { x: 0.6, y: 2.2, w: 5.9, colW: [2.35, 3.55], rowH: 0.42, border: { type: "solid", pt: 0.75, color: HEX.accent6 }, fill: { color: C.background1 }, margin: [0.04, 0.08, 0.04, 0.08], fontFace: "Malgun Gothic", objectName: "draft-ppa-table" });
-  s.addText("hold는 slow 코너만 확인됨 → 보완 흐름에서 fast 코너 추가", T({ x: 0.6, y: 4.85, w: 5.9, h: 0.3, fontSize: 11.5, color: C.accent4, objectName: "hold-note" }));
-  s.addText("보완판의 실제 면적·타이밍·전력은 대회 서버 Genus·Innovus로 확정", T({ x: 0.6, y: 5.2, w: 5.9, h: 0.3, fontSize: 11.5, color: C.accent5, objectName: "server-note" }));
+    [hdr("항목"), hdr("초안"), hdr("최종 (면적 축소판)")],
+    [cell("합성 셀 면적"), cell(`${fmt(D.synth)} µm²`), fin(`${fmt(F.synth)} µm² (${SYNTH_GROWTH})`)],
+    [cell("셀 · 플립플롭"), cell(`${fmt(D.cells)} · ${D.flops}`), fin(`${fmt(F.cells)} · ${F.flops}`)],
+    [cell("배치배선 면적 · 밀도"), cell(`${fmt(D.pnr)} µm² · ${D.density}%`), fin(`${fmt(F.pnr)} µm² · ${F.density}%`)],
+    [cell("setup WNS (slow)"), cell(`${D.setup} ns`), fin(`${F.setup} ns`)],
+    [cell("hold WNS"), cell(`${D.hold} ns (slow만)`), fin(`${F.hold} ns (fast·slow)`)],
+    [cell("전력 (vectorless)"), cell(`${D.power} mW`), fin(`${F.power} mW`)],
+    [cell("DRC · 연결 · fanout 위반"), cell(`${D.drc} · 0 · ${D.fanout}`), fin(`${F.drc} · 0 · ${F.fanout}`)],
+  ], { x: 0.6, y: 1.8, w: 7.3, colW: [2.45, 2.15, 2.7], rowH: 0.43, border: { type: "solid", pt: 0.75, color: HEX.accent6 }, fill: { color: C.background1 }, margin: [0.04, 0.08, 0.04, 0.08], fontFace: "Malgun Gothic", objectName: "ppa-table" });
+  s.addText("대회 서버 Genus·Innovus 23.14, gsclib045, 200 MHz. setup은 slow_vdd1v0 코너, hold는 최종이 fast_vdd1v0와 slow 코너(초안은 slow만)", T({ x: 0.6, y: 5.32, w: 7.3, h: 0.5, fontSize: 11, color: C.accent5, objectName: "ppa-source" }));
 
-  s.addChart(pres.ChartType.bar, [
-    { name: "NAND2 환산", labels: ["초안", "프레임 동기판", "면적 축소판"], values: [11220, 12782, 11870] },
-  ], Object.assign({
-    x: 6.9, y: 1.75, w: 5.83, h: 3.0, barDir: "col", barGapWidthPct: 70,
-    chartColors: [HEX.accent2],
-    showValue: true, dataLabelPosition: "outEnd", dataLabelFontSize: 11, dataLabelColor: HEX.dk1, dataLabelFormatCode: "#,##0",
-    showTitle: true, title: "NAND2 환산 면적 (Yosys 일반 게이트 추정)", titleFontSize: 12.5, titleColor: HEX.dk1,
-    catAxisLabelColor: HEX.dk1, catAxisLabelFontSize: 11.5, valAxisHidden: true,
-    valAxisMinVal: 0, valAxisMaxVal: 14000,
-    valGridLine: { style: "none" }, catGridLine: { style: "none" }, showLegend: false,
-    objectName: "area-chart",
-  }, chartText));
-  stat(s, 6.9, 4.85, 1.9, "516→569", "플립플롭\n(동기판 670)", C.text1, { size: 24, vh: 0.55, lh: 0.55 });
-  stat(s, 8.95, 4.85, 1.75, "+5.8%", "NAND2 환산\n(동기판 +13.9%)", C.accent1, { size: 24, vh: 0.55, lh: 0.55 });
-  stat(s, 10.85, 4.85, 1.88, "64 + 55", "대기·적용 레지스터\n(방향값 보관)", C.accent2, { size: 24, vh: 0.55, lh: 0.55 });
-  panel(s, 0.6, 6.15, 12.13, 0.6, C.background2, "area-weights");
+  const layout = IMG("layout_final.png");
+  if (fs.existsSync(layout)) {
+    s.addImage({ path: layout, x: 8.5, y: 1.75, w: 3.95, h: 3.95, altText: "최종 설계의 배치배선 결과(DEF): 셀을 블록별 색으로 표시", objectName: "layout-image" });
+  } else {
+    outlineBox(s, 8.5, 1.75, 3.95, 3.95, C.accent5, { dash: "dash", name: "layout-missing" });
+  }
+  // Same colours as render_layout.py BLOCKS / OTHER.
+  [["디코더", "FFAA3C", 0.9], ["프레임 동기", "5ADC78", 1.2], ["매퍼", "50A0FF", 0.8], ["기타", "96A0AF", 0.7]].reduce((x, [label, color, w]) => {
+    s.addShape(S.rect, { x, y: 5.86, w: 0.16, h: 0.16, fill: { color }, line: { color, width: 0.5 }, objectName: nm("layout-key") });
+    s.addText(label, T({ x: x + 0.22, y: 5.8, w: w - 0.22, h: 0.28, fontSize: 10.5, color: C.accent5, objectName: nm("layout-key-label") }));
+    return x + w;
+  }, 8.5);
+
+  panel(s, 0.6, 6.2, 12.13, 0.58, C.background2, "ppa-note");
   s.addText([
-    { text: "추정 기준", options: { bold: true } },
-    { text: "  Yosys 0.33 generic gate, NanGate45 X1 셀 면적을 NAND2 비로 환산(enable flop = flop + MUX2). 세 설계를 같은 기준으로 비교", options: { color: C.accent5 } },
-  ], T({ x: 0.8, y: 6.2, w: 11.8, h: 0.5, fontSize: 12.5, valign: "middle", objectName: "area-weights-text" }));
-  s.addNotes("면적입니다. 초안은 대회 라이브러리로 셀 면적 9,716제곱마이크로미터였고, 200메가헤르츠에서 setup과 hold를 모두 만족했습니다. 다만 hold는 slow 코너만 확인했습니다. 같은 기준의 일반 게이트 추정으로 비교하면, 프레임 동기판은 면적이 13.9% 늘었지만 면적 축소판은 5.8%만 늡니다. 늘어난 플립플롭은 53개이고, 대부분 방향값을 보관하는 대기와 적용 레지스터입니다. 보완판의 실제 수치는 대회 서버의 Genus와 Innovus로 확정합니다.");
+    { text: "면적 비교 기준", options: { bold: true } },
+    { text: `  합성은 초안과 같은 설정이라 직접 비교(${SYNTH_GROWTH}, Yosys 추정 +5.8%). 배치배선 면적에는 초안 흐름에 없던 fast 코너 hold 수정·fanout 수정 버퍼가 포함됨`, options: { color: C.accent5 } },
+  ], T({ x: 0.8, y: 6.24, w: 11.8, h: 0.5, fontSize: 12, valign: "middle", objectName: "ppa-note-text" }));
+  s.addNotes(`면적과 타이밍입니다. 최종 설계를 대회 서버에서 합성하고 배치배선했습니다. 초안과 같은 설정으로 합성하면 셀 면적은 ${fmt(D.synth)}에서 ${fmt(F.synth)}제곱마이크로미터로 ${SYNTH_GROWTH.slice(1)} 늘었고, 미리 추정한 5.8%와 비슷합니다. 늘어난 플립플롭은 대부분 방향값을 보관하는 레지스터입니다. 배치배선 후 200메가헤르츠에서 setup과 hold를 모두 만족했고, hold는 초안과 달리 fast 코너까지 확인했습니다. 배치배선 면적에는 초안 흐름에 없던 hold 수정과 fanout 수정 버퍼가 포함돼 있습니다.`);
 }
 
-// 15 --------------------------------------------------------------- post-sim
+// 16 --------------------------------------------------------------- post-sim
 {
-  const s = content("보완 설계", "15 · Post-sim 신뢰성", "초안 post-sim은 타이밍 체크가 0%였다");
+  const P = POSTSIM;
+  const s = content("보완 설계", "15 · Post-sim", "타이밍 체크를 건 post-sim: 두 코너 모두 비트 일치, 위반 0");
+  const tiles = [
+    [`0% → ${Math.round((100 * P.annotated) / P.checks)}%`, `SDF 타이밍 체크 적용\n초안 0 / ${fmt(P.draftChecks)} → ${fmt(P.annotated)} / ${fmt(P.checks)}`, C.accent3],
+    [`${fmt(P.events)} × 2`, "출력 비트 일치 (모델 = 게이트 넷리스트)\nslow MAXIMUM · fast MINIMUM", C.accent2],
+    ["0", "타이밍 위반 · X 출력\n(두 코너 모두)", C.text1],
+  ];
+  tiles.forEach(([v, l, col], i) => {
+    const x = 0.6 + i * 4.1;
+    panel(s, x, 1.8, 3.93, 1.5, C.background2, "postsim-tile");
+    s.addText(v, T({ x: x + 0.25, y: 1.9, w: 3.5, h: 0.62, fontSize: 28, bold: true, color: col, valign: "bottom", objectName: nm("postsim-value") }));
+    s.addText(l, T({ x: x + 0.25, y: 2.58, w: 3.55, h: 0.65, fontSize: 12, color: C.accent5, objectName: nm("postsim-label") }));
+  });
   const col = (x, title, color, items, mark) => {
-    panel(s, x, 1.8, 5.9, 4.3, C.background2, "postsim-col");
-    s.addText(title, T({ x: x + 0.3, y: 1.98, w: 5.3, h: 0.42, fontSize: 17, bold: true, color, objectName: nm("postsim-title") }));
+    s.addText(title, T({ x, y: 3.55, w: 5.9, h: 0.4, fontSize: 16, bold: true, color, objectName: nm("postsim-title") }));
     items.forEach((t, i) => {
-      const y = 2.6 + i * 0.68;
-      s.addShape(S.ellipse, { x: x + 0.3, y: y + 0.08, w: 0.3, h: 0.3, fill: { color }, line: { color, width: 0.5 }, objectName: nm("postsim-dot") });
-      s.addText(mark, T({ x: x + 0.3, y: y + 0.08, w: 0.3, h: 0.3, fontSize: 11, bold: true, color: C.background1, align: "center", valign: "middle", objectName: nm("postsim-mark") }));
-      s.addText(t, T({ x: x + 0.78, y, w: 4.9, h: 0.6, fontSize: 13, objectName: nm("postsim-item") }));
+      const y = 4.08 + i * 0.5;
+      s.addShape(S.ellipse, { x, y: y + 0.06, w: 0.26, h: 0.26, fill: { color }, line: { color, width: 0.5 }, objectName: nm("postsim-dot") });
+      s.addText(mark, T({ x, y: y + 0.06, w: 0.26, h: 0.26, fontSize: 10, bold: true, color: C.background1, align: "center", valign: "middle", objectName: nm("postsim-mark") }));
+      s.addText(t, T({ x: x + 0.4, y, w: 5.5, h: 0.42, fontSize: 12.5, valign: "middle", objectName: nm("postsim-item") }));
     });
   };
   col(0.6, "초안 post-sim", C.accent1, [
     "입력: 패킷 2개(이벤트 1개) 스모크 테스트",
-    "MTM TYPICAL인데 SDF의 typ 칸이 비어 있음",
-    "→ 타이밍 체크 0 / 3,947 적용, 경로 지연 89.7%",
+    `MTM TYPICAL인데 SDF typ 칸이 비어 체크 0 / ${fmt(P.draftChecks)}`,
     "RECREM이 합쳐져 셀 모델과 불일치 215건",
-    "hold는 slow 코너만",
+    "hold는 slow 코너만 확인",
   ], "×");
-  col(6.83, "보완 흐름 (대회 서버 스크립트)", C.accent3, [
-    "공식 롤 12프레임: 이벤트 979,607개, 5.3° 회전, 10% stall",
-    "MTM MAXIMUM(slow) / MINIMUM(fast) 두 번 실행",
-    "SDF: RECOVERY·REMOVAL 분리, min = fast 코너",
-    "fast 코너 hold 최적화, max fanout 수정",
-    "출력 비트 비교, X·타이밍 위반 하나라도 있으면 실패",
+  col(6.83, "최종 post-sim (대회 서버 Xcelium)", C.accent3, [
+    `공식 롤 12프레임, 이벤트 ${fmt(P.events)}개, 10% 메모리 정지`,
+    `slow는 MAXIMUM, fast는 MINIMUM: 경로 지연 ${fmt(P.paths)}개 100% 적용`,
+    "RECOVERY·REMOVAL 분리, hold 최적화는 fast 코너",
+    "입출력 시점은 SDC와 같게(에지 후 0.5 ns, 다음 에지 0.5 ns 전)",
   ], "✓");
-  s.addText("보완 흐름은 클라우드에서 tcsh와 Icarus로 동작을 확인했고, 대회 서버(Xcelium·Genus·Innovus) 실행 결과로 PPA와 post-sim 수치를 확정한다", T({ x: 0.6, y: 6.25, w: 12.13, h: 0.5, fontSize: 12, color: C.accent5, objectName: "postsim-status" }));
-  s.addNotes("검증의 신뢰성도 점검했습니다. 초안의 post-sim은 패킷 두 개짜리 시험이었고, SDF의 typ 칸이 비어 있는데 TYPICAL로 읽어서 타이밍 체크가 하나도 적용되지 않았습니다. 리커버리와 리무벌 체크도 합쳐진 형태라 셀 모델과 맞지 않았습니다. 보완 흐름은 공식 롤 12프레임, 이벤트 98만 개를 넣고 slow와 fast 코너에서 각각 출력을 비트 단위로 비교하며, X나 타이밍 위반이 하나라도 있으면 실패로 판정합니다.");
+  s.addText(`미적용 ${P.removal}개는 REMOVAL 체크로, gsclib045 Verilog 셀 모델에 없는 체크입니다(모델에 있는 체크는 모두 적용). SDF: write_sdf -recrem split, min = fast_view, max = slow_view · Xcelium +neg_tchk`, T({ x: 0.6, y: 6.2, w: 12.13, h: 0.55, fontSize: 11, color: C.accent5, objectName: "postsim-note" }));
+  s.addNotes(`post-sim도 다시 했습니다. 초안의 post-sim은 SDF를 TYPICAL로 읽었는데 typ 값이 비어 있어서 타이밍 체크가 하나도 적용되지 않았습니다. 최종 흐름은 slow 코너를 MAXIMUM, fast 코너를 MINIMUM으로 읽고, 공식 롤 녹화 12프레임, 이벤트 98만 개를 메모리 정지와 함께 넣었습니다. 두 코너 모두 출력이 모델과 비트 단위로 일치했고, 타이밍 위반과 X는 없었습니다. 타이밍 체크는 89%가 적용됐고, 나머지는 셀 모델에 없는 REMOVAL 체크입니다.`);
 }
 
-// 16 --------------------------------------------------------------- pros / cons
+// 17 --------------------------------------------------------------- pros / cons
 {
   const s = content("정리", "16 · 장단점과 고려 사항", "장점, 한계, 그리고 시스템에서 정할 것");
   const cols = [
@@ -676,7 +699,7 @@ const chartText = { catAxisLabelFontFace: "+mn-lt", valAxisLabelFontFace: "+mn-l
       "2D 회전 + 이동 모델: 넓은 화각의 큰 yaw·pitch에는 원근 오차",
       "방향값은 칩 밖(IMU·추정기)에서 공급해야 함",
       "디코더 직렬화로 처리율은 이벤트 비율에 의존(약 150 MEv/s)",
-      "면적 +5.8%(추정), 새 프레임은 매퍼가 빌 때까지 최대 3 cycle 대기",
+      `셀 면적 ${SYNTH_GROWTH}(합성), 새 프레임은 매퍼가 빌 때까지 최대 3 cycle 대기`,
     ]],
     ["고려 사항", C.accent4, [
       "버스트: 가장 바쁜 프레임이 주기의 71% → 입력 버퍼 크기 결정",
@@ -700,7 +723,7 @@ const chartText = { catAxisLabelFontFace: "+mn-lt", valAxisLabelFontFace: "+mn-l
   s.addNotes("장단점을 정리합니다. 장점은 방향값 교체가 호스트 타이밍과 무관하게 결정적이고, 누락과 지연, 데이터 끊김까지 관측된다는 점입니다. 한계는 2D 모델이라 넓은 화각의 큰 좌우 회전에는 원근 오차가 생기고, 방향값은 칩 밖에서 공급해야 한다는 점입니다. 시스템 차원에서는 버스트를 흡수할 입력 버퍼 크기, 같은 주소에 여러 이벤트가 쓰일 때의 누적 정책, 방향 공급 지연을 함께 정해야 합니다.");
 }
 
-// 17 --------------------------------------------------------------- closing
+// 18 --------------------------------------------------------------- closing
 {
   const s = addSlide("CLOSING_DARK", "정리");
   motif(s, true);
@@ -710,15 +733,16 @@ const chartText = { catAxisLabelFontFace: "+mn-lt", valAxisLabelFontFace: "+mn-l
     ["3 / 3", "공식 녹화 world map", C.background1],
     ["2.5억", "이벤트 RTL = 모델 (비트 일치)", C.background1],
     ["150 MEv/s", "디코더 포함 처리율 (평균 대비 2.8×)", C.background1],
+    ["200 MHz", "배치배선 · post-sim 위반 0 (slow·fast)", C.background1],
   ];
   big.forEach(([v, l, col], i) => {
-    const x = 0.6 + i * 4.1;
-    s.addText(v, T({ x, y: 1.9, w: 3.9, h: 0.9, fontSize: 44, bold: true, color: col, valign: "bottom", objectName: nm("close-value") }));
-    s.addText(l, T({ x, y: 2.85, w: 3.9, h: 0.4, fontSize: 14, color: C.accent6, objectName: nm("close-label") }));
+    const x = 0.6 + i * 3.08;
+    s.addText(v, T({ x, y: 1.9, w: 2.95, h: 0.9, fontSize: 38, bold: true, color: col, valign: "bottom", objectName: nm("close-value") }));
+    s.addText(l, T({ x, y: 2.85, w: 2.95, h: 0.6, fontSize: 13, color: C.accent6, objectName: nm("close-label") }));
   });
   s.addText("다음 단계", T({ x: 0.6, y: 3.9, w: 6.0, h: 0.45, fontSize: 18, bold: true, color: C.background1, objectName: "next-title" }));
   const next = [
-    ["대회 서버", "면적 축소판 합성·배치배선, 타이밍 체크가 걸린 post-sim(slow·fast)"],
+    ["전력", "post-sim 활동률(VCD)로 전력 재계산 (현재는 vectorless)"],
     ["방향 공급 사양", "IMU·추정기와 프레임 태그 프로토콜, 지연 한도 정의"],
     ["확장", "넓은 화각 yaw용 호모그래피, 입력 버스트 FIFO"],
   ];
@@ -727,7 +751,7 @@ const chartText = { catAxisLabelFontFace: "+mn-lt", valAxisLabelFontFace: "+mn-l
     s.addShape(S.ellipse, { x: 0.6, y: y + 0.1, w: 0.2, h: 0.2, fill: { color: i === 0 ? C.accent1 : C.accent2 }, line: { color: i === 0 ? C.accent1 : C.accent2, width: 0.5 }, objectName: nm("next-dot") });
     s.addText([{ text: h + "  ", options: { bold: true, color: C.background1 } }, { text: d, options: { color: C.accent6 } }], T({ x: 1.0, y, w: 11.7, h: 0.42, fontSize: 15, valign: "middle", objectName: nm("next-item") }));
   });
-  s.addNotes("정리하겠습니다. 공식 녹화 세 개 모두에서 world map을 만들었고, 2억 5천만 이벤트 전체가 모델과 비트 단위로 일치했습니다. 처리율은 평균 입력보다 2.8배 빠르고, 방향값이 바뀌는 순간은 하드웨어가 보장합니다. 다음으로 대회 서버에서 면적 축소판의 배치배선과 post-sim을 마치겠습니다. 감사합니다.");
+  s.addNotes("정리하겠습니다. 공식 녹화 세 개 모두에서 world map을 만들었고, 2억 5천만 이벤트 전체가 모델과 비트 단위로 일치했습니다. 처리율은 평균 입력보다 2.8배 빠르고, 방향값이 바뀌는 순간은 하드웨어가 보장합니다. 최종 설계는 대회 서버에서 200메가헤르츠 배치배선과 타이밍 체크를 건 post-sim을 통과했습니다. 다음은 실제 활동률로 전력을 다시 계산하고 방향 공급 사양을 정하는 것입니다. 감사합니다.");
 }
 
 // ------------------------------------------------------------------ write

@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Draw the placed and routed design from an Innovus DEF.
 
-  python3 render_layout.py <design.def> <out.png> [--note "text"]
+  python3 render_layout.py <design.def> <out.png> [--note "text"] [--bare]
+
+--bare draws only the die (for a slide that has its own title and legend).
 
 The DEF has no cell sizes (they are in the library LEF, which stays on the
 server).  A cell type's width is taken as the smallest gap from one of its
@@ -94,6 +96,7 @@ def main() -> None:
     ap.add_argument("def_file", type=Path)
     ap.add_argument("out", type=Path)
     ap.add_argument("--note", default="")
+    ap.add_argument("--bare", action="store_true")
     args = ap.parse_args()
 
     unit, (x0, y0, x1, y1), rows, cells, nets, power = parse(
@@ -106,6 +109,8 @@ def main() -> None:
     cell_h = min((b - a for a, b in zip(ys, ys[1:])), default=row_h)
 
     W, H, margin, top, bottom = 1800, 1560, 70, 120, 150
+    if args.bare:
+        W, H, margin, top, bottom = 1400, 1400, 12, 12, 12
     scale = min((W - 2 * margin) / (x1 - x0), (H - top - bottom) / (y1 - y0))
     ox = (W - (x1 - x0) * scale) / 2
     oy = top + ((H - top - bottom) - (y1 - y0) * scale) / 2
@@ -148,24 +153,26 @@ def main() -> None:
     d.rectangle((*P(x0, y1), *P(x1, y0)), outline="#d8e2f0", width=3)
 
     um = lambda v: v / unit
-    d.text((margin, 28), "dvs_world_mapper_top  ·  gsclib045 post-route", font=font(36), fill="#f3f6fb")
-    sub = f"die {um(x1 - x0):.1f} x {um(y1 - y0):.1f} um   ·   {len(cells):,} instances"
-    if args.note:
-        sub += "   ·   " + args.note
-    d.text((margin, 76), sub, font=font(22), fill="#9fb0c6")
+    if not args.bare:
+        d.text((margin, 28), "dvs_world_mapper_top  ·  gsclib045 post-route", font=font(36), fill="#f3f6fb")
+        sub = f"die {um(x1 - x0):.1f} x {um(y1 - y0):.1f} um   ·   {len(cells):,} instances"
+        if args.note:
+            sub += "   ·   " + args.note
+        d.text((margin, 76), sub, font=font(22), fill="#9fb0c6")
 
-    lx, ly = margin, H - bottom + 38
-    for i, (_, label, color) in enumerate(BLOCKS):
-        d.rectangle((lx, ly, lx + 26, ly + 22), fill=color)
-        d.text((lx + 36, ly - 2), f"{label} ({counts[i]:,})", font=font(20), fill="#d6deea")
-        lx += 300
-    d.rectangle((lx, ly, lx + 26, ly + 22), fill=OTHER[1])
-    d.text((lx + 36, ly - 2), f"{OTHER[0]} ({counts[-1]:,})", font=font(20), fill="#d6deea")
-    lx, ly = margin, ly + 46
-    for layer, color in LAYERS.items():
-        d.line((lx, ly + 11, lx + 40, ly + 11), fill=color[:3] + (255,), width=5)
-        d.text((lx + 50, ly - 1), layer, font=font(19), fill="#c2cddc")
-        lx += 180
+    if not args.bare:
+        lx, ly = margin, H - bottom + 38
+        for i, (_, label, color) in enumerate(BLOCKS):
+            d.rectangle((lx, ly, lx + 26, ly + 22), fill=color)
+            d.text((lx + 36, ly - 2), f"{label} ({counts[i]:,})", font=font(20), fill="#d6deea")
+            lx += 300
+        d.rectangle((lx, ly, lx + 26, ly + 22), fill=OTHER[1])
+        d.text((lx + 36, ly - 2), f"{OTHER[0]} ({counts[-1]:,})", font=font(20), fill="#d6deea")
+        lx, ly = margin, ly + 46
+        for layer, color in LAYERS.items():
+            d.line((lx, ly + 11, lx + 40, ly + 11), fill=color[:3] + (255,), width=5)
+            d.text((lx + 50, ly - 1), layer, font=font(19), fill="#c2cddc")
+            lx += 180
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
     img.save(args.out, optimize=True)
