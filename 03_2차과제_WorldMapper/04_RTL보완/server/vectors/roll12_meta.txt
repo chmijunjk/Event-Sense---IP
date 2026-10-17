@@ -1,0 +1,7 @@
+source=2026-09-22-16-42-44-DELTA.zip
+global_frames=769..780
+slice_frames=1..12
+theta_deg=129.551..134.807
+words=250996 events=979607 outputs=979607
+expected_md5=d840094827c6696564bf4acc21e0e972
+plusargs=+WORDS=roll12.dvs +CFG=roll12_cfg.hex +CFG_FIRST=1 +CFG_ROWS=12

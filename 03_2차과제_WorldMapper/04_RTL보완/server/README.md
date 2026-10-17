@@ -1,0 +1,66 @@
+# 대회 서버 실행 묶음
+
+개정판 RTL을 대회 서버(Xcelium·Genus·Innovus, gsclib045)에서 돌리는 스크립트입니다. 이 클라우드 작업 환경에서는 서버에 SSH로 접속할 수 없어서(22번 포트 차단, 접속 정보 없음) 팀원이 직접 실행합니다.
+
+## 1. 서버로 복사 (PC PowerShell)
+
+저장소를 이 브랜치로 맞춘 뒤, 저장소 최상위 폴더에서 실행합니다. 대상 폴더(`fs_rev`)가 아직 없어야 그 이름으로 복사됩니다.
+
+```powershell
+git fetch origin
+git checkout claude/compassionate-thompson-zrt7ob
+git pull
+scp -r "03_2차과제_WorldMapper\04_RTL보완" aiasic26410@210.126.11.74:/home/data/aiasic26410/nexus_aer_2026_phase2/fs_rev
+```
+
+## 2. 실행 (서버)
+
+```csh
+cd /home/data/aiasic26410/nexus_aer_2026_phase2/fs_rev
+csh server/run_flow.csh check
+nohup csh server/run_flow.csh >& flow.log &
+tail -f flow.log
+```
+
+- `check`는 PDK 파일과 툴 경로를 확인합니다. `FS_CHECK_PASS`가 나와야 합니다.
+- 전체 실행은 접속이 끊겨도 계속 돌도록 `nohup`으로 띄웁니다. `tail -f`는 Ctrl+C로 빠져나와도 실행에 영향이 없습니다.
+- 끝나면 `FS_FLOW_DONE`이 찍히고 `reports/rtl/summary.txt`에 결과가 모입니다.
+- 단계별 실행: `csh server/run_flow.csh rtl|genus|innovus|post|summary`
+
+| 단계 | 내용 | 통과 표시 |
+|---|---|---|
+| check | PDK(`../pdk/gsclib045_all_v4.7/gsclib045`)와 툴 확인 | `FS_CHECK_PASS` |
+| rtl | Xcelium RTL: 지시형 TB, 공식 롤 녹화 12프레임을 모델 출력과 비트 비교 | `FRAME_SYNC_TEST_PASS`, `FS_CMP_PASS rtl_stream` |
+| genus | 합성(초안과 같은 설정, slow 코너, 200 MHz) | `FS_GENUS_PASS` |
+| innovus | 배치·배선. setup은 slow, hold는 fast 코너. SDF는 RECREM 분리 | `FS_INNOVUS_PASS` |
+| post | 배선 후 넷리스트+SDF로 같은 12프레임. MTM MAXIMUM(slow), MINIMUM(fast) 두 번 | `FS_CMP_PASS postsim_slow/fast` |
+| summary | `reports/rtl/summary.txt` 작성 | `FS_FLOW_DONE` |
+
+## 3. 결과 보내기
+
+1. `cat reports/rtl/summary.txt` 내용을 채팅에 붙여 넣거나 캡처해서 보냅니다. PPT에 필요한 숫자는 이 파일에 다 있습니다.
+2. 전체 보고서가 필요하면 서버에서 `csh server/pack_reports.csh`로 `fs_reports_rtl.tgz`를 만듭니다. PC에서 받은 뒤 저장소의 새 브랜치에 올립니다(GitHub 웹의 Add file → Upload files도 됩니다).
+
+```powershell
+scp aiasic26410@210.126.11.74:/home/data/aiasic26410/nexus_aer_2026_phase2/fs_rev/fs_reports_rtl.tgz .
+```
+
+## 초안 서버 흐름에서 바꾼 점
+
+| 항목 | 초안 | 이 묶음 |
+|---|---|---|
+| post-sim 입력 | 패킷 2개 스모크 테스트 | 공식 롤 녹화 12프레임(25만 word, 이벤트 98만, 5.3° 회전), 10% `mem_ready` stall, 모델과 비트 비교 |
+| SDF MTM | `TYPICAL`. SDF typ 칸이 비어 있어 타이밍 체크 0/3,947 적용 | slow `MAXIMUM`, fast `MINIMUM` |
+| RECREM | 합쳐서 출력. 셀 모델에 없는 체크라 215건 적용 실패(`SDFNET`) | `write_sdf -recrem split` |
+| hold | slow 코너만 | fast 코너 추가, CTS 후와 배선 후 hold 최적화 |
+| max fanout | 49개 넷 위반이 남음 | `setOptMode -fixFanoutLoad true` |
+| TB 입출력 시점 | negedge에 입력, 1 ns 뒤 판정 | SDC와 같게 상승 에지 후 0.5 ns에 입력, 다음 에지 0.5 ns 전에 판정 |
+
+## 파일
+
+- `run_flow.csh`: 전체 흐름. 두 번째 인자로 다른 RTL 폴더를 지정할 수 있습니다. `FS_CLOCK_GATING=1`이면 Genus가 클록 게이팅을 넣고 보고서 폴더에 `_cg`가 붙습니다.
+- `genus_fs.tcl`, `innovus_fs_mmmc.tcl`, `innovus_fs_pnr.tcl`, `constraints.sdc`(초안과 같음)
+- `compare_slice.csh`, `summary.csh`, `pack_reports.csh`
+- `vectors/roll12*`: `2026-09-22-16-42-44-DELTA`의 global frame 769–780. `../../03_월드맵/scripts/make_slice.py`로 만들었습니다. 기대 출력은 정시 호스트 기준 모델 출력이고, stall이 있어도 같습니다.
+
+이 흐름은 클라우드 환경에서 tcsh와 가짜 툴(RTL 단계는 Icarus로 실제 실행)로 확인했습니다. Genus·Innovus 명령 자체는 서버에서 처음 돌아갑니다. 확실하지 않은 옵션(`-typ_view`, `-fixFanoutLoad` 등)은 실패하면 경고를 남기고 다음 방법으로 넘어가도록 했습니다.

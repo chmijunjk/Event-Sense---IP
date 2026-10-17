@@ -2,7 +2,7 @@
 
 팀원 초안 RTL(`../01_팀원초안/rtl`)을 바탕으로 한 개정판입니다. 초안은 보고서·합성 로그와 짝을 이루는 원본이라 그대로 두고, 이 폴더에서만 고칩니다. `world_coord_mapper_3mul.sv`는 초안과 같은 파일입니다.
 
-**상태 (2026-10-14):** RTL, 지시형 검증, 공식 녹화 3개 전체 검증, 서버용 테스트벤치까지 마쳤습니다. 남은 일은 대회 서버의 Genus·Innovus·게이트 레벨 post-sim입니다.
+**상태 (2026-10-17):** RTL, 지시형 검증, 공식 녹화 3개 전체 검증을 마쳤습니다. 대회 서버에서 돌릴 실행 묶음(`server/`)도 준비했습니다. 남은 일은 서버에서 Genus·Innovus·게이트 레벨 post-sim을 실행하는 것입니다.
 
 ## 왜 필요한가
 
@@ -50,7 +50,7 @@
 | 공식 벡터 4,096 word | 모델과 비트 일치, miss·late 0 |
 | 공식 녹화 3개, 정시 호스트 | 3개 모두 모델과 비트 일치(아래 표) |
 | 스트레스(09-22 16:42:44) | 아래 표. 모든 경우 RTL과 정책 참조 모델 불일치 0, 출력 비트 일치 |
-| 서버용 스트림 TB `tb/tb_world_mapper_stream_fs.sv` (Icarus) | 공식 벡터 20% stall, 합성 롤 130프레임(호스트 지연 0과 9,000사이클) 모두 비트 일치 |
+| 서버용 스트림 TB `tb/tb_world_mapper_stream_fs.sv` (Icarus) | 공식 벡터 20% stall, 합성 롤 130프레임(호스트 지연 0과 9,000사이클), 공식 롤 12프레임 조각(`server/vectors`, 10% stall) 모두 비트 일치. 입출력 시점은 SDC와 같습니다(에지 후 0.5 ns 입력, 다음 에지 0.5 ns 전 판정) |
 
 지시형 TB가 확인하는 경우는 다음과 같습니다.
 - 정시 적용, 프레임 중간 쓰기, 같은 프레임의 두 번째 COLUMN
@@ -110,7 +110,15 @@ python3 run_rtl.py <녹화.zip> --design frame_sync --cfg ../results/<녹화>/<�
     [--host-delay N] [--drop-every K] [--stall 0.1]
 ```
 
-서버(Xcelium)에서 RTL이나 post-route 넷리스트를 공식 녹화로 돌릴 때는 다음 순서를 따릅니다.
+대회 서버에서는 `server/` 묶음을 씁니다. 이 폴더를 서버의 2차 프로젝트 아래로 복사한 뒤 `csh server/run_flow.csh`를 실행하면 다음을 차례로 진행합니다.
+
+1. RTL 시뮬레이션
+2. Genus
+3. Innovus
+4. 배선 후 넷리스트+SDF 시뮬레이션(slow/fast)
+5. 요약 작성
+
+자세한 내용은 [`server/README.md`](server/README.md)에 있습니다. 공식 녹화 전체를 Xcelium으로 돌리려면 다음 순서를 따릅니다.
 
 ```csh
 python3 ../03_월드맵/scripts/compare_stream_out.py prepare <녹화.zip> --cfg <cfg.csv> --workdir stream_tb
@@ -119,9 +127,7 @@ python3 ../03_월드맵/scripts/compare_stream_out.py compare <녹화.zip> strea
     --cfg <cfg.csv> --design frame_sync --applied stream_tb/applied.csv
 ```
 
-post-route에서는 `rtl/*.sv` 대신 셀 모델, `postroute.v`, SDF(MTM `MAXIMUM`, RECREM 분리)를 연결합니다.
-
 ## 남은 일
 
-- 대회 서버에서 개정판 Genus·Innovus 실행과 게이트 레벨 post-sim(위 스트림 TB 사용)을 진행합니다.
+- 대회 서버에서 `server/run_flow.csh`를 실행합니다. 초안의 post-sim은 SDF 타이밍 체크를 하나도 적용하지 못했습니다(0/3,947). 이 묶음은 MTM과 RECREM 설정을 고쳐서 처음으로 타이밍 체크가 걸린 게이트 레벨 결과를 얻습니다.
 - **면적 되찾기(다음 후보):** 프레임 경계에서 매퍼 파이프라인을 비운 뒤(프레임당 몇 사이클) 방향값을 바꾸면, 매퍼가 이벤트마다 복사해 끌고 가던 설정값 레지스터 101비트(초안 면적의 8.2%)를 없앨 수 있습니다. 순증가는 +154에서 약 +53비트로 줄어듭니다. `sin−cos`, `sin+cos`를 적용 시점에 미리 계산해 두면 곱셈기 임계 경로의 덧셈기도 빠집니다.

@@ -18,12 +18,18 @@
 // The bench plays the host: it writes the first frame's orientation before the
 // stream, and after frame_start for global frame G it writes the orientation
 // of G+1 (tag (G+1) mod 256) once ready, always sending the newest ready one.
-// Inputs change on the falling edge and handshakes are decided 1 ns later, so
-// it also runs on a post-route netlist with SDF.  Compare the output with
+// I/O timing follows constraints.sdc (5 ns clock, 0.5 ns input and output
+// delay): inputs change 0.5 ns after the rising edge and outputs are sampled
+// 0.5 ns before the next one, so the bench also runs on a post-route netlist
+// with SDF.  X on a handshake or on a written output, or 200,000 cycles without
+// progress, stops the run.  Compare the output with
 // ../../03_월드맵/scripts/compare_stream_out.py compare --design frame_sync.
 module tb_world_mapper_stream_fs;
     localparam integer MAX_CFG = 8192;
     localparam integer MAX_JOBS = 64;
+    localparam real IN_DELAY = 0.5;      // ns after the rising edge
+    localparam real SAMPLE_AT = 4.5;     // ns after the rising edge
+    localparam integer STUCK_CYCLES = 200000;
 
     reg clk = 1'b0;
     reg rst_n = 1'b0;
@@ -88,8 +94,9 @@ module tb_world_mapper_stream_fs;
     reg streaming = 1'b0;
     reg pkt_fire, mem_fire, wr_fire;
     string words_path, cfg_path, out_path, applied_path;
-    longint unsigned cycles = 0, outputs = 0, last_output_cycle = 0;
+    longint unsigned cycles = 0, outputs = 0, last_output_cycle = 0, last_progress = 0;
     integer idle_tail = 0;
+    integer x_outputs = 0;
 
     // Host state, in global frame numbers.
     integer first_global = 0;
@@ -166,9 +173,10 @@ module tb_world_mapper_stream_fs;
         repeat (5) @(posedge clk);
         @(negedge clk);
         rst_n = 1'b1;
+        @(posedge clk);
 
         forever begin
-            @(negedge clk);
+            #(IN_DELAY);
             // Newest ready job wins; older ready ones are superseded.
             while ((job_tail - job_head) >= 2 && job_ready[(job_head + 1) % MAX_JOBS] <= cycles)
                 job_head = job_head + 1;
@@ -177,13 +185,20 @@ module tb_world_mapper_stream_fs;
             pkt_valid = streaming && have_word;
             pkt_data = pkt_valid ? next_word : 32'd0;
             mem_ready = (stall_pct > 0) ? ((($random(seed) & 32'h7fffffff) % 100) >= stall_pct) : 1'b1;
-            #1;
+            #(SAMPLE_AT - IN_DELAY);
+            if ((^{pkt_ready, cfg_wr_ready, mem_valid, frame_start}) === 1'bx)
+                $fatal(1, "X on a handshake output at cycle %0d", cycles);
             pkt_fire = pkt_valid && pkt_ready;
             wr_fire = cfg_wr_valid && cfg_wr_ready;
             mem_fire = mem_valid && mem_ready;
             if (mem_fire) begin
                 $fwrite(fd_out, "%08x\n", {mem_frame, mem_polarity, mem_world_y, mem_world_x});
-                if (mem_addr !== {mem_world_y, mem_world_x}) $fatal(1, "mem_addr != {y,x}");
+                if ((^{mem_frame, mem_polarity, mem_world_y, mem_world_x}) === 1'bx) begin
+                    if (x_outputs < 5) $display("STREAM_TB_X output %0d cycle %0d", outputs, cycles);
+                    x_outputs = x_outputs + 1;
+                end else if (mem_addr !== {mem_world_y, mem_world_x}) begin
+                    $fatal(1, "mem_addr != {y,x}");
+                end
                 outputs = outputs + 1;
             end
             // Registered frame_start: the frame began on the previous edge and
@@ -203,6 +218,9 @@ module tb_world_mapper_stream_fs;
             @(posedge clk);
             cycles = cycles + 1;
             if (mem_fire) last_output_cycle = cycles;
+            if (mem_fire || pkt_fire) last_progress = cycles;
+            if (cycles - last_progress > STUCK_CYCLES)
+                $fatal(1, "no progress for %0d cycles (outputs=%0d)", STUCK_CYCLES, outputs);
             if (wr_fire) begin
                 tag_global[cfg_wr_frame] = job_target[job_head % MAX_JOBS];
                 job_head = job_head + 1;
@@ -220,6 +238,7 @@ module tb_world_mapper_stream_fs;
                     $display("STREAM_TB_FRAME_SYNC frame_starts=%0d miss=%0d late=%0d",
                              frame_starts, cfg_miss_count, cfg_late_count);
                     $display("STREAM_TB_CYCLES cycles_to_last_output=%0d", last_output_cycle);
+                    $display("STREAM_TB_X_OUTPUTS %0d", x_outputs);
                     $display("STREAM_TB_DONE");
                     $finish;
                 end
