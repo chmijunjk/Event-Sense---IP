@@ -172,8 +172,9 @@ if ("$step" == innovus || "$step" == pnr || "$step" == all) then
     setenv FS_MMMC "$mmmc"
     echo "FS_MMMC fast_lib=$fast min_view=$FS_MIN_VIEW" > "$R/innovus/fs_mmmc.txt"
     cat "$R/innovus/fs_mmmc.txt"
-    innovus -no_gui -batch -files server/innovus_fs_pnr.tcl -log "$R/innovus/innovus"
-    grep -q FS_INNOVUS_PASS "$R/innovus/innovus.log"
+    # Tcl puts output reaches stdout but not innovus.log, so keep stdout too.
+    innovus -no_gui -batch -files server/innovus_fs_pnr.tcl -log "$R/innovus/innovus" |& tee "$R/innovus/innovus_stdout.log"
+    grep -q FS_INNOVUS_PASS "$R/innovus/innovus_stdout.log"
     if ($status != 0) then
         echo "FS_FLOW_FAIL step=innovus, see $R/innovus/innovus.log"
         exit 4
