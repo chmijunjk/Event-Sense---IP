@@ -1,0 +1,84 @@
+# Contest server, first full run of rtl_area (2026-10-17 22:38 KST, snu.polaris.04)
+# Copied from the terminal: reports/rtl_area/summary.txt, the FS_ lines of
+# flow_pnr.log, the SDF warning count and drc.rpt.  Innovus ran
+# innovus_fs_pnr.tcl v3; the flow's "FS_FLOW_FAIL step=innovus" is a false
+# alarm (puts output is not written to innovus.log), fixed in run_flow.csh.
+
+NEXUS phase-2 revised RTL: server flow summary
+tag=rtl_area date=2026-10-17_22:38 host=snu.polaris.04
+== RTL files (md5)
+7de09202822f76c55161eb4541326553  delta_packet_decoder.sv
+13530120359b59ebf9dfe7afe37db4ee  dvs_world_mapper_top.sv
+9ff2b0a0ca764c7b46dbe98b9c575093  orientation_frame_sync.sv
+045a84abf2b43943542bc312b0869d2f  world_coord_mapper_3mul.sv
+== RTL simulation
+FRAME_SYNC_TEST_PASS events=31 frame_starts=17 miss=2 late=2
+STREAM_TB packets=250996 decoded=979607 mapped=979607 dropped=0 format_errors=0 outputs=979607
+STREAM_TB_FRAME_SYNC frame_starts=12 miss=0 late=0
+STREAM_TB_CYCLES cycles_to_last_output=1319791
+STREAM_TB_X_OUTPUTS 0
+FS_CMP outputs bit_exact=1 lines=979607
+FS_CMP applied frames=12 not_own=0
+FS_CMP_PASS rtl_stream
+== Genus (slow_vdd1v0, 200 MHz)
+core_clk       500.0   0.0          0
+Leaf Instance Count             3976
+Sequential Instance Count        558
+Combinational Instance Count    3418
+Cell Area                          10352.682
+    Category         Leakage     Internal    Switching        Total    Row%
+    Subtotal     2.22425e-07  5.78715e-04  1.88520e-04  7.67458e-04 100.00%
+block             cells    flops     area_um2
+u_decoder           140      140      868.680
+u_orientation       144      144      895.698
+u_mapper            391      265     1776.348
+other              3301        9     6811.956
+ Total Clock Gating Instances        0
+ Total Flip-flops                  558
+FS_GENUS_PASS library=.../gsclib045/timing/slow_vdd1v0_basicCells.lib
+== Innovus
+FS_MMMC fast_lib=.../gsclib045/timing/fast_vdd1v0_basicCells.lib min_view=fast_view
+FS_PNR_SCRIPT v3
+FS_SDF_MODE recrem_split min_view=fast_view max_view=slow_view
+FS_INNOVUS_PASS
+-- last setup table
+|           WNS (ns):|  0.024  |  0.024  |  0.673  |
+|           TNS (ns):|  0.000  |  0.000  |  0.000  |
+|    Violating Paths:|    0    |    0    |    0    |
+-- last hold table
+|           WNS (ns):| -0.000  | -0.000  |  0.391  |
+|           TNS (ns):| -0.000  |  0.000  |  0.000  |
+|    Violating Paths:|    1    |    1    |    0    |
+-- last DRV table
+|   max_cap      |      0 (0)       |   0.000    |      0 (0)       |
+|   max_tran     |      0 (0)       |   0.000    |      0 (0)       |
+|   max_fanout   |      0 (0)       |     0      |     25 (25)      |
+|   max_length   |      0 (0)       |     0      |      0 (0)       |
+Density: 67.521%
+dvs_world_mapper_top                            4413            11274.714
+Total Internal Power:        0.63075401            64.9574%
+Total Switching Power:       0.34001442            35.0160%
+Total Leakage Power:         0.00025819             0.0266%
+Total Power:                 0.97102661
+DRC: SPACING (ParallelRunLength) Metal1, nets FE_OFN457_inc_u_decoder_add_159_46_n_366 /
+     inc_u_decoder_add_159_46_n_437, bounds (143.340, 109.865) (143.460, 110.190)
+     Total Violations : 1 Viols.  (detail routing itself ended with 0; the
+     violation appears after post-route optimization)
+Connectivity: Found no problems or warnings.
+== Post-route simulation, slow corner (MTM MAXIMUM)
+STREAM_TB outputs=979607 frame_starts=12 miss=0 late=0 X_OUTPUTS 0
+FS_CMP outputs bit_exact=1 lines=979607
+No. of Pathdelays = 13034  Annotated = 100.00% (13034/13034)
+No. of Tchecks    = 3323   Annotated = 89.14% (2962/3323)
+FS_CMP sdf_warnings=384 timing_violations=1
+  $setuphold<hold>( posedge CK:2590 PS, negedge D:2559 PS, 0.032 : 32 PS, 0.041 : 41 PS )
+  (at 2.59 ns, during reset, while the netlist settles from time-zero X)
+SDF warnings: 361 SDFNET (REMOVAL checks absent from the gsclib045 Verilog
+  cell models; = the 361 unannotated checks), 23 SDFNCAP (port assigns)
+== Post-route simulation, fast corner (MTM MINIMUM)
+STREAM_TB outputs=979607 frame_starts=12 miss=0 late=0 X_OUTPUTS 0
+FS_CMP outputs bit_exact=1 lines=979607
+No. of Pathdelays = 13034  Annotated = 100.00% (13034/13034)
+No. of Tchecks    = 3323   Annotated = 89.14% (2962/3323)
+FS_CMP sdf_warnings=421 timing_violations=0
+FS_CMP_PASS postsim_fast

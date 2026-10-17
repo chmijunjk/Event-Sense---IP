@@ -80,7 +80,13 @@ module tb_world_mapper_stream_fs;
         .format_error_count(format_error_count)
     );
 
-    always #2.5 clk = ~clk;
+    // The clock starts once the asynchronous reset has settled the netlist, so
+    // a gate-level run does not flag the time-zero X settling against the
+    // first clock edge.
+    initial begin
+        #20;
+        forever #2.5 clk = ~clk;
+    end
 
     reg [63:0] cfg_table [0:MAX_CFG-1];
     integer cfg_rows = 0;

@@ -1,4 +1,4 @@
-puts "FS_PNR_SCRIPT v3"
+puts "FS_PNR_SCRIPT v4"
 set report_dir [file join $env(FS_REPORTS) innovus]
 set pdk $env(FS_PDK)
 file mkdir $report_dir
@@ -19,6 +19,7 @@ editPin -pin $input_pins -side LEFT -layer Metal3 -spreadType SIDE
 editPin -pin $output_pins -side RIGHT -layer Metal3 -spreadType SIDE
 addRing -nets {VDD VSS} -type core_rings -follow core -layer {top Metal5 bottom Metal5 left Metal6 right Metal6} -width 2.0 -spacing 1.0 -offset 1.5
 if {[catch {setOptMode -fixFanoutLoad true} fs_msg]} {puts "FS_WARN setOptMode -fixFanoutLoad: $fs_msg"}
+if {[catch {setOptMode -holdTargetSlack 0.010} fs_msg]} {puts "FS_WARN setOptMode -holdTargetSlack: $fs_msg"}
 setPlaceMode -place_global_cong_effort high
 setPlaceMode -place_global_reorder_scan false
 place_opt_design
@@ -32,6 +33,7 @@ setExtractRCMode -engine postRoute -effortLevel medium -coupled true
 setAnalysisMode -analysisType onChipVariation -cppr both
 optDesign -postRoute
 optDesign -postRoute -hold
+if {[catch {ecoRoute -fix_drc} fs_msg]} {puts "FS_WARN ecoRoute -fix_drc: $fs_msg"}
 extractRC
 timeDesign -postRoute -outDir [file join $report_dir timing_setup]
 timeDesign -postRoute -hold -outDir [file join $report_dir timing_hold]
