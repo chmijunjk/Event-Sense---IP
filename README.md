@@ -9,14 +9,14 @@
 | 00 | [대회 공통](00_대회공통/) | 공고·오리엔테이션·참가신청서·팀소개서·회의 메모 | 원문 보관 |
 | 01 | [참가선정 — EventSense](01_참가선정_EventSense/) | RTL·FPGA·실측·검증·제출 보고서·소개 사이트 소스 | 해당 단계 완료 |
 | 02 | [1차 과제 — AER](02_1차과제_AER/) | 스터디·논문·RTL/TB·실행 스크립트·검증/PPA 증거·제출본 | 1차 자료 보관 |
-| 03 | [2차 과제 — World Mapper](03_2차과제_WorldMapper/) | 팀원 초안·물리설계 증거·보고서/PPT·검토 결과 | 보완 필요 |
+| 03 | [2차 과제 — World Mapper](03_2차과제_WorldMapper/) | 팀원 초안·검토 결과·공식 데이터 world map·보완 RTL·발표자료 | 보완 RTL 검증 완료, 서버 실행 대기 |
 | 90 | [원본 자료와 보관 정책](90_원본자료/) | 대용량 다운로드·SHA-256·파일 목록·업로드 범위 | 원본 보존 |
 
 ## 먼저 볼 자료
 
 - 참가선정: [설계결과물 설명서](01_참가선정_EventSense/EventSense-IP/report/대회제출/설계결과물_설명서_최종.md), [정량 힘 검증 결과](01_참가선정_EventSense/EventSense-IP/report/검증기록/정량_힘_최종_검증_결과_2026-07-18.md)
 - 1차: [최종 PDF](02_1차과제_AER/04_제출본/NEXUS_AER_1차_보고서.pdf), [제출 ZIP](02_1차과제_AER/04_제출본/NEXUS_AER_1차_제출패키지.zip), [재현 안내](02_1차과제_AER/04_제출본/README_재현방법.md)
-- 2차: [초안 검토와 수정 우선순위](03_2차과제_WorldMapper/02_검토자료/초안_검토_2026-10-05.md), [팀원 보고서](03_2차과제_WorldMapper/01_팀원초안/output/pdf/NEXUS_2차_상세설계보고서.pdf), [팀원 발표 PPT](03_2차과제_WorldMapper/01_팀원초안/output/ppt/NEXUS_2차_최종발표_10분.pptx)
+- 2차: [발표자료](03_2차과제_WorldMapper/05_발표자료/), [보완 RTL과 검증](03_2차과제_WorldMapper/04_RTL보완/README.md), [world map 결과](03_2차과제_WorldMapper/03_월드맵/README.md), [초안 검토와 수정 우선순위](03_2차과제_WorldMapper/02_검토자료/초안_검토_2026-10-05.md), [팀원 보고서](03_2차과제_WorldMapper/01_팀원초안/output/pdf/NEXUS_2차_상세설계보고서.pdf), [팀원 발표 PPT](03_2차과제_WorldMapper/01_팀원초안/output/ppt/NEXUS_2차_최종발표_10분.pptx)
 - 전체 자료: [경로·크기·SHA-256 목록](90_원본자료/파일목록.tsv)
 
 ## 단계별 내용

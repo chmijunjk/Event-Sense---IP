@@ -143,7 +143,7 @@ git lfs fetch origin refs/remotes/origin/data/delta-raw   # .git/lfs/objects에 
 - DELTA 비트필드 해석은 팀원 RTL과 같습니다. SDK 출력(DVS Viewer HDF5 export)과의 독립 대조는 아직 하지 않았습니다.
 - 방향값은 데이터에서 추정한 값입니다. 실제 시스템에서는 IMU·짐벌 등 방향 공급원과 이벤트 프레임의 동기화를 사양에 정의해야 합니다.
 - 다음 단계는 다음과 같습니다.
-  - 프레임 동기 cfg 갱신 블록을 RTL에 추가합니다(프레임 번호가 바뀔 때 shadow 레지스터를 적용).
-  - 대회 서버에서 SV 테스트벤치로 RTL과 post-route 넷리스트를 공식 녹화에 돌립니다. post-route는 SDF `MAXIMUM`과 RECREM 분리를 함께 적용합니다.
+  - 프레임 동기 cfg 갱신 블록을 RTL에 추가합니다 → `../04_RTL보완`에서 완료(프레임 동기판과 면적 축소판, `run_rtl.py --design frame_sync | frame_sync_area`).
+  - 대회 서버에서 SV 테스트벤치로 RTL과 post-route 넷리스트를 공식 녹화에 돌립니다. post-route는 SDF `MAXIMUM`과 RECREM 분리를 함께 적용합니다 → 실행 묶음 `../04_RTL보완/server` 준비 완료, 서버 실행 대기.
   - 09-15 촬영 방식(회전축, 렌즈 화각)을 주최측에 확인합니다.
   - 넓은 화각의 큰 좌우 회전 대응(원통·투영 모델)은 합성 결과와 함께 확장 방향으로 정리합니다.

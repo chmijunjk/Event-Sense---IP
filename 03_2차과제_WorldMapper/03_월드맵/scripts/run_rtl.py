@@ -43,6 +43,15 @@ DESIGNS = {
         "harness": ROOT.parent / "04_RTL보완" / "sim" / "world_mapper_fs_harness.cpp",
         "exe": "world_mapper_fs_harness",
     },
+    # Same ports and harness; the mapper reads the orientation live and the
+    # decoder holds a new frame until the mapper stages drain.
+    "frame_sync_area": {
+        "rtl_dir": ROOT.parent / "04_RTL보완" / "rtl_area",
+        "rtl_files": ["delta_packet_decoder.sv", "orientation_frame_sync.sv",
+                      "world_coord_mapper_3mul.sv", "dvs_world_mapper_top.sv"],
+        "harness": ROOT.parent / "04_RTL보완" / "sim" / "world_mapper_fs_harness.cpp",
+        "exe": "world_mapper_fs_harness",
+    },
 }
 
 
@@ -95,7 +104,7 @@ def main() -> None:
     world = args.workdir / f"{tag}.rtl_map.u32"
     applied_path = args.workdir / f"{tag}.applied.csv"
     cfg_path = args.cfg
-    if args.design == "frame_sync" and cfg_path is None:
+    if args.design.startswith("frame_sync") and cfg_path is None:
         # The host needs a table; one 0-degree row is clamped to every frame.
         cfg_path = args.workdir / f"{tag}.cfg0.csv"
         cfg_path.write_text("gframe,cos_q14,sin_q14,world_cx,world_cy,theta_deg\n"
@@ -105,7 +114,7 @@ def main() -> None:
            "--seed", str(args.seed)]
     if cfg_path:
         cmd += ["--cfg", str(cfg_path)]
-    if args.design == "frame_sync":
+    if args.design.startswith("frame_sync"):
         cmd += ["--applied", str(applied_path), "--host-delay", str(args.host_delay),
                 "--drop-every", str(args.drop_every)]
     elif args.keep_map:
@@ -120,7 +129,7 @@ def main() -> None:
 
     events = decode(words)
     table = read_cfg(cfg_path) if cfg_path else None
-    if args.design == "frame_sync":
+    if args.design.startswith("frame_sync"):
         wx, wy, valid = map_events(events, table, orphan_reset=True,
                                    applied=read_applied(applied_path))
     else:

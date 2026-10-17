@@ -179,7 +179,7 @@ const chartText = { catAxisLabelFontFace: "+mn-lt", valAxisLabelFontFace: "+mn-l
     s.addText(h, T({ x: 8.4, y: y + 0.22, w: 4.1, h: 0.42, fontSize: 18, bold: true, objectName: nm("goal-title") }));
     s.addText(b, T({ x: 8.4, y: y + 0.68, w: 4.1, h: 0.7, fontSize: 13.5, color: C.accent5, objectName: nm("goal-body") }));
   });
-  s.addNotes("과제의 핵심은 센서가 방향을 바꿔도 같은 장면의 점이 항상 같은 world 주소에 기록되는 것입니다. 이벤트 좌표를 센서 중심 기준으로 회전하고 world 중심을 더해 23비트 주소를 만듭니다. 목표는 세 가지로 잡았습니다. 첫째, 프레임마다 바뀌는 방향값을 정확히 그 프레임의 이벤트에만 적용합니다. 둘째, 200메가헤르츠에서 공식 데이터를 손실 없이 실시간으로 처리합니다. 셋째, 공식 녹화 전체를 RTL로 돌려 결과를 비트 단위로 확인하고, 합성과 배치배선까지 마칩니다.");
+  s.addNotes("과제의 핵심은 센서가 방향을 바꿔도 같은 장면의 점이 항상 같은 world 주소에 기록되는 것입니다. 이벤트 좌표를 센서 중심 기준으로 회전하고 world 중심을 더해 23비트 주소를 만듭니다. 목표는 세 가지입니다. 방향값을 정확히 그 프레임의 이벤트에만 적용하고, 200메가헤르츠에서 공식 데이터를 손실 없이 처리하며, 공식 녹화 전체를 RTL로 돌려 비트 단위로 확인하는 것입니다.");
 }
 
 // 3 ---------------------------------------------------------------- data
@@ -220,7 +220,7 @@ const chartText = { catAxisLabelFontFace: "+mn-lt", valAxisLabelFontFace: "+mn-l
   const row = 3.75, bh = 1.25;
   const blocks = [
     [0.6, 1.9, "DELTA 패킷", "32 bit, valid/ready"],
-    [2.95, 2.45, "패킷 디코더", "COLUMN·SGROUP·MGROUP\n→ 이벤트 (x, y, 극성)"],
+    [2.95, 2.45, "패킷 디코더", "패킷 → 이벤트 (x, y, 극성)\n새 프레임은 매퍼가 빌 때 수락"],
     [5.85, 2.55, "3곱셈 회전 매퍼", "4단 파이프라인\n범위 검사·drop 카운트"],
     [8.85, 2.0, "메모리 쓰기", "23 bit 주소\n+ 극성·프레임"],
   ];
@@ -260,7 +260,7 @@ const chartText = { catAxisLabelFontFace: "+mn-lt", valAxisLabelFontFace: "+mn-l
     const x = 0.6 + i * 4.1;
     s.addText([{ text: v + "  ", options: { bold: true, color: C.text1 } }, { text: l, options: { color: C.accent5 } }], T({ x, y: 6.35, w: 3.9, h: 0.35, fontSize: 13, objectName: nm("arch-chip") }));
   });
-  s.addNotes("전체 구조입니다. 패킷 디코더가 DELTA 패킷을 개별 이벤트로 풀고, 3곱셈 매퍼가 world 좌표로 바꿔 메모리 쓰기 주소를 냅니다. 저희가 새로 넣은 블록은 위쪽 가운데의 프레임 동기 방향 레지스터입니다. 칩 밖의 방향 공급원이 프레임 번호를 붙여 방향값을 쓰면, 디코더가 그 프레임의 첫 COLUMN을 받는 순간 값이 바뀝니다. 메모리가 멈추면 모든 단이 함께 멈춰 이벤트를 잃지 않습니다.");
+  s.addNotes("전체 구조입니다. 패킷 디코더가 DELTA 패킷을 개별 이벤트로 풀고, 3곱셈 매퍼가 world 좌표로 바꿔 메모리 쓰기 주소를 냅니다. 저희가 새로 넣은 블록은 위쪽 가운데의 프레임 동기 방향 레지스터입니다. 칩 밖의 방향 공급원이 프레임 번호를 붙여 방향값을 쓰면, 디코더가 그 프레임의 첫 COLUMN을 받는 순간 값이 바뀝니다. 이때 이전 프레임 이벤트가 매퍼에 남아 있으면 디코더가 잠깐 기다립니다. 메모리가 멈추면 모든 단이 함께 멈춰 이벤트를 잃지 않습니다.");
 }
 
 // 5 ---------------------------------------------------------------- decoder + throughput
@@ -303,7 +303,7 @@ const chartText = { catAxisLabelFontFace: "+mn-lt", valAxisLabelFontFace: "+mn-l
   }, chartText));
   stat(s, 7.0, 5.75, 2.6, "2.8×", "평균 입력률 대비 처리 여유", C.accent2, { size: 30, vh: 0.55, lh: 0.35 });
   stat(s, 9.9, 5.75, 2.83, "71%", "가장 바쁜 프레임이 쓰는\n프레임 주기 비율", C.accent4, { size: 30, vh: 0.55, lh: 0.55 });
-  s.addNotes("디코더는 COLUMN 패킷으로 열과 프레임 문맥을 갱신하고, 그룹 패킷의 비트 마스크를 한 비트씩 꺼내 이벤트로 만듭니다. 패킷 하나에 한 사이클, 이벤트 하나에 한 사이클이 들기 때문에 처리율은 200메가헤르츠에 이벤트 비율을 곱한 값입니다. 공식 녹화 전체를 RTL로 돌려 측정했더니 초당 1억 5천만 이벤트로, 평균 입력률보다 2.8배 빠릅니다. 초안 보고서의 3.6배는 매퍼만 본 값이었습니다. 가장 바쁜 프레임도 프레임 주기의 71%만 사용합니다.");
+  s.addNotes("디코더는 COLUMN 패킷으로 열과 프레임 문맥을 갱신하고, 그룹 패킷의 마스크를 한 비트씩 꺼내 이벤트로 만듭니다. 패킷과 이벤트가 각각 한 사이클씩 들기 때문에, 공식 녹화 전체를 RTL로 돌려 측정한 처리율은 초당 1억 5천만 이벤트입니다. 평균 입력률보다 2.8배 빠르고, 가장 바쁜 프레임도 프레임 주기의 71%만 씁니다. 초안의 3.6배는 매퍼만 본 값이었습니다.");
 }
 
 // 6 ---------------------------------------------------------------- datapath
@@ -340,7 +340,7 @@ const chartText = { catAxisLabelFontFace: "+mn-lt", valAxisLabelFontFace: "+mn-l
     { text: "비트 단위 파이썬 모델", options: { bold: true } },
     { text: "  같은 정수식으로 만든 모델을 모든 검증의 기준으로 사용 — 공식 녹화 3개, 2억 5,019만 이벤트에서 RTL 출력과 완전히 일치", options: { color: C.accent5 } },
   ], T({ x: 0.85, y: 5.8, w: 11.7, h: 0.65, fontSize: 14, valign: "middle", objectName: "model-note" }));
-  s.addNotes("좌표 변환은 곱셈기 세 개로 회전을 계산합니다. p, q, r 세 곱을 만든 뒤 x는 p 빼기 r, y는 p 더하기 q로 얻으므로, 일반적인 네 곱셈보다 곱셈기가 25% 적습니다. 계수는 Q1.14 고정소수점이고, 반 LSB를 더한 뒤 시프트해 대칭으로 반올림합니다. 네 단 파이프라인으로 매 사이클 이벤트 하나를 받고, world 밖으로 나간 이벤트는 쓰지 않고 drop 카운터만 올립니다. 같은 정수식으로 비트 단위 파이썬 모델을 만들어 모든 검증의 기준으로 썼습니다.");
+  s.addNotes("좌표 변환은 곱셈기 세 개로 회전을 계산해, 일반적인 네 곱셈보다 곱셈기가 25% 적습니다. 계수는 Q1.14 고정소수점이고 반 LSB를 더해 대칭으로 반올림합니다. 네 단 파이프라인으로 매 사이클 이벤트 하나를 받고, world 밖 이벤트는 쓰지 않고 셉니다. 같은 정수식의 비트 단위 파이썬 모델을 모든 검증의 기준으로 썼습니다.");
 }
 
 // 7 ---------------------------------------------------------------- orientation estimation
@@ -521,8 +521,8 @@ const chartText = { catAxisLabelFontFace: "+mn-lt", valAxisLabelFontFace: "+mn-l
   const tiles = [
     ["2억 5,019만", "이벤트, RTL 출력 = 모델\n(공식 녹화 3개 전체)", C.text1],
     ["6,172", "프레임 시작\nmiss 0 · late 1(데이터 끊김)", C.accent2],
-    ["5 / 5", "규칙을 일부러 틀린\n결함 주입 모두 검출", C.accent3],
-    ["PASS", "지시형 TB 13프레임\n(Icarus · Verilator)", C.accent3],
+    ["9 / 9", "결함 주입 모두 검출\n(적용 규칙 5 + 대기 조건 4)", C.accent3],
+    ["PASS", "지시형 TB 17프레임\n(Icarus · Verilator)", C.accent3],
   ];
   tiles.forEach(([v, l, col], i) => {
     const x = 0.6 + i * 3.08;
@@ -547,12 +547,53 @@ const chartText = { catAxisLabelFontFace: "+mn-lt", valAxisLabelFontFace: "+mn-l
     { text: " ", options: { breakLine: true, fontSize: 6 } },
     { text: "초안은 이런 끊김을 알 수 없음", options: { bold: true, color: C.accent1, fontSize: 13 } },
   ], T({ x: 8.8, y: 4.0, w: 3.75, h: 2.45, fontSize: 14, objectName: "gap-text" }));
-  s.addNotes("검증 결과입니다. 공식 녹화 세 개, 2억 5천만 이벤트 전체에서 RTL 출력이 모델과 비트 단위로 일치했고, 6,172개 프레임 시작에서 방향값이 빠진 적은 한 번도 없었습니다. 블록의 규칙을 하나씩 틀리게 바꾼 결함 다섯 개도 모두 잡아냈습니다. late 한 건은 데이터에서 frame 593이 통째로 빠진 곳으로, 블록이 데이터 끊김을 검출한 것입니다. 호스트가 늦거나 값을 빠뜨리는 스트레스 조건에서도 정책 오류는 없었고, 다음 값이 오면 바로 정시로 돌아왔습니다.");
+  s.addNotes("검증 결과입니다. 공식 녹화 세 개, 2억 5천만 이벤트 전체에서 RTL 출력이 모델과 비트 단위로 일치했고, 6,172번의 프레임 시작에서 miss는 없었습니다. 규칙을 일부러 틀리게 바꾼 결함 아홉 개도 모두 잡았습니다. late 한 건은 데이터에서 frame 593이 통째로 빠진 곳으로, 블록이 끊김을 검출한 것입니다. 호스트가 늦거나 값을 빠뜨려도 정책 오류는 없었고, 다음 값이 오면 바로 정시로 돌아왔습니다.");
 }
 
-// 14 --------------------------------------------------------------- PPA
+// 14 --------------------------------------------------------------- area reduction
 {
-  const s = content("보완 설계", "13 · 면적·타이밍·전력", "보완 비용: 플립플롭 +154, 면적 +12.6%(추정)");
+  const s = content("보완 설계", "13 · 면적 되찾기", "매퍼가 빌 때만 프레임을 넘겨 101 bit 절약");
+  // pipeline: which stages still read the orientation
+  outlineBox(s, 0.6, 2.35, 2.0, 1.3, C.accent5, { name: "dec-box" });
+  s.addText("디코더", T({ x: 0.6, y: 2.45, w: 2.0, h: 0.38, fontSize: 15, bold: true, align: "center", objectName: "dec-title" }));
+  s.addText("새 프레임 COLUMN은\nbusy = 0일 때 수락", T({ x: 0.65, y: 2.88, w: 1.9, h: 0.7, fontSize: 11, color: C.accent1, align: "center", objectName: "dec-body" }));
+  const st = [["S1", "u, v"], ["S2", "p, q, r"], ["S3", "x′, y′"], ["S4", "주소"]];
+  st.forEach(([k, d], i) => {
+    const x = 3.05 + i * 1.5;
+    const col = i < 3 ? C.accent1 : C.accent5;
+    s.addShape(S.roundRect, { x, y: 2.35, w: 1.25, h: 1.3, rectRadius: 0.06, fill: { color: i < 3 ? C.accent1 : C.background1, transparency: i < 3 ? 90 : 0 }, line: { color: col, width: 1.25 }, objectName: nm("pipe-stage") });
+    s.addText(k, T({ x, y: 2.47, w: 1.25, h: 0.38, fontSize: 15, bold: true, color: col, align: "center", objectName: nm("pipe-k") }));
+    s.addText(d, T({ x, y: 2.9, w: 1.25, h: 0.35, fontSize: 11.5, color: C.accent5, align: "center", objectName: nm("pipe-d") }));
+    if (i < 3) arrow(s, x + 1.25, 3.0, x + 1.5, 3.0);
+  });
+  arrow(s, 2.6, 3.0, 3.05, 3.0);
+  s.addText("cos·sin 읽음", T({ x: 3.05, y: 3.75, w: 1.6, h: 0.3, fontSize: 11, color: C.accent1, objectName: "read-cs" }));
+  s.addText("X0·Y0 읽음", T({ x: 6.05, y: 3.75, w: 1.6, h: 0.3, fontSize: 11, color: C.accent1, objectName: "read-c" }));
+  s.addShape(S.line, { x: 3.05, y: 2.15, w: 4.25, h: 0, line: { color: C.accent1, width: 1.25 }, objectName: "busy-bracket" });
+  s.addText("busy = 방향값을 아직 읽을 이벤트가 S1~S3에 있음", T({ x: 3.05, y: 1.78, w: 5.5, h: 0.32, fontSize: 12, bold: true, color: C.accent1, objectName: "busy-label" }));
+
+  panel(s, 0.6, 4.3, 4.0, 1.8, C.background2, "before-panel");
+  s.addText([
+    { text: "프레임 동기판", options: { bold: true, breakLine: true } },
+    { text: "이벤트마다 cos·sin·X0·Y0를 단마다 복사해 운반", options: { color: C.accent5, fontSize: 12.5, breakLine: true } },
+    { text: "cos·sin 32 bit(S1) + X0·Y0 23 bit × 3단 = 101 bit", options: { color: C.accent5, fontSize: 12.5 } },
+  ], T({ x: 0.85, y: 4.45, w: 3.6, h: 1.8, fontSize: 14, objectName: "before-text" }));
+  panel(s, 4.85, 4.3, 3.9, 1.8, C.background2, "after-panel");
+  s.addText([
+    { text: "면적 축소판", options: { bold: true, color: C.accent3, breakLine: true } },
+    { text: "매퍼는 적용 레지스터를 바로 읽음. 교체는 S1~S3가 빈 뒤에만 일어나므로 이벤트마다 값이 하나로 정해짐", options: { color: C.accent5, fontSize: 12.5 } },
+  ], T({ x: 5.1, y: 4.45, w: 3.5, h: 1.8, fontSize: 14, objectName: "after-text" }));
+
+  stat(s, 9.2, 1.8, 3.53, "−101 bit", "플립플롭 (매퍼의 설정값 복사 제거)", C.accent2, { size: 30, vh: 0.6, lh: 0.35 });
+  stat(s, 9.2, 3.0, 3.53, "+9 cycle", "녹화 하나(약 1.16억 cycle)에서 늘어난 대기", C.text1, { size: 30, vh: 0.6, lh: 0.35 });
+  stat(s, 9.2, 4.2, 3.53, "9 / 9", "결함 주입 검출 (대기 조건 v1·v2·v3 하나씩 빼기 포함)", C.accent3, { size: 30, vh: 0.6, lh: 0.55 });
+  s.addText("공식 녹화 3개 출력 비트 일치, 처리율 150.39 / 151.99 / 152.39 MEv/s 그대로", T({ x: 9.2, y: 5.6, w: 3.53, h: 0.75, fontSize: 12, color: C.accent5, objectName: "area-verify-note" }));
+  s.addNotes("보완 블록의 면적도 줄였습니다. 초안 매퍼는 방향값이 도중에 바뀔 수 있어서, 이벤트마다 방향값을 복사해 단마다 들고 갔습니다. 하지만 방향값을 읽는 곳은 1단의 곱셈 입력과 3단의 중심 덧셈뿐입니다. 그래서 1~3단에 이전 프레임 이벤트가 있으면 새 프레임의 첫 COLUMN을 잠깐 기다리게 했고, 복사 레지스터 101비트를 없앴습니다. 실제 대기는 녹화 하나에서 9사이클뿐이었습니다.");
+}
+
+// 15 --------------------------------------------------------------- PPA
+{
+  const s = content("보완 설계", "14 · 면적·타이밍·전력", "보완 비용: 플립플롭 +53, 면적 +5.8%(추정)");
   s.addText("초안 (대회 서버 Genus·Innovus, slow 0.9 V 125 °C, 200 MHz)", T({ x: 0.6, y: 1.8, w: 5.9, h: 0.32, fontSize: 13, bold: true, objectName: "draft-ppa-title" }));
   const hdr = (t) => ({ text: t, options: { bold: true, color: C.background1, fill: { color: C.text2 }, fontSize: 12.5, valign: "middle" } });
   const cell = (t, o = {}) => ({ text: t, options: Object.assign({ fontSize: 12.5, color: C.text1, valign: "middle" }, o) });
@@ -565,34 +606,34 @@ const chartText = { catAxisLabelFontFace: "+mn-lt", valAxisLabelFontFace: "+mn-l
     [cell("DRC · 연결 검사"), cell("0 · 0")],
   ], { x: 0.6, y: 2.2, w: 5.9, colW: [2.35, 3.55], rowH: 0.42, border: { type: "solid", pt: 0.75, color: HEX.accent6 }, fill: { color: C.background1 }, margin: [0.04, 0.08, 0.04, 0.08], fontFace: "Malgun Gothic", objectName: "draft-ppa-table" });
   s.addText("hold는 slow 코너만 확인됨 → 보완 흐름에서 fast 코너 추가", T({ x: 0.6, y: 4.85, w: 5.9, h: 0.3, fontSize: 11.5, color: C.accent4, objectName: "hold-note" }));
+  s.addText("보완판의 실제 면적·타이밍·전력은 대회 서버 Genus·Innovus로 확정", T({ x: 0.6, y: 5.2, w: 5.9, h: 0.3, fontSize: 11.5, color: C.accent5, objectName: "server-note" }));
 
   s.addChart(pres.ChartType.bar, [
-    { name: "추가 플립플롭", labels: ["대기 레지스터", "적용 레지스터", "태그·카운터", "기타"], values: [64, 55, 24, 11] },
+    { name: "NAND2 환산", labels: ["초안", "프레임 동기판", "면적 축소판"], values: [11220, 12782, 11870] },
   ], Object.assign({
-    x: 6.9, y: 1.75, w: 5.83, h: 2.75, barDir: "bar", barGapWidthPct: 55,
+    x: 6.9, y: 1.75, w: 5.83, h: 3.0, barDir: "col", barGapWidthPct: 70,
     chartColors: [HEX.accent2],
-    showValue: true, dataLabelPosition: "outEnd", dataLabelFontSize: 11, dataLabelColor: HEX.dk1,
-    showTitle: true, title: "보완으로 늘어난 플립플롭 154개의 구성", titleFontSize: 12.5, titleColor: HEX.dk1,
-    catAxisLabelColor: HEX.dk1, catAxisLabelFontSize: 11.5, catAxisOrientation: "maxMin", valAxisHidden: true,
-    valAxisMinVal: 0, valAxisMaxVal: 80,
+    showValue: true, dataLabelPosition: "outEnd", dataLabelFontSize: 11, dataLabelColor: HEX.dk1, dataLabelFormatCode: "#,##0",
+    showTitle: true, title: "NAND2 환산 면적 (Yosys 일반 게이트 추정)", titleFontSize: 12.5, titleColor: HEX.dk1,
+    catAxisLabelColor: HEX.dk1, catAxisLabelFontSize: 11.5, valAxisHidden: true,
+    valAxisMinVal: 0, valAxisMaxVal: 14000,
     valGridLine: { style: "none" }, catGridLine: { style: "none" }, showLegend: false,
-    objectName: "flop-chart",
+    objectName: "area-chart",
   }, chartText));
-  stat(s, 6.9, 4.6, 1.9, "516 → 670", "플립플롭 (Yosys 기준)", C.text1, { size: 24, vh: 0.55, lh: 0.35 });
-  stat(s, 8.95, 4.6, 1.75, "+12.6%", "NAND2 환산 면적", C.accent1, { size: 24, vh: 0.55, lh: 0.35 });
-  stat(s, 10.85, 4.6, 1.88, "101 bit", "매퍼의 설정값 복사\n(초안 면적의 8.2%)", C.accent2, { size: 24, vh: 0.55, lh: 0.55 });
-  s.addText("Yosys 일반 게이트 추정. 대회 라이브러리 면적은 서버 Genus로 확인", T({ x: 0.6, y: 5.25, w: 5.9, h: 0.3, fontSize: 11.5, color: C.accent5, objectName: "yosys-note" }));
-  panel(s, 0.6, 6.15, 12.13, 0.6, C.background2, "area-next");
+  stat(s, 6.9, 4.85, 1.9, "516→569", "플립플롭\n(동기판 670)", C.text1, { size: 24, vh: 0.55, lh: 0.55 });
+  stat(s, 8.95, 4.85, 1.75, "+5.8%", "NAND2 환산\n(동기판 +13.9%)", C.accent1, { size: 24, vh: 0.55, lh: 0.55 });
+  stat(s, 10.85, 4.85, 1.88, "64 + 55", "대기·적용 레지스터\n(방향값 보관)", C.accent2, { size: 24, vh: 0.55, lh: 0.55 });
+  panel(s, 0.6, 6.15, 12.13, 0.6, C.background2, "area-weights");
   s.addText([
-    { text: "면적 되찾기", options: { bold: true } },
-    { text: "  프레임 경계에서 파이프라인을 비운 뒤 교체하면 설정값 복사 101 bit 제거 → 순증가 +154 → 약 +53 bit", options: { color: C.accent5 } },
-  ], T({ x: 0.8, y: 6.2, w: 11.8, h: 0.5, fontSize: 13.5, valign: "middle", objectName: "area-next-text" }));
-  s.addNotes("면적입니다. 초안은 대회 라이브러리로 셀 면적 9,716제곱마이크로미터였고, 200메가헤르츠에서 setup과 hold를 모두 만족했습니다. 다만 hold는 slow 코너만 확인했습니다. 보완 블록은 대기와 적용 레지스터, 태그와 카운터로 플립플롭 154개를 더하고, 일반 게이트 기준으로 면적이 12.6% 늘어납니다. 대회 서버의 Genus와 Innovus로 실제 값을 확인하고 있습니다. 또 프레임 경계에서 파이프라인을 비운 뒤 값을 바꾸면, 매퍼가 이벤트마다 복사해 끌고 가는 설정값 101비트를 없애 증가분을 크게 줄일 수 있습니다.");
+    { text: "추정 기준", options: { bold: true } },
+    { text: "  Yosys 0.33 generic gate, NanGate45 X1 셀 면적을 NAND2 비로 환산(enable flop = flop + MUX2). 세 설계를 같은 기준으로 비교", options: { color: C.accent5 } },
+  ], T({ x: 0.8, y: 6.2, w: 11.8, h: 0.5, fontSize: 12.5, valign: "middle", objectName: "area-weights-text" }));
+  s.addNotes("면적입니다. 초안은 대회 라이브러리로 셀 면적 9,716제곱마이크로미터였고, 200메가헤르츠에서 setup과 hold를 모두 만족했습니다. 다만 hold는 slow 코너만 확인했습니다. 같은 기준의 일반 게이트 추정으로 비교하면, 프레임 동기판은 면적이 13.9% 늘었지만 면적 축소판은 5.8%만 늡니다. 늘어난 플립플롭은 53개이고, 대부분 방향값을 보관하는 대기와 적용 레지스터입니다. 보완판의 실제 수치는 대회 서버의 Genus와 Innovus로 확정합니다.");
 }
 
 // 15 --------------------------------------------------------------- post-sim
 {
-  const s = content("보완 설계", "14 · Post-sim 신뢰성", "초안 post-sim은 타이밍 체크가 0%였다");
+  const s = content("보완 설계", "15 · Post-sim 신뢰성", "초안 post-sim은 타이밍 체크가 0%였다");
   const col = (x, title, color, items, mark) => {
     panel(s, x, 1.8, 5.9, 4.3, C.background2, "postsim-col");
     s.addText(title, T({ x: x + 0.3, y: 1.98, w: 5.3, h: 0.42, fontSize: 17, bold: true, color, objectName: nm("postsim-title") }));
@@ -623,7 +664,7 @@ const chartText = { catAxisLabelFontFace: "+mn-lt", valAxisLabelFontFace: "+mn-l
 
 // 16 --------------------------------------------------------------- pros / cons
 {
-  const s = content("정리", "15 · 장단점과 고려 사항", "장점, 한계, 그리고 시스템에서 정할 것");
+  const s = content("정리", "16 · 장단점과 고려 사항", "장점, 한계, 그리고 시스템에서 정할 것");
   const cols = [
     ["장점", C.accent3, [
       "방향값 교체가 프레임 경계에서 결정적 — 호스트 타이밍과 무관",
@@ -635,7 +676,7 @@ const chartText = { catAxisLabelFontFace: "+mn-lt", valAxisLabelFontFace: "+mn-l
       "2D 회전 + 이동 모델: 넓은 화각의 큰 yaw·pitch에는 원근 오차",
       "방향값은 칩 밖(IMU·추정기)에서 공급해야 함",
       "디코더 직렬화로 처리율은 이벤트 비율에 의존(약 150 MEv/s)",
-      "면적 +12.6%(추정)",
+      "면적 +5.8%(추정), 새 프레임은 매퍼가 빌 때까지 최대 3 cycle 대기",
     ]],
     ["고려 사항", C.accent4, [
       "버스트: 가장 바쁜 프레임이 주기의 71% → 입력 버퍼 크기 결정",
@@ -663,7 +704,7 @@ const chartText = { catAxisLabelFontFace: "+mn-lt", valAxisLabelFontFace: "+mn-l
 {
   const s = addSlide("CLOSING_DARK", "정리");
   motif(s, true);
-  s.addText("16 · 정리", { placeholder: "kicker" });
+  s.addText("17 · 정리", { placeholder: "kicker" });
   s.addText("정리와 다음 단계", { placeholder: "title" });
   const big = [
     ["3 / 3", "공식 녹화 world map", C.background1],
@@ -677,8 +718,8 @@ const chartText = { catAxisLabelFontFace: "+mn-lt", valAxisLabelFontFace: "+mn-l
   });
   s.addText("다음 단계", T({ x: 0.6, y: 3.9, w: 6.0, h: 0.45, fontSize: 18, bold: true, color: C.background1, objectName: "next-title" }));
   const next = [
-    ["대회 서버", "보완 RTL 합성·배치배선, 타이밍 체크가 걸린 post-sim(slow·fast)"],
-    ["면적 되찾기", "프레임 경계 drain으로 설정값 복사 101 bit 제거"],
+    ["대회 서버", "면적 축소판 합성·배치배선, 타이밍 체크가 걸린 post-sim(slow·fast)"],
+    ["방향 공급 사양", "IMU·추정기와 프레임 태그 프로토콜, 지연 한도 정의"],
     ["확장", "넓은 화각 yaw용 호모그래피, 입력 버스트 FIFO"],
   ];
   next.forEach(([h, d], i) => {
@@ -686,7 +727,7 @@ const chartText = { catAxisLabelFontFace: "+mn-lt", valAxisLabelFontFace: "+mn-l
     s.addShape(S.ellipse, { x: 0.6, y: y + 0.1, w: 0.2, h: 0.2, fill: { color: i === 0 ? C.accent1 : C.accent2 }, line: { color: i === 0 ? C.accent1 : C.accent2, width: 0.5 }, objectName: nm("next-dot") });
     s.addText([{ text: h + "  ", options: { bold: true, color: C.background1 } }, { text: d, options: { color: C.accent6 } }], T({ x: 1.0, y, w: 11.7, h: 0.42, fontSize: 15, valign: "middle", objectName: nm("next-item") }));
   });
-  s.addNotes("정리하겠습니다. 공식 녹화 세 개 모두에서 world map을 만들었고, 2억 5천만 이벤트 전체가 모델과 비트 단위로 일치했습니다. 디코더를 포함한 처리율은 초당 1억 5천만 이벤트로 평균 입력보다 2.8배 빠르고, 프레임 동기 블록으로 방향값이 바뀌는 순간을 하드웨어가 보장합니다. 다음으로 대회 서버에서 보완 RTL의 배치배선과 타이밍 체크가 걸린 post-sim을 마치고, 면적을 되찾는 작업을 진행하겠습니다. 감사합니다.");
+  s.addNotes("정리하겠습니다. 공식 녹화 세 개 모두에서 world map을 만들었고, 2억 5천만 이벤트 전체가 모델과 비트 단위로 일치했습니다. 처리율은 평균 입력보다 2.8배 빠르고, 방향값이 바뀌는 순간은 하드웨어가 보장합니다. 다음으로 대회 서버에서 면적 축소판의 배치배선과 post-sim을 마치겠습니다. 감사합니다.");
 }
 
 // ------------------------------------------------------------------ write

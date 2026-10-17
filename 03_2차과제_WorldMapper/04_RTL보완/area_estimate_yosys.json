@@ -1,18 +1,94 @@
 {
-  "tool": "Yosys 0.33, synth -flatten + abc generic gates (not the contest library)",
-  "draft": {
-    "flops": 516,
-    "logic_cells": 4860,
-    "nand2_eq": 11230.1
+  "tool": "Yosys 0.33 (git sha1 2584903a060); synth -flatten, abc generic gates, NanGate45 X1 areas relative to NAND2_X1 (not the contest library)",
+  "weights": {
+    "$_NOT_": 0.67,
+    "$_NAND_": 1.0,
+    "$_NOR_": 1.0,
+    "$_AND_": 1.33,
+    "$_OR_": 1.33,
+    "$_ANDNOT_": 1.33,
+    "$_ORNOT_": 1.33,
+    "$_XOR_": 2.0,
+    "$_XNOR_": 2.0,
+    "$_MUX_": 2.33,
+    "dff": 5.67,
+    "dff_reset": 6.67,
+    "dff_enable": 8.0,
+    "dff_reset_enable": 9.0
   },
-  "revision": {
-    "flops": 670,
-    "logic_cells": 4992,
-    "nand2_eq": 12649.5
-  },
-  "delta": {
-    "flops": 154,
-    "logic_cells": 132,
-    "nand2_eq_percent": 12.6
+  "variants": {
+    "draft": {
+      "flops": 516,
+      "logic_cells": 4860,
+      "nand2_eq": 11219.5,
+      "cells": {
+        "$_ANDNOT_": 86,
+        "$_AND_": 986,
+        "$_DFFE_PN0N_": 4,
+        "$_DFFE_PN0P_": 195,
+        "$_DFFE_PP_": 301,
+        "$_DFF_PN0_": 16,
+        "$_MUX_": 36,
+        "$_NAND_": 1917,
+        "$_NOR_": 45,
+        "$_NOT_": 12,
+        "$_ORNOT_": 86,
+        "$_OR_": 96,
+        "$_XNOR_": 145,
+        "$_XOR_": 1451
+      }
+    },
+    "frame_sync": {
+      "flops": 670,
+      "logic_cells": 4992,
+      "nand2_eq": 12782.0,
+      "cells": {
+        "$_ANDNOT_": 79,
+        "$_AND_": 1026,
+        "$_DFFE_PN0N_": 4,
+        "$_DFFE_PN0P_": 345,
+        "$_DFFE_PN1P_": 3,
+        "$_DFFE_PP_": 301,
+        "$_DFF_PN0_": 17,
+        "$_MUX_": 35,
+        "$_NAND_": 1958,
+        "$_NOR_": 56,
+        "$_NOT_": 13,
+        "$_ORNOT_": 100,
+        "$_OR_": 96,
+        "$_XNOR_": 165,
+        "$_XOR_": 1464
+      },
+      "vs_draft": {
+        "flops": 154,
+        "nand2_eq_percent": 13.9
+      }
+    },
+    "frame_sync_area": {
+      "flops": 569,
+      "logic_cells": 4915,
+      "nand2_eq": 11870.0,
+      "cells": {
+        "$_ANDNOT_": 78,
+        "$_AND_": 1022,
+        "$_DFFE_PN0N_": 4,
+        "$_DFFE_PN0P_": 345,
+        "$_DFFE_PN1P_": 3,
+        "$_DFFE_PP_": 200,
+        "$_DFF_PN0_": 17,
+        "$_MUX_": 35,
+        "$_NAND_": 1914,
+        "$_NOR_": 52,
+        "$_NOT_": 13,
+        "$_ORNOT_": 103,
+        "$_OR_": 95,
+        "$_XNOR_": 148,
+        "$_XOR_": 1455
+      },
+      "vs_draft": {
+        "flops": 53,
+        "nand2_eq_percent": 5.8
+      }
+    }
   }
 }

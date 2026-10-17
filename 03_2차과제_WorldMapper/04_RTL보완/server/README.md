@@ -1,6 +1,6 @@
 # 대회 서버 실행 묶음
 
-개정판 RTL을 대회 서버(Xcelium·Genus·Innovus, gsclib045)에서 돌리는 스크립트입니다. 이 클라우드 작업 환경에서는 서버에 SSH로 접속할 수 없어서(22번 포트 차단, 접속 정보 없음) 팀원이 직접 실행합니다.
+개정판 RTL을 대회 서버(Xcelium·Genus·Innovus, gsclib045)에서 돌리는 스크립트입니다. 최종안은 면적 축소판(`rtl_area/`)이고, 비교용으로 프레임 동기판(`rtl/`)도 같은 흐름으로 돌릴 수 있습니다. 이 클라우드 작업 환경에서는 서버에 SSH로 접속할 수 없어서(22번 포트 차단, 접속 정보 없음) 팀원이 직접 실행합니다.
 
 ## 1. 서버로 복사 (PC PowerShell)
 
@@ -17,15 +17,17 @@ scp -r "03_2차과제_WorldMapper\04_RTL보완" aiasic26410@210.126.11.74:/home/
 
 ```csh
 cd /home/data/aiasic26410/nexus_aer_2026_phase2/fs_rev
-csh server/run_flow.csh check
-nohup csh server/run_flow.csh >& flow.log &
-tail -f flow.log
+csh server/run_flow.csh check rtl_area
+nohup csh server/run_flow.csh all rtl_area >& flow_area.log &
+tail -f flow_area.log
 ```
+
+비교용 프레임 동기판은 같은 방식으로 `csh server/run_flow.csh all rtl`을 실행합니다(보고서는 `reports/rtl/`).
 
 - `check`는 PDK 파일과 툴 경로를 확인합니다. `FS_CHECK_PASS`가 나와야 합니다.
 - 전체 실행은 접속이 끊겨도 계속 돌도록 `nohup`으로 띄웁니다. `tail -f`는 Ctrl+C로 빠져나와도 실행에 영향이 없습니다.
-- 끝나면 `FS_FLOW_DONE`이 찍히고 `reports/rtl/summary.txt`에 결과가 모입니다.
-- 단계별 실행: `csh server/run_flow.csh rtl|genus|innovus|post|summary`
+- 끝나면 `FS_FLOW_DONE`이 찍히고 `reports/rtl_area/summary.txt`에 결과가 모입니다.
+- 단계별 실행: `csh server/run_flow.csh rtl|genus|innovus|post|summary rtl_area`
 
 | 단계 | 내용 | 통과 표시 |
 |---|---|---|
@@ -34,15 +36,15 @@ tail -f flow.log
 | genus | 합성(초안과 같은 설정, slow 코너, 200 MHz) | `FS_GENUS_PASS` |
 | innovus | 배치·배선. setup은 slow, hold는 fast 코너. SDF는 RECREM 분리 | `FS_INNOVUS_PASS` |
 | post | 배선 후 넷리스트+SDF로 같은 12프레임. MTM MAXIMUM(slow), MINIMUM(fast) 두 번 | `FS_CMP_PASS postsim_slow/fast` |
-| summary | `reports/rtl/summary.txt` 작성 | `FS_FLOW_DONE` |
+| summary | `reports/<rtl 폴더>/summary.txt` 작성 | `FS_FLOW_DONE` |
 
 ## 3. 결과 보내기
 
-1. `cat reports/rtl/summary.txt` 내용을 채팅에 붙여 넣거나 캡처해서 보냅니다. PPT에 필요한 숫자는 이 파일에 다 있습니다.
-2. 전체 보고서가 필요하면 서버에서 `csh server/pack_reports.csh`로 `fs_reports_rtl.tgz`를 만듭니다. PC에서 받은 뒤 저장소의 새 브랜치에 올립니다(GitHub 웹의 Add file → Upload files도 됩니다).
+1. `cat reports/rtl_area/summary.txt` 내용을 채팅에 붙여 넣거나 캡처해서 보냅니다. PPT에 필요한 숫자는 이 파일에 다 있습니다.
+2. 전체 보고서가 필요하면 서버에서 `csh server/pack_reports.csh rtl_area`로 `fs_reports_rtl_area.tgz`를 만듭니다. PC에서 받은 뒤 저장소의 새 브랜치에 올립니다(GitHub 웹의 Add file → Upload files도 됩니다).
 
 ```powershell
-scp aiasic26410@210.126.11.74:/home/data/aiasic26410/nexus_aer_2026_phase2/fs_rev/fs_reports_rtl.tgz .
+scp aiasic26410@210.126.11.74:/home/data/aiasic26410/nexus_aer_2026_phase2/fs_rev/fs_reports_rtl_area.tgz .
 ```
 
 ## 초안 서버 흐름에서 바꾼 점

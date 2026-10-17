@@ -21,8 +21,15 @@
 //            L tagged 18 before frame 18 starts)
 //   254: G, 255: H, 0: I (on time across the 8-bit wrap)
 //   1  : J  late #2 (tag 0 written during frame 0, compared modulo 256)
-// mem_ready is held low across the 12/13 boundary to check that a stalled
-// pipeline does not mix orientations.
+//   2  : K  (90 deg, on time) while four events of frame 1 are stuck in the
+//            mapper behind a stalled memory (stages 1-4 full)
+//   3  : L  same, with frame 2's last event alone in stage 3
+//   4  : M  same, with frame 3's last event alone in stage 2
+//   5  : N  same, with frame 4's last event alone in stage 1
+// mem_ready is held low across the 12/13 and 1/2..4/5 boundaries to check
+// that a stalled pipeline does not mix orientations.  From 1/2 on the
+// orientation changes at each boundary, so a mapper that read the new values
+// for an old event in any stage would fail.
 module tb_frame_sync;
     reg clk = 1'b0;
     reg rst_n = 1'b0;
@@ -181,6 +188,15 @@ module tb_frame_sync;
 
     localparam integer ONE = 16384;
 
+    task automatic stall_memory(input integer cycles);
+        begin
+            @(negedge clk);
+            mem_ready = 1'b0;
+            repeat (cycles) @(negedge clk);
+            mem_ready = 1'b1;
+        end
+    endtask
+
     initial begin
         repeat (4) @(posedge clk);
         @(negedge clk);
@@ -244,6 +260,10 @@ module tb_frame_sync;
         check_status(13, 2, 1, "frame 15");
 
         // F (90 deg) for frame 17 lands on the edge that applies E to frame 16.
+        // Let the mapper drain first: a design that holds a new frame's
+        // COLUMN while older events are in flight would otherwise accept it
+        // after the write.
+        repeat (4) @(posedge clk);
         fork
             host_write(17, 0, ONE, 1700, 1000);
             begin
@@ -280,13 +300,86 @@ module tb_frame_sync;
         frame_packet(1, 494);
         check_status(0, 2, 2, "frame 1");
 
+        // K (90 deg) for frame 2 while frame 1's last events wait in the mapper:
+        // an SGROUP with four ON events, memory stalled, then frame 2.
+        host_write(2, 0, ONE, 3200, 1000);
+        fork
+            begin
+                @(negedge clk);
+                mem_ready = 1'b0;
+                repeat (16) @(negedge clk);
+                mem_ready = 1'b1;
+            end
+            begin
+                expect_event(494, 360, 1, ONE, 0, 3100, 1000);
+                expect_event(494, 361, 1, ONE, 0, 3100, 1000);
+                expect_event(494, 362, 1, ONE, 0, 3100, 1000);
+                expect_event(494, 363, 1, ONE, 0, 3100, 1000);
+                send(32'h8000_0000 | (32'd45 << 18) | 32'h0F);
+                expect_event(495, 360, 2, 0, ONE, 3200, 1000);
+                frame_packet(2, 495);
+            end
+        join
+        check_status(2, 2, 2, "frame 2");
+
+        // L for frame 3; frame 2 ends with two events of one group, so the
+        // stall leaves its last event alone in stage 3.
+        repeat (8) @(posedge clk);
+        host_write(3, ONE, 0, 3300, 1000);
+        fork
+            stall_memory(16);
+            begin
+                expect_event(495, 360, 2, 0, ONE, 3200, 1000);
+                expect_event(495, 361, 2, 0, ONE, 3200, 1000);
+                send(32'h8000_0000 | (32'd45 << 18) | 32'h03);
+                expect_event(496, 360, 3, ONE, 0, 3300, 1000);
+                frame_packet(3, 496);
+            end
+        join
+        check_status(3, 2, 2, "frame 3");
+
+        // M (90 deg) for frame 4; two one-event groups leave a bubble, so the
+        // last event of frame 3 waits alone in stage 2.
+        repeat (8) @(posedge clk);
+        host_write(4, 0, ONE, 3400, 1000);
+        fork
+            stall_memory(16);
+            begin
+                expect_event(496, 360, 3, ONE, 0, 3300, 1000);
+                send(32'h8000_0000 | (32'd45 << 18) | 32'h01);
+                expect_event(496, 360, 3, ONE, 0, 3300, 1000);
+                send(32'h8000_0000 | (32'd45 << 18) | 32'h01);
+                expect_event(497, 360, 4, 0, ONE, 3400, 1000);
+                frame_packet(4, 497);
+            end
+        join
+        check_status(4, 2, 2, "frame 4");
+
+        // N for frame 5; a same-frame COLUMN between two one-event groups
+        // leaves two bubbles, so the last event of frame 4 waits in stage 1.
+        repeat (8) @(posedge clk);
+        host_write(5, ONE, 0, 3500, 1000);
+        fork
+            stall_memory(16);
+            begin
+                expect_event(497, 360, 4, 0, ONE, 3400, 1000);
+                send(32'h8000_0000 | (32'd45 << 18) | 32'h01);
+                send((32'd1 << 26) | (32'd4 << 11) | 32'd498);
+                expect_event(498, 360, 4, 0, ONE, 3400, 1000);
+                send(32'h8000_0000 | (32'd45 << 18) | 32'h01);
+                expect_event(499, 360, 5, ONE, 0, 3500, 1000);
+                frame_packet(5, 499);
+            end
+        join
+        check_status(5, 2, 2, "frame 5");
+
         repeat (20) @(posedge clk);
         if (n_checked != n_expected) begin
             $display("COUNT MISMATCH: checked %0d expected %0d", n_checked, n_expected);
             errors = errors + 1;
         end
-        if (frame_pulses != 13) begin
-            $display("FRAME_START pulses %0d, expected 13", frame_pulses);
+        if (frame_pulses != 17) begin
+            $display("FRAME_START pulses %0d, expected 17", frame_pulses);
             errors = errors + 1;
         end
         if (errors == 0)
