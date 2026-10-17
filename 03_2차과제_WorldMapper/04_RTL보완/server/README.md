@@ -27,7 +27,7 @@ tail -f flow_area.log
 - `check`는 PDK 파일과 툴 경로를 확인합니다. `FS_CHECK_PASS`가 나와야 합니다.
 - 전체 실행은 접속이 끊겨도 계속 돌도록 `nohup`으로 띄웁니다. `tail -f`는 Ctrl+C로 빠져나와도 실행에 영향이 없습니다.
 - 끝나면 `FS_FLOW_DONE`이 찍히고 `reports/rtl_area/summary.txt`에 결과가 모입니다.
-- 단계별 실행: `csh server/run_flow.csh rtl|genus|innovus|post|summary rtl_area`
+- 단계별 실행: `csh server/run_flow.csh rtl|genus|innovus|post|summary rtl_area`. Genus까지 끝난 뒤 Innovus부터 다시 돌릴 때는 `pnr`(Innovus → post → summary)을 씁니다.
 
 | 단계 | 내용 | 통과 표시 |
 |---|---|---|
@@ -61,7 +61,9 @@ scp aiasic26410@210.126.11.74:/home/data/aiasic26410/nexus_aer_2026_phase2/fs_re
 ## 파일
 
 - `run_flow.csh`: 전체 흐름. 두 번째 인자로 다른 RTL 폴더를 지정할 수 있습니다. `FS_CLOCK_GATING=1`이면 Genus가 클록 게이팅을 넣고 보고서 폴더에 `_cg`가 붙습니다.
-- `genus_fs.tcl`, `innovus_fs_mmmc.tcl`, `innovus_fs_pnr.tcl`, `constraints.sdc`(초안과 같음)
+- `genus_fs.tcl`, `innovus_fs_pnr.tcl`, `constraints.sdc`(초안과 같음)
+- MMMC 파일은 `run_flow.csh`가 `reports/<rtl 폴더>/innovus/mmmc.tcl`로 씁니다. fast 라이브러리가 있으면 hold 뷰에 넣고, 어떤 라이브러리를 썼는지 `fs_mmmc.txt`에 남깁니다.
+- `innovus_fs_pnr.tcl`은 초안 스크립트처럼 주석과 여러 줄 블록 없이 한 줄 명령만 씁니다. 블록이 있던 첫 판은 대회 서버의 Innovus 23.14가 `missing close-brace`로 거부했습니다.
 - `compare_slice.csh`, `summary.csh`, `pack_reports.csh`
 - `vectors/roll12*`: `2026-09-22-16-42-44-DELTA`의 global frame 769–780. `../../03_월드맵/scripts/make_slice.py`로 만들었습니다. 기대 출력은 정시 호스트 기준 모델 출력이고, stall이 있어도 같습니다.
 

@@ -142,6 +142,36 @@ endif
 if ("$step" == innovus || "$step" == pnr || "$step" == all) then
     mkdir -p "$R/innovus"
     rm -f "$R/innovus"/innovus.log* "$R/innovus"/innovus.cmd*
+    # The MMMC file is written here as plain commands, and the Innovus script
+    # is flat (no comments, no multi-line blocks) like the draft's: Innovus
+    # rejected an earlier script with blocks as "missing close-brace".
+    # Setup at the slow corner; hold also at the fast corner when gsclib045
+    # has one.
+    set fast = ""
+    foreach f ( $FS_PDK/timing/fast_vdd1v0_basicCells.lib $FS_PDK/timing/fast_vdd1v2_basicCells.lib )
+        if ("$fast" == "") then
+            if (-f "$f") set fast = "$f"
+        endif
+    end
+    set mmmc = "$R/innovus/mmmc.tcl"
+    echo "create_library_set -name slow_lib -timing [list $FS_PDK/timing/slow_vdd1v0_basicCells.lib]" > "$mmmc"
+    echo "create_rc_corner -name rc_typ -qx_tech_file $FS_PDK/qrc/qx/gpdk045.tch" >> "$mmmc"
+    echo "create_delay_corner -name slow_corner -library_set slow_lib -rc_corner rc_typ" >> "$mmmc"
+    echo "create_constraint_mode -name func_mode -sdc_files [list $R/genus/dvs_world_mapper_top_mapped.sdc]" >> "$mmmc"
+    echo "create_analysis_view -name slow_view -constraint_mode func_mode -delay_corner slow_corner" >> "$mmmc"
+    if ("$fast" != "") then
+        echo "create_library_set -name fast_lib -timing [list $fast]" >> "$mmmc"
+        echo "create_delay_corner -name fast_corner -library_set fast_lib -rc_corner rc_typ" >> "$mmmc"
+        echo "create_analysis_view -name fast_view -constraint_mode func_mode -delay_corner fast_corner" >> "$mmmc"
+        echo "set_analysis_view -setup [list slow_view] -hold [list fast_view slow_view]" >> "$mmmc"
+        setenv FS_MIN_VIEW fast_view
+    else
+        echo "set_analysis_view -setup [list slow_view] -hold [list slow_view]" >> "$mmmc"
+        setenv FS_MIN_VIEW slow_view
+    endif
+    setenv FS_MMMC "$mmmc"
+    echo "FS_MMMC fast_lib=$fast min_view=$FS_MIN_VIEW" > "$R/innovus/fs_mmmc.txt"
+    cat "$R/innovus/fs_mmmc.txt"
     innovus -no_gui -batch -files server/innovus_fs_pnr.tcl -log "$R/innovus/innovus"
     grep -q FS_INNOVUS_PASS "$R/innovus/innovus.log"
     if ($status != 0) then

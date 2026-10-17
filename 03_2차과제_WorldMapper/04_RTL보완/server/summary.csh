@@ -38,7 +38,8 @@ endif
 echo "== Innovus" >> "$S"
 set L = "$R/innovus/innovus.log"
 if (-f "$L") then
-    grep -h -E 'FS_MMMC|FS_SDF_MODE|FS_WARN|FS_ERROR|FS_INNOVUS' "$L" >> "$S"
+    if (-f "$R/innovus/fs_mmmc.txt") cat "$R/innovus/fs_mmmc.txt" >> "$S"
+    grep -h -E 'FS_PNR_SCRIPT|FS_SDF_MODE|FS_WARN|FS_ERROR|FS_INNOVUS' "$L" >> "$S"
     echo "-- last setup table" >> "$S"
     grep -h -A4 'Setup mode' "$L" | tail -5 >> "$S"
     echo "-- last hold table" >> "$S"
