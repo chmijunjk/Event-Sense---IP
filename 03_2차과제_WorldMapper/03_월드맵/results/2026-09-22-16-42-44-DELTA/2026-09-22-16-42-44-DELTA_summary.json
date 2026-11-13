@@ -1,0 +1,44 @@
+{
+  "stream": "2026-09-22-16-42-44-DELTA.zip",
+  "events": 88075183,
+  "mapped": 88075183,
+  "dropped_out_of_world": 0,
+  "frames": 2056,
+  "frame_rate_hz": 1292.55,
+  "theta_deg_range": [
+    -0.028,
+    375.697
+  ],
+  "world_cx_range": [
+    2021,
+    2069
+  ],
+  "world_cy_range": [
+    1005,
+    1041
+  ],
+  "world_bbox_rows_cols": [
+    378,
+    1672,
+    1396,
+    2701
+  ],
+  "cfg_csv": "2026-09-22-16-42-44-DELTA_cfg.csv",
+  "stream_stats": {
+    "words": 27819484,
+    "columns": 1934455,
+    "group_words": 25878861,
+    "timestamps": 4108,
+    "frame_ends": 2053,
+    "unknown_words": 7,
+    "events": 88075183,
+    "group_words_before_first_column": 0,
+    "events_before_first_column": 0,
+    "first_gframe": 78,
+    "last_gframe": 2133
+  },
+  "window_to_map_corr_median": {
+    "orientation_compensated": 0.6092,
+    "no_compensation": 0.1314
+  }
+}

@@ -1,0 +1,7 @@
+# final RTL (rtl_area) on the official recording 2026-09-22-16-42-44-DELTA, on-time host, 10% mem_ready stall (seed 3)
+# 2026-10-17, Verilator 5.020 harness, compared with the Python model (03_월드맵/scripts)
+# python3 run_rtl.py 2026-09-22-16-42-44-DELTA.zip --design frame_sync_area --cfg ../results/2026-09-22-16-42-44-DELTA/2026-09-22-16-42-44-DELTA_cfg.csv --stall 0.1 --seed 3
+RTL_WORLDMAP words=27819484 packets=27819484 decoded=88075183 mapped=88075183 dropped=0 format_errors=7 outputs=88075183
+RTL_CYCLES cycles_to_last_output=123621277 events_per_cycle=0.7125 mevents_per_s_at_200MHz=142.49
+FRAME_SYNC frame_starts=2055 miss=0 late=1 ref_miss=0 ref_late=1 policy_errors=0 host_delay=0 drop_every=0
+MODEL_COMPARE design=frame_sync_area rtl_outputs=88075183 model_outputs=88075183 bit_exact=True sim_seconds=31.1

@@ -1,0 +1,113 @@
+# Contest server, final run of rtl_area (2026-10-17 23:38 KST, snu.polaris.04)
+# reports/rtl_area/summary.txt as printed on the server.  Genus is the run of
+# 22:38 (unchanged RTL); Innovus ran innovus_fs_pnr.tcl v4 (hold target slack
+# 10 ps, ecoRoute -fix_drc) and post-sim used the bench with the clock starting
+# at 20 ns.  Compared with run 1: hold WNS -0.000 ns (1 path) -> +0.009 ns,
+# DRC 1 -> 0, slow-corner post-sim violations 1 -> 0.
+
+NEXUS phase-2 revised RTL: server flow summary
+tag=rtl_area date=2026-10-17_23:38 host=snu.polaris.04
+== RTL files (md5)
+7de09202822f76c55161eb4541326553  delta_packet_decoder.sv
+13530120359b59ebf9dfe7afe37db4ee  dvs_world_mapper_top.sv
+9ff2b0a0ca764c7b46dbe98b9c575093  orientation_frame_sync.sv
+045a84abf2b43943542bc312b0869d2f  world_coord_mapper_3mul.sv
+== RTL simulation
+FRAME_SYNC_TEST_PASS events=31 frame_starts=17 miss=2 late=2
+FS_CMP label=rtl_stream log=/home/data/aiasic26410/nexus_aer_2026_phase2/fs_rev2/reports/rtl_area/rtl_sim/stream.log
+STREAM_TB packets=250996 decoded=979607 mapped=979607 dropped=0 format_errors=0 outputs=979607
+STREAM_TB_FRAME_SYNC frame_starts=12 miss=0 late=0
+STREAM_TB_CYCLES cycles_to_last_output=1319791
+STREAM_TB_X_OUTPUTS 0
+STREAM_TB_DONE
+FS_CMP outputs bit_exact=1 lines=979607
+FS_CMP applied frames=12 not_own=0
+FS_CMP_PASS rtl_stream
+== Genus (slow_vdd1v0, 200 MHz)
+core_clk 5000.0
+core_clk       500.0   0.0          0
+Leaf Instance Count             3976
+Sequential Instance Count        558
+Combinational Instance Count    3418
+Cell Area                          10352.682
+    Category         Leakage     Internal    Switching        Total    Row%
+    Subtotal     2.22425e-07  5.78715e-04  1.88520e-04  7.67458e-04 100.00%
+block             cells    flops     area_um2
+u_decoder           140      140      868.680
+u_orientation       144      144      895.698
+u_mapper            391      265     1776.348
+other              3301        9     6811.956
+ Total Clock Gating Instances        0  100.00                         -
+ RC Gated Flip-flops                 0    0.00                      0.00
+ Non-RC Gated Flip-flops             0    0.00                      0.00
+ Total Gated Flip-flops              0    0.00                         -
+ Total Ungated Flip-flops          558  100.00                         -
+ Total Flip-flops                  558  100.00                         -
+Width     Number     Bits     RC Gated     Ungated
+    puts "FS_GENUS clock gating enabled"
+@file(genus_fs.tcl) 29: puts "FS_GENUS rtl_files=$rtl_files"
+FS_GENUS rtl_files=/home/data/aiasic26410/nexus_aer_2026_phase2/fs_rev2/rtl_area/delta_packet_decoder.sv /home/data/aiasic26410/nexus_aer_2026_phase2/fs_rev2/rtl_area/dvs_world_mapper_top.sv /home/data/aiasic26410/nexus_aer_2026_phase2/fs_rev2/rtl_area/orientation_frame_sync.sv /home/data/aiasic26410/nexus_aer_2026_phase2/fs_rev2/rtl_area/world_coord_mapper_3mul.sv
+    puts "FS_WARN report_design_rules: $msg"
+    puts "FS_WARN report_clock_gating: $msg"
+    puts "FS_WARN block area report: $msg"
+@file(genus_fs.tcl) 90: puts "FS_GENUS_PASS library=$library_file"
+FS_GENUS_PASS library=/home/data/aiasic26410/nexus_aer_2026_phase2/pdk/gsclib045_all_v4.7/gsclib045/timing/slow_vdd1v0_basicCells.lib
+== Innovus
+FS_MMMC fast_lib=/home/data/aiasic26410/nexus_aer_2026_phase2/pdk/gsclib045_all_v4.7/gsclib045/timing/fast_vdd1v0_basicCells.lib min_view=fast_view
+FS_PNR_SCRIPT v4
+FS_SDF_MODE recrem_split min_view=fast_view max_view=slow_view
+FS_INNOVUS_PASS
+-- last setup table
+|     Setup mode     |   all   | reg2reg | default |
++--------------------+---------+---------+---------+
+|           WNS (ns):|  0.028  |  0.028  |  0.637  |
+|           TNS (ns):|  0.000  |  0.000  |  0.000  |
+|    Violating Paths:|    0    |    0    |    0    |
+-- last hold table
+|     Hold mode      |   all   | reg2reg | default |
++--------------------+---------+---------+---------+
+|           WNS (ns):|  0.009  |  0.009  |  0.393  |
+|           TNS (ns):|  0.000  |  0.000  |  0.000  |
+|    Violating Paths:|    0    |    0    |    0    |
+-- last DRV table
+|   max_cap      |      0 (0)       |   0.000    |      0 (0)       |
+|   max_tran     |      0 (0)       |   0.000    |      0 (0)       |
+|   max_fanout   |      0 (0)       |     0      |     25 (25)      |
+|   max_length   |      0 (0)       |     0      |      0 (0)       |
+Density: 69.303%
+    Hinst Name       Module Name          Inst Count           Total Area
+dvs_world_mapper_top                            4482            11572.254
+Total Internal Power:        0.63699268            64.9095%
+Total Switching Power:       0.34409581            35.0633%
+Total Leakage Power:         0.00026667             0.0272%
+Total Power:                 0.98135516
+No DRC violations were found
+    Found no problems or warnings.
+== Post-route simulation, slow corner
+FS_CMP label=postsim_slow log=/home/data/aiasic26410/nexus_aer_2026_phase2/fs_rev2/reports/rtl_area/postsim_slow/xrun.log
+STREAM_TB packets=250996 decoded=979607 mapped=979607 dropped=0 format_errors=0 outputs=979607
+STREAM_TB_FRAME_SYNC frame_starts=12 miss=0 late=0
+STREAM_TB_CYCLES cycles_to_last_output=1319791
+STREAM_TB_X_OUTPUTS 0
+STREAM_TB_DONE
+FS_CMP outputs bit_exact=1 lines=979607
+FS_CMP applied frames=12 not_own=0
+                MTM control:           MAXIMUM
+                 No. of Pathdelays = 13103       No. of Disabled Pathdelays = 0        Annotated = 100.00% (13103/13103)
+                 No. of Tchecks    = 3323        No. of Disabled Tchecks    = 0        Annotated = 89.14% (2962/3323)
+FS_CMP sdf_warnings=384 timing_violations=0
+FS_CMP_PASS postsim_slow
+== Post-route simulation, fast corner
+FS_CMP label=postsim_fast log=/home/data/aiasic26410/nexus_aer_2026_phase2/fs_rev2/reports/rtl_area/postsim_fast/xrun.log
+STREAM_TB packets=250996 decoded=979607 mapped=979607 dropped=0 format_errors=0 outputs=979607
+STREAM_TB_FRAME_SYNC frame_starts=12 miss=0 late=0
+STREAM_TB_CYCLES cycles_to_last_output=1319791
+STREAM_TB_X_OUTPUTS 0
+STREAM_TB_DONE
+FS_CMP outputs bit_exact=1 lines=979607
+FS_CMP applied frames=12 not_own=0
+                MTM control:           MINIMUM
+                 No. of Pathdelays = 13103       No. of Disabled Pathdelays = 0        Annotated = 100.00% (13103/13103)
+                 No. of Tchecks    = 3323        No. of Disabled Tchecks    = 0        Annotated = 89.14% (2962/3323)
+FS_CMP sdf_warnings=403 timing_violations=0
+FS_CMP_PASS postsim_fast

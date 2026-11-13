@@ -1,0 +1,8 @@
+RTL_WORLDMAP words=27112057 packets=27112057 decoded=86778745 mapped=86778745 dropped=0 format_errors=7 outputs=86778745
+RTL_CYCLES cycles_to_last_output=113890806 stall_cycles=0 events_per_cycle=0.7619 mevents_per_s_at_200MHz=152.39
+RTL_STREAM_FNV1A64=1e67ac4f027f7877
+MODEL_COMPARE rtl_outputs=86778745 model_outputs=86778745 bit_exact=True sim_seconds=28.9
+RTL_WORLDMAP words=27112057 packets=27112057 decoded=86778745 mapped=86778745 dropped=0 format_errors=7 outputs=86778745
+RTL_CYCLES cycles_to_last_output=121519023 stall_cycles=9639190 events_per_cycle=0.7141 mevents_per_s_at_200MHz=142.82
+RTL_STREAM_FNV1A64=1e67ac4f027f7877
+MODEL_COMPARE rtl_outputs=86778745 model_outputs=86778745 bit_exact=True sim_seconds=29.4

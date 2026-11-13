@@ -1,0 +1,148 @@
+{
+  "rotation_model": {
+    "stream": "2026-09-15-14-27-41-DELTA.zip",
+    "surface": "cylinder",
+    "focal_px": 12600.0,
+    "horizontal_fov_deg": 4.36,
+    "focal_search": [
+      {
+        "f_px": 500.0,
+        "median_window_to_map_corr": 0.4366
+      },
+      {
+        "f_px": 650.0,
+        "median_window_to_map_corr": 0.5166
+      },
+      {
+        "f_px": 800.0,
+        "median_window_to_map_corr": 0.5634
+      },
+      {
+        "f_px": 1000.0,
+        "median_window_to_map_corr": 0.6231
+      },
+      {
+        "f_px": 1250.0,
+        "median_window_to_map_corr": 0.6734
+      },
+      {
+        "f_px": 1600.0,
+        "median_window_to_map_corr": 0.7045
+      },
+      {
+        "f_px": 2400.0,
+        "median_window_to_map_corr": 0.7282
+      },
+      {
+        "f_px": 3600.0,
+        "median_window_to_map_corr": 0.7363
+      },
+      {
+        "f_px": 6000.0,
+        "median_window_to_map_corr": 0.7395
+      },
+      {
+        "f_px": 10800.0,
+        "median_window_to_map_corr": 0.7406
+      },
+      {
+        "f_px": 12000.0,
+        "median_window_to_map_corr": 0.7408
+      },
+      {
+        "f_px": 13200.0,
+        "median_window_to_map_corr": 0.7408
+      }
+    ],
+    "focal_search_frames": [
+      700,
+      1500
+    ],
+    "frame_rate_hz": 1297.77,
+    "events": 86778745,
+    "mapped": 86778745,
+    "yaw_deg_range": [
+      -0.0,
+      7.893
+    ],
+    "pitch_deg_range": [
+      -0.344,
+      0.001
+    ],
+    "roll_deg_range": [
+      -3.68,
+      0.05
+    ],
+    "window_to_map_corr_median": 0.7714,
+    "world_bbox_rows_cols": [
+      580,
+      1438,
+      685,
+      3467
+    ],
+    "note": "3-DOF rotation prototype on a cylindrical world. The correlation keeps rising toward the no-perspective limit, so the best focal length (12600 px, 4.4 deg HFOV) is not a physical lens estimate; it means the recording shows no perspective signature of a rotation about the optical centre."
+  },
+  "band_shift_check": {
+    "stream": "2026-09-15-14-27-41-DELTA.zip",
+    "pairs": 150,
+    "frames": [
+      800,
+      2000
+    ],
+    "gap_frames": 8,
+    "median_dx_full": -9.066,
+    "median_dy_full": -0.075,
+    "row_bands_top_to_bottom": [
+      {
+        "median_dx": -8.993,
+        "median_ratio_to_full": 0.9946,
+        "iqr_ratio": [
+          0.9823,
+          1.0035
+        ]
+      },
+      {
+        "median_dx": -8.062,
+        "median_ratio_to_full": 1.0014,
+        "iqr_ratio": [
+          0.9961,
+          1.0065
+        ]
+      },
+      {
+        "median_dx": -1.888,
+        "median_ratio_to_full": 0.2941,
+        "iqr_ratio": [
+          -0.036,
+          1.012
+        ]
+      }
+    ],
+    "col_bands_left_to_right": [
+      {
+        "median_dx": -8.88,
+        "median_ratio_to_full": 0.9896,
+        "iqr_ratio": [
+          0.9702,
+          0.9966
+        ]
+      },
+      {
+        "median_dx": -8.998,
+        "median_ratio_to_full": 1.0037,
+        "iqr_ratio": [
+          0.9949,
+          1.0226
+        ]
+      },
+      {
+        "median_dx": -8.916,
+        "median_ratio_to_full": 0.9897,
+        "iqr_ratio": [
+          0.9804,
+          0.9975
+        ]
+      }
+    ]
+  }
+}
