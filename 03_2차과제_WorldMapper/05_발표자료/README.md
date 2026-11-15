@@ -4,6 +4,7 @@
 
 - `NEXUS_2차_발표.pptx`: 발표자료
 - `NEXUS_2차_발표대본.md`: 노트를 옮긴 녹화용 대본(`extract_script.py`로 생성)
+- `예상질문_답변.md`: 최종 발표 예상 질문 11개와 답변, 근거 수치, 인정할 한계
 - `build_deck.js`: 생성 스크립트. 수치를 고치면 다시 만듭니다.
 - `img/`: 슬라이드 그림. world map은 `../03_월드맵/results`에서 가져와 자르거나 색만 바꿨습니다. `layout_final.png`는 대회 서버의 최종 DEF를 `../06_제출/render_layout.py --bare`로 그린 것입니다.
 - `theta_series.json`: 3쪽 회전각 차트 데이터(`../03_월드맵/results/*/*_cfg.csv`에서 26프레임 간격으로 추출)
